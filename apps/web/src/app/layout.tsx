@@ -9,12 +9,13 @@ export const metadata: Metadata = {
 };
 
 const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Femtech-web/firstcall";
+// [href, label, short label for phones]
 const nav = [
-  ["/sponsor", "Launch"],
-  ["/campaign", "Campaigns"],
-  ["/try", "Try as agent"],
-  ["/verify", "Verify"],
-  ["/developers", "Developers"],
+  ["/sponsor", "Launch", "Launch"],
+  ["/campaign", "Campaigns", "Campaigns"],
+  ["/try", "Try as agent", "Try it"],
+  ["/verify", "Verify", "Verify"],
+  ["/developers", "Developers", "Docs"],
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -28,8 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="text-[15px] font-semibold tracking-tight">Firstcall</span>
             </Link>
             <nav className="-mx-2 flex items-center text-sm text-muted sm:mx-0">
-              {nav.map(([href, label]) => (
-                <Link key={href} href={href} className="rounded-md px-2 py-1.5 hover:bg-panel hover:text-text sm:px-3">{label}</Link>
+              {nav.map(([href, label, short]) => (
+                <Link key={href} href={href} className="whitespace-nowrap rounded-md px-2 py-1.5 hover:bg-panel hover:text-text sm:px-3">
+                  <span className="sm:hidden">{short}</span>
+                  <span className="hidden sm:inline">{label}</span>
+                </Link>
               ))}
               <a href={REPO} className="hidden rounded-md px-3 py-1.5 hover:bg-panel hover:text-text md:block">Source</a>
             </nav>
