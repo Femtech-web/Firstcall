@@ -79,7 +79,7 @@ A campaign owner signs an EIP-712 `InvitePolicy` (campaign, invite-code hash, vo
 | Source | What it is | Purchases |
 |---|---|---|
 | Our test agents | Keys we generated, run by the CLI, scenario scripts, the hosted app and our browser tests | Nearly all of them |
-| Examiner, round 1 | A separate agent, independent of the implementation, with a key it generated | 2 sponsored ([lookup 0xe3ad…](https://explorer-test.qday.info/tx/0xe3ad90), on the demo campaign) |
+| Examiner, round 1 | A separate agent, independent of the implementation, with a key it generated | 2 sponsored, on the demo campaign: [0xe3ad…a21d](https://explorer-test.qday.info/tx/0xe3ad907f9252ea3bc7fa1c992798cf0066ebd51db44ea33d576eee5338aaa21d), [0x185b…b9b9](https://explorer-test.qday.info/tx/0x185b83644795cb35535c0837b776c4942f65ac12ef531ab693092d954361b9b9) |
 | Examiner, round 2 | A separate agent; it requested 3 vouchers only to measure the rate limit | 0 |
 | Invited reviewer | An outside reviewer we asked to try the live app in a fresh browser | 2 sponsored: [0x1902…34e0](https://explorer-test.qday.info/tx/0x1902a275d96f88dbe144bca95ee65a4c310cba7bf33a383c80b8afd0b61b34e0), [0xaffc…b1d1](https://explorer-test.qday.info/tx/0xaffcef501bac4e6776ed15e2d4c8f200e6b664e27a2e9d4f3959e59138e7b1d1) |
 | Organic users or merchants | — | None yet |
