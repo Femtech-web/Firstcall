@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { paidRoute } from "@/server/paid";
-import { extractPage } from "@/server/services/extract";
+import { extractPage } from "@/server/merchants/extract";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;

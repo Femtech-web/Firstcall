@@ -1,17 +1,38 @@
 import Link from "next/link";
 import authority from "../../../../docs/results/live/demo-authority.json";
-import { ledger, type Ledger } from "@/server/ledgerFast";
-import { short, txLink, usd8 } from "@/lib/format";
+import { short, txLink } from "@/lib/format";
+import { LiveStats } from "./LiveStats";
 
-export const dynamic = "force-dynamic";
+const value = [
+  {
+    title: "Fund access",
+    body: "Put tUSD8 into a campaign and choose which x402 merchants it pays. New agents get their first calls without holding tokens or gas.",
+  },
+  {
+    title: "Control spending",
+    body: "Price cap per call, calls per agent, an end date and a balance per merchant. The contract enforces them inside the token's own signature check.",
+  },
+  {
+    title: "Measure results",
+    body: "Every sponsored purchase, every activated agent and every later purchase the agent paid for itself, rebuilt from Aevum and checkable by anyone.",
+  },
+];
 
-async function safeLedger(): Promise<Ledger | null> {
-  try {
-    return await ledger();
-  } catch {
-    return null;
-  }
-}
+const sponsors = [
+  ["Ecosystem funds", "Turn a grant budget into first purchases at the services you want to grow, instead of airdrops that leave the ecosystem."],
+  ["Agent platforms", "Give every new user's agent working paid tools on day one, without handing out spendable tokens."],
+  ["API merchants", "Offer a free trial to keyless x402 customers, paid from your own campaign, with no change to your payment code."],
+];
+
+const compare = [
+  ["", "Send tokens to each agent", "Free tier with API keys", "Firstcall campaign"],
+  ["Where the money can go", "Anywhere; it is the agent's", "Only that merchant", "Only the merchants you chose"],
+  ["Work for the merchant", "None", "Sign-up, keys and quotas", "None: standard x402"],
+  ["Cost before any purchase", "One transfer per agent", "Building the free tier", "One campaign transaction; vouchers are free"],
+  ["Most you can lose", "Everything sent", "The merchant's serving cost", "Each merchant's envelope balance"],
+  ["Unused funds", "Stay with the agents", "Not applicable", "Return to your fixed home address"],
+  ["What you can measure", "Transfers out", "The merchant's own logs", "Purchases, activations, later self-paid purchases"],
+];
 
 const steps = [
   {
@@ -41,51 +62,60 @@ const rules = [
   ["Exposure", "Each merchant's envelope balance is the most that merchant can ever receive."],
 ];
 
-export default async function Home() {
-  const l = await safeLedger();
-  const t = l?.totals;
-  const stats = [
-    ["Sponsored purchases", t ? String(t.sponsoredPurchases) : "—"],
-    ["Activated agents", t ? String(t.activatedAgents) : "—"],
-    ["Verified self-paid purchases", t ? String(t.verifiedSelfPaidPurchases) : "—"],
-    ["Unused budget", t ? `${usd8(t.unusedBudget)} tUSD8` : "—"],
-  ];
+export default function Home() {
   const rows = authority.rows.filter((r) => r.tx);
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="pt-16 pb-12 sm:pt-24">
+      <section className="pt-14 pb-12 sm:pt-24">
         <p className="label mb-4">Customer acquisition for agent commerce on QDay</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
           The first call is <span className="text-amber">on us</span>.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          Pay-per-call APIs lose the free trial. Firstcall brings it back for AI agents: a sponsor pays for a new agent&apos;s first
-          purchases from standard x402 merchants on Aevum. The rules are enforced on-chain, merchants change nothing, and every result
-          can be checked.
+          Sponsor the first purchases new AI agents make from pay-per-call x402 services on Aevum. You choose the merchants, the price
+          cap, the calls per agent and the end date; the contract enforces them. Agents start with nothing, merchants change nothing,
+          and you see exactly what your budget bought.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/try" className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">
-            Run an agent with zero balance
+          <Link href="/sponsor" className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">
+            Launch a campaign
           </Link>
-          <Link href="/campaign" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">
-            Open the campaign ledger
+          <Link href="/try" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">
+            Try it as an agent
           </Link>
         </div>
       </section>
 
-      <section className="card grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x">
-        {stats.map(([k, v]) => (
-          <div key={k} className="p-5">
-            <div className="label">{k}</div>
-            <div className="mt-2 text-2xl font-semibold tabular-nums">{v}</div>
+      <section className="grid gap-4 sm:grid-cols-3">
+        {value.map((v) => (
+          <div key={v.title} className="card p-5">
+            <div className="font-medium text-amber">{v.title}</div>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{v.body}</p>
           </div>
         ))}
       </section>
-      <p className="mt-2 text-xs text-faint">
-        Live from Aevum, demo campaign. These are our own test agents buying from our two demonstration merchants: evidence that the
-        mechanism works, not of demand.
-      </p>
+
+      <section className="mt-16">
+        <h2 className="text-2xl font-semibold tracking-tight">Who sponsors</h2>
+        <dl className="mt-5 divide-y divide-line border-y border-line">
+          {sponsors.map(([k, v]) => (
+            <div key={k} className="grid gap-1 py-3 text-sm sm:grid-cols-4 sm:gap-4">
+              <dt className="font-medium">{k}</dt>
+              <dd className="text-muted sm:col-span-3">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Running now on Aevum testnet</h2>
+        <LiveStats />
+        <p className="mt-3 text-xs leading-relaxed text-faint">
+          These are mostly our own test agents buying from our two demonstration merchants, plus a few outside testers: evidence that the
+          mechanism works, not evidence of demand. Any purchase can be checked on the <Link href="/verify" className="text-amber hover:underline">Verify</Link> page.
+        </p>
+      </section>
 
       <section className="mt-20">
         <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
@@ -98,6 +128,25 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mt-20">
+        <h2 className="text-2xl font-semibold tracking-tight">Compared with the usual ways to get agents started</h2>
+        <div className="mt-6 overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="bg-panel text-faint">
+              <tr>{compare[0].map((h, i) => <th key={i} className={`px-4 py-3 font-medium ${i === 3 ? "text-amber" : ""}`}>{h}</th>)}</tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {compare.slice(1).map((r) => (
+                <tr key={r[0]}>
+                  {r.map((c, i) => <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "font-medium" : i === 3 ? "text-text" : "text-muted"}`}>{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-faint">Measured on Aevum: creating a campaign with two merchants costs about 3.2M gas; each sponsored purchase about 110–143k gas, paid by the merchant&apos;s facilitator.</p>
       </section>
 
       <section className="mt-20 grid gap-10 lg:grid-cols-2">

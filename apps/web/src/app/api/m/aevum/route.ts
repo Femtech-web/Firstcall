@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { paidRoute } from "@/server/paid";
-import { lookupAddress } from "@/server/services/aevum";
+import { lookupAddress } from "@/server/merchants/aevum";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;

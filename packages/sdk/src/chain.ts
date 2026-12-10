@@ -14,6 +14,7 @@ export const aevum = defineChain({
   nativeCurrency: { name: "tQDAY", symbol: "tQDAY", decimals: 18 },
   rpcUrls: { default: { http: [AEVUM_RPC] } },
   blockExplorers: { default: { name: "Aevum Explorer", url: AEVUM_EXPLORER } },
+  contracts: { multicall3: { address: "0xcA11bde05977b3631167028862bE2a173976CA11" } },
   testnet: true,
 });
 

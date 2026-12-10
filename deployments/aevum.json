@@ -4,9 +4,10 @@
   "explorer": "https://explorer-test.qday.info",
   "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
   "factory": {
-    "address": "0x27b2a9c9e85982D52aecE201DD82C71496651de1",
-    "tx": "0xe45841dd026aa9b822f7fb2a3104f8ce9ff534e7fc5bd777bf51c5203bf5bad3",
-    "envelopeImplementation": "0x192a281fb942Cb8bD11c21b9093F313799b7e877"
+    "address": "0xBd56F583383582c115bF7859fEaf4004C6eD7F1C",
+    "tx": "0xdd712f2dbe96dfa0ee6daa55a0436aa8a5e3d8781c24d24be6efeb2f8ed65e37",
+    "envelopeImplementation": "0xe6b712E9fF3e3c65826f409C9C6e3D1ee5CdBeE1",
+    "note": "v3: fundEnvelope refuses closed envelopes; returnHome sweeps closed envelopes; implementation locked (examiner findings)"
   },
   "factoryV1": {
     "address": "0x2773d464C7A5b06c82fB51B2709ef762eF8B403B",
@@ -21,5 +22,11 @@
     "adapter": "0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415",
     "adapterTx": "0x10d7942a46961e28b09fe313aa2e459dcbc4ee98c7d7e74442428bc2fbd8e8ca",
     "adapterGasLimit": "8000000"
+  },
+  "factoryV2": {
+    "address": "0x27b2a9c9e85982D52aecE201DD82C71496651de1",
+    "tx": "0xe45841dd026aa9b822f7fb2a3104f8ce9ff534e7fc5bd777bf51c5203bf5bad3",
+    "envelopeImplementation": "0x192a281fb942Cb8bD11c21b9093F313799b7e877",
+    "note": "runs the demo campaign; source at commit ab03221"
   }
 }

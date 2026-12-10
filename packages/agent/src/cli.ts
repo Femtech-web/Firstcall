@@ -29,7 +29,7 @@ function keyFor(role: string): Hex {
 }
 
 const agent = privateKeyToAccount(argv.includes("--fresh") ? generatePrivateKey() : keyFor(opt("--key-role") ?? "agent-1"));
-const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
+const publicClient = createPublicClient({ chain: aevum, batch: { multicall: true }, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 
 let voucher: Voucher | undefined;
 if (opt("--invite")) {
@@ -58,6 +58,7 @@ const balance = async () => ({
 });
 const before = await balance();
 const events: unknown[] = [];
+const t0 = Date.now();
 const paidFetch = createFirstcallFetch({
   publicClient: publicClient as never,
   agent,
@@ -65,8 +66,8 @@ const paidFetch = createFirstcallFetch({
   spendAuthorization,
   journal,
   onEvent: (e) => {
-    events.push(e);
-    console.log("·", JSON.stringify(e));
+    events.push({ ...e, ms: Date.now() - t0 });
+    console.log("·", Date.now() - t0, "ms", JSON.stringify(e));
   },
 });
 
@@ -74,7 +75,10 @@ const result = await runCounterpartyBrief(
   { baseUrl: base, counterparty: opt("--address") ?? agent.address, documentUrl: opt("--url") ?? "https://qday.io/" },
   paidFetch,
   (res) => extractReceiptFromResponse(res as never),
-  (e) => console.log("·", JSON.stringify(e)),
+  (e) => {
+    events.push({ ...e, ms: Date.now() - t0 });
+    console.log("·", Date.now() - t0, "ms", JSON.stringify(e));
+  },
 );
 console.log("\n" + result.brief);
 

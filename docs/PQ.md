@@ -38,7 +38,7 @@ The verifier is the eth-act [`ml-dsa-fv`](https://github.com/eth-act/ml-dsa-fv) 
 
 - It is proved in Lean 4 to compute FIPS 204 `ML-DSA.Verify` behind the EIP-8355 interface (calldata `pk ‖ σ ‖ M`, empty context; returns one word, 1 iff valid).
 - We deployed it **unmodified** by a plain CREATE: [0x481f0779…6530](https://explorer-test.qday.info/address/0x481f077908e9f3a12b0d86272baf892194f06530). The code hash is `0x4ee1e67b…aa01`, equal to the upstream file.
-- It is wrapped by [`MlDsa65BytecodeVerifier`](../contracts/src/verifiers/MlDsa65BytecodeVerifier.sol) ([0xbbc2b6e9…8415](https://explorer-test.qday.info/address/0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415)). The wrapper checks lengths, caps gas at 8M (above the proved worst case of 5,199,370) and fails closed.
+- It is wrapped by [`MlDsa65BytecodeVerifier`](../contracts/evm/src/verifiers/MlDsa65BytecodeVerifier.sol) ([0xbbc2b6e9…8415](https://explorer-test.qday.info/address/0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415)). The wrapper checks lengths, caps gas at 8M (above the proved worst case of 5,199,370) and fails closed.
 - The wrapper exposes `verify(pk, message, sig) → bool`, the shape of QDay's planned Phase 2 ML-DSA-65 precompile. When that ships, a hybrid-authorized `setVerifier` (with proof of possession) switches to it.
 
 ### The MCOPY question, and why it does not affect this deployment
@@ -49,7 +49,7 @@ Aevum runs Shanghai, which has no MCOPY. The opt-v3 bytecode contains MCOPY in e
 - The other XOF uses in the verifier (μ, tr, SampleInBall, c̃) never need a sixth block in that design.
 - So whether MCOPY can ever execute is a property of the key alone.
 
-We computed it exactly for the sponsor's key (`packages/ops/src/pq-vectors.ts`, `expandABytes`). The largest of its 30 ExpandA instances needs **771 bytes** (5 blocks), so the MCOPY path is unreachable for this key. If it were reachable, verification would revert, which fails closed, and the funds would still be safe through `returnHome`.
+We computed it exactly for the sponsor's key (`apps/cli/src/scenarios/pq-vectors.ts`, `expandABytes`). The largest of its 30 ExpandA instances needs **771 bytes** (5 blocks), so the MCOPY path is unreachable for this key. If it were reachable, verification would revert, which fails closed, and the funds would still be safe through `returnHome`.
 
 The PoP check at registration covers the key in use. A key that hit the path could not be registered, because its proof of possession would revert.
 

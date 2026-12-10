@@ -1,4 +1,5 @@
-import { HTTPFacilitatorClient, x402ResourceServer } from "@x402/core/server";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { x402ResourceServer } from "@x402/core/server";
 import { decodePaymentResponseHeader, decodePaymentSignatureHeader } from "@x402/core/http";
 import type { PaymentPayload } from "@x402/core/types";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
@@ -19,18 +20,38 @@ import {
   AEVUM_NETWORK, AEVUM_RPC, RECEIPT_HEADER, TUSD8, TUSD8_DOMAIN, aevum, decodeReceiptHeader, encodeReceiptHeader, paymentIdFor,
   redemptionParams, requestHash, responseHash, signDeliveryReceipt, tokenAbi, verifyDeliveryReceipt, type DeliveryReceipt,
 } from "@firstcall/sdk";
-import { baseUrl, merchantAccount, merchants, type MerchantKey } from "./config";
-import { ServiceError } from "./services/extract";
+import { merchantAccount, merchants, type MerchantKey } from "./config";
+import { localFacilitatorClient } from "./facilitator";
+import { ServiceError } from "./merchants/extract";
 
 const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 const servers = new Map<MerchantKey, x402ResourceServer>();
+
+// Per-request phase timings, returned as a Server-Timing header so slow phases are visible to clients.
+const timings = new AsyncLocalStorage<Record<string, number>>();
+const timed = <T>(phase: string, work: () => Promise<T>): Promise<T> => {
+  const start = performance.now();
+  return work().finally(() => {
+    const t = timings.getStore();
+    if (t) t[phase] = (t[phase] ?? 0) + (performance.now() - start);
+  });
+};
+const facilitatorClient = {
+  verify: (p: PaymentPayload, r: Parameters<typeof localFacilitatorClient.verify>[1]) => timed("verify", () => localFacilitatorClient.verify(p, r)),
+  settle: (p: PaymentPayload, r: Parameters<typeof localFacilitatorClient.settle>[1]) => timed("settle", () => localFacilitatorClient.settle(p, r)),
+  getSupported: () => timed("supported", () => localFacilitatorClient.getSupported()),
+};
+const serverTiming = (t: Record<string, number>) =>
+  Object.entries(t)
+    .map(([k, v]) => `${k};dur=${v.toFixed(0)}`)
+    .join(", ");
 const authorizationUsed = parseAbiItem("event AuthorizationUsed(address indexed authorizer, bytes32 indexed nonce)");
 
 function resourceServer(key: MerchantKey) {
   let s = servers.get(key);
   if (!s) {
     const account = merchantAccount(key);
-    s = new x402ResourceServer(new HTTPFacilitatorClient({ url: `${baseUrl()}/api/facilitator` }))
+    s = new x402ResourceServer(facilitatorClient as never)
       .register(AEVUM_NETWORK, new ExactEvmScheme())
       .registerExtension(paymentIdentifierResourceServerExtension)
       .registerExtension(
@@ -105,7 +126,7 @@ const delivered = new Map<string, Cached>();
 export function paidRoute(key: MerchantKey, service: (req: NextRequest) => Promise<unknown>) {
   const handler = async (req: NextRequest) => {
     try {
-      return NextResponse.json(await service(req));
+      return NextResponse.json(await timed("service", () => service(req) as Promise<unknown>));
     } catch (e) {
       const status = e instanceof ServiceError ? e.status : 500;
       return NextResponse.json({ error: e instanceof Error ? e.message : "service failed" }, { status });
@@ -113,7 +134,7 @@ export function paidRoute(key: MerchantKey, service: (req: NextRequest) => Promi
   };
   const paid = withX402(handler, routeConfig(key), resourceServer(key));
 
-  return async (req: NextRequest) => {
+  const route = async (req: NextRequest): Promise<Response> => {
     const header = req.headers.get("payment-signature");
     if (!header) return paid(req);
     let payload: PaymentPayload;
@@ -204,6 +225,17 @@ export function paidRoute(key: MerchantKey, service: (req: NextRequest) => Promi
     }
     return out;
   };
+
+  return async (req: NextRequest) => {
+    const t: Record<string, number> = {};
+    const start = performance.now();
+    const res = await timings.run(t, () => route(req));
+    t.total = performance.now() - start;
+    const headers = new Headers(res.headers);
+    headers.set("server-timing", serverTiming(t));
+    headers.set("access-control-expose-headers", [headers.get("access-control-expose-headers"), "server-timing"].filter(Boolean).join(", "));
+    return new NextResponse(res.body, { status: res.status, headers });
+  };
 }
 
 /** Re-emits a paid response with a merchant-signed delivery receipt binding request, response and settlement. */
@@ -213,7 +245,7 @@ async function withReceipt(
   r: { tx: Hex; payer: Address; payload: PaymentPayload; beneficiary: Address; reqHash: Hex; id: string },
 ) {
   const text = await res.text();
-  const receipt = await signDeliveryReceipt(merchantAccount(key), {
+  const receipt = await timed("receipt", () => signDeliveryReceipt(merchantAccount(key), {
     asset: getAddress(r.payload.accepted.asset),
     amount: r.payload.accepted.amount,
     payer: r.payer,
@@ -223,7 +255,7 @@ async function withReceipt(
     transaction: r.tx,
     paymentId: r.id,
     deliveredAt: Math.floor(Date.now() / 1000),
-  });
+  }));
   const headers = new Headers(res.headers);
   headers.set(RECEIPT_HEADER, encodeReceiptHeader(receipt));
   headers.set("access-control-expose-headers", `payment-response, ${RECEIPT_HEADER}, x-firstcall-replay, x-firstcall-settlement`);

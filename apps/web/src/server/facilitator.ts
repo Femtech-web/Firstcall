@@ -11,7 +11,13 @@ let instance: x402Facilitator | undefined;
 export function facilitator(): x402Facilitator {
   if (!instance) {
     const account = facilitatorAccount();
-    const client = createWalletClient({ account, chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }) }).extend(publicActions);
+    // Aevum makes a block about every 1.5 s; viem's default 4 s receipt polling added seconds to every settlement.
+    const client = createWalletClient({
+      account,
+      chain: aevum,
+      pollingInterval: 500,
+      transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }),
+    }).extend(publicActions);
     // viem's generic simulateCalls signature is wider than x402's; the runtime object is the one x402 documents.
     const signer = toFacilitatorEvmSigner({ ...client, address: account.address } as never);
     instance = new x402Facilitator().register(AEVUM_NETWORK, new ExactEvmScheme(signer));
@@ -26,3 +32,15 @@ export function serialized<T>(task: () => Promise<T>): Promise<T> {
   queue = run.catch(() => undefined);
   return run;
 }
+
+/**
+ * The same official facilitator, called in-process by this deployment's own merchants (no HTTP hop to a
+ * second serverless function). Outside merchants use the public /api/facilitator endpoints.
+ */
+export const localFacilitatorClient = {
+  verify: (payload: Parameters<x402Facilitator["verify"]>[0], requirements: Parameters<x402Facilitator["verify"]>[1]) =>
+    facilitator().verify(payload, requirements),
+  settle: (payload: Parameters<x402Facilitator["settle"]>[0], requirements: Parameters<x402Facilitator["settle"]>[1]) =>
+    serialized(() => facilitator().settle(payload, requirements)),
+  getSupported: async () => facilitator().getSupported(),
+};

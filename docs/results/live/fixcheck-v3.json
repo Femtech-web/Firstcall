@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-10T18:00:52.621Z",
+  "treasury": "0x6ee4CC5Ce29B3EaAcDA05B56e12C22821B80BBCA",
+  "closedEnvelope": "0x9c63fB1193eC3A58df147058cabc91335817f5D3",
+  "home": "0xC46F95BaD41e01c62b2cC110D0eC8213749dA6ca",
+  "rows": [
+    {
+      "step": "closeEnvelope with the owner's ECDSA key",
+      "expect": "success",
+      "ok": true,
+      "tx": "0x4fa7dd6579f52d1e3b5a98c7f368ba421d29f12a912e76f0209d7739886f13b0",
+      "status": "success"
+    },
+    {
+      "step": "fundEnvelope into the closed envelope → refused (EnvelopeIsClosed)",
+      "expect": "reverted",
+      "ok": true,
+      "tx": "0xb25d34ccfd24612f4bf2feb9042560355b43bf4796ae0334b76474c69999053e",
+      "status": "reverted"
+    },
+    {
+      "step": "stray 0.001 tUSD8 sent straight to the closed envelope",
+      "expect": "success",
+      "ok": true,
+      "tx": "0xad68bce3fe823b63a21acc73bbbddf7d4442f947bbfe2bb1952c642f6a91df2f",
+      "status": "success"
+    },
+    {
+      "step": "initialize the envelope implementation → refused (locked)",
+      "expect": "reverted",
+      "ok": true,
+      "tx": "0xd29570ba23e6486e000fdbcce50ecaed991ae3ccad003dfbb9a8843bf2f29c8f",
+      "status": "reverted"
+    },
+    {
+      "step": "returnHome by a stranger after end + grace, sweeping the closed envelope too",
+      "expect": "success",
+      "ok": true,
+      "tx": "0xe7ddc28f05c2b244df73ba212f89d33d4b3b57bf7889cb2b0408734365b3b0e4",
+      "status": "success"
+    },
+    {
+      "step": "closed envelope swept; home received everything",
+      "expect": "true",
+      "ok": true,
+      "tx": "0x0000000000000000000000000000000000000000",
+      "status": "true"
+    }
+  ]
+}

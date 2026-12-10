@@ -58,6 +58,14 @@ All of this was run live with our own wallets. It's evidence the mechanism works
 - **Retries never pay twice.** With the merchant's cache wiped, four paid requests were re-served under their original transactions, and no balance moved.
 - **Own funds need permission.** Without the owner's authorization the agent stopped. With it, it made one self-paid purchase, attributed to the same agent.
 - **The accounting is reproducible.** `pnpm verify demo` (raw chain data, no keys) and the campaign page report the same numbers.
+- **An independent examiner tested it.** A separate agent, given only the spec, the addresses and the live service, wrote its own tools and verdict: **PASS (strong)**.
+  - It made about 40 bypass attempts on a fork of the live contracts, including replays of the real ML-DSA-65 signatures, and none succeeded.
+  - Its own accounting matched ours to the unit.
+  - The verifier is byte-identical to upstream.
+  - It reproduced everything from a fresh copy.
+  - Its one medium finding is fixed in factory v3 and proven live.
+
+  See [examiner/REPORT.md](examiner/REPORT.md) and [EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Why sponsors would use it, and why QDay benefits
 
@@ -92,6 +100,7 @@ The full threat model is in [SPEC.md §7](docs/SPEC.md).
 - **Platform trust.** tUSD8's admin can pause or blacklist, as with any FiatToken.
 - **Demo merchants.** Our two merchants (Page Extract, Aevum Lookup) are demonstration services we operate. They are real services, but no merchant has been independently onboarded.
 - **Retry layer.** The merchants' retry cache lives in memory per server instance. Redelivery after a cache loss is backed by chain evidence or the merchant's signed receipt.
+- **Reopened envelopes.** Reopening a merchant's envelope (a hybrid action) gives agents a fresh quota at that merchant.
 
 ## Run it yourself
 
@@ -99,7 +108,7 @@ Requirements: Node 22, pnpm 10, Foundry.
 
 ```bash
 make install                                     # JS packages + forge-std/OpenZeppelin
-cd contracts && forge build && forge test        # 35 tests: redemption rules, authority, exposure, fuzz
+cd contracts && forge build && forge test        # 38 tests: redemption rules, authority, exposure, fuzz
 cd .. && pnpm test                               # 17 SDK tests: retry plans, receipts, vouchers, own-funds rules
 scripts/ops/check-shanghai.sh                    # no Cancun opcodes in Firstcall bytecode
 pnpm verify demo                                 # rebuild the demo campaign's accounting from Aevum, no keys
@@ -112,6 +121,8 @@ cd packages/agent
 npx tsx src/cli.ts --base https://firstcall-two.vercel.app --invite firstcall-demo --fresh \
   --address 0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b --url https://www.x402.org/
 ```
+
+`--out <path>` writes a run record; the path is relative to the repository root.
 
 Operator scripts (they need funded keys in `.secrets/`) live in `packages/ops/src`:
 
@@ -129,7 +140,7 @@ Operator scripts (they need funded keys in `.secrets/`) live in `packages/ops/sr
 
 | Path | Contents |
 |---|---|
-| `contracts/` | Foundry: `CampaignFactory`, `CampaignTreasury`, `MerchantEnvelope`, `verifiers/MlDsa65BytecodeVerifier`, tests |
+| `contracts/` | Foundry: `CampaignFactory`, `CampaignTreasury`, `MerchantEnvelope`, `verifiers/MlDsa65BytecodeVerifier`, tests. The source is v3; the live demo campaign runs on v2 (commit `ab03221`), which lacks only the examiner fixes |
 | `packages/sdk` | Sponsored payments, vouchers, request binding, retry reconciliation, own-funds authorization, delivery receipts, `createFirstcallFetch` |
 | `packages/agent` | Deterministic counterparty-brief agent (CLI; also runs in the browser) |
 | `packages/ledger` | Accounting rebuilt from chain data; `pnpm verify` |

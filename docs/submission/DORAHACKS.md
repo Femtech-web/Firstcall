@@ -41,8 +41,8 @@ These are our own test agents and two demonstration merchants. They show that th
 - A stranger returned an ended campaign's unused funds to its home address.
 - Four paid requests replayed after a merchant cache reset were served under their original transactions, with no new charge.
 - `pnpm verify demo` rebuilds the campaign ledger from chain data and matches the live page.
-- Tests: 35 Foundry tests, including fuzzing, and 17 SDK tests. The ML-DSA-65 verifier agreed with expected results and with `@noble/post-quantum` on all 57 upstream vectors.
-- An independent examiner tested the product against its specification.
+- Tests: 38 Foundry tests, including fuzzing, and 17 SDK tests. The ML-DSA-65 verifier agreed with expected results and with `@noble/post-quantum` on all 57 upstream vectors.
+- An independent examiner (a separate agent with only the spec and the live addresses) found no critical or high issues in about 40 bypass attempts, matched our accounting to the unit, and reproduced the project from a fresh copy. Its one medium finding is fixed in factory v3 and proven live.
 
 ## Limits we state up front
 

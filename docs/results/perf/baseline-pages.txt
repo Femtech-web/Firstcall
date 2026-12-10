@@ -1,0 +1,12 @@
+/ cold ttfb=42.044111s total=42.168903s code=200 size=37471
+/ warm1 ttfb=0.639528s total=0.652140s code=200 size=37471
+/ warm2 ttfb=0.616481s total=0.736013s code=200 size=37471
+/campaign cold ttfb=0.657182s total=0.855337s code=200 size=59358
+/campaign warm1 ttfb=0.540265s total=0.676422s code=200 size=59358
+/campaign warm2 ttfb=0.541697s total=0.743220s code=200 size=59358
+/try cold ttfb=0.663347s total=0.667636s code=200 size=12952
+/try warm1 ttfb=0.427858s total=0.433148s code=200 size=12952
+/try warm2 ttfb=0.517195s total=0.522459s code=200 size=12952
+/api/ledger cold ttfb=28.590209s total=28.594753s code=200 size=11554
+/api/ledger warm1 ttfb=0.463102s total=0.479164s code=200 size=11554
+/api/ledger warm2 ttfb=0.517072s total=0.521094s code=200 size=11554

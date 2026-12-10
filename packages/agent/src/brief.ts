@@ -15,7 +15,20 @@ type Lookup = {
 type Extract = { url: string; title: string | null; description: string | null; wordCount: number; outline: string[]; markdown: string };
 
 export type Purchase = { service: string; url: string; status: number; payment: PaymentRecord | null; attempts: number; stopped?: string; receipt?: unknown };
-export type BriefResult = { ok: boolean; brief: string; purchases: Purchase[]; notes: string[] };
+export type Assessment = "no-red-flags" | "review" | "incomplete";
+export type BriefResult = {
+  ok: boolean;
+  brief: string;
+  assessment: Assessment;
+  generatedAt: string;
+  input: BriefInput;
+  lookup: Lookup | null;
+  document: Omit<Extract, "markdown"> | null;
+  purchases: Purchase[];
+  notes: string[];
+};
+
+const EXPLORER = "https://explorer-test.qday.info";
 
 const MAX_ATTEMPTS = 3;
 
@@ -68,53 +81,93 @@ export async function runCounterpartyBrief(
   const doc = rawDoc && Array.isArray(rawDoc.outline) ? rawDoc : null;
 
   const notes: string[] = [];
-  const lines: string[] = [`# Counterparty brief`, ``, `Counterparty: \`${input.counterparty}\``, `Document: ${input.documentUrl}`, ``];
+  const generatedAt = new Date().toISOString();
+  const body: string[] = [];
   if (lookup) {
     const tx = lookup.activity.transactions;
-    lines.push(`## On Aevum`, ``);
-    lines.push(`- Type: ${lookup.kind}${lookup.contractName ? ` (${lookup.contractName})` : ""}`);
+    body.push(`## On Aevum`, ``);
+    body.push(`- Type: ${lookup.kind}${lookup.contractName ? ` (${lookup.contractName})` : ""}`);
     if (lookup.kind === "contract") {
-      lines.push(`- Source verified on the explorer: ${lookup.sourceVerified ? "yes" : "no"}`);
+      body.push(`- Source verified on the explorer: ${lookup.sourceVerified ? "yes" : "no"}`);
       if (!lookup.sourceVerified) notes.push("Contract source is not verified: review before paying it.");
     }
-    lines.push(`- Balances: ${lookup.balances.tUSD8 ?? "?"} tUSD8, ${lookup.balances.tQDAY ?? "?"} tQDAY`);
+    body.push(`- Balances: ${lookup.balances.tUSD8 ?? "?"} tUSD8, ${lookup.balances.tQDAY ?? "?"} tQDAY`);
     if (tx === null) {
-      lines.push(`- Activity: unknown (the explorer did not answer)`);
+      body.push(`- Activity: unknown (the explorer did not answer)`);
       notes.push("Activity could not be checked; treat the counterparty as unverified.");
     } else {
-      lines.push(`- Activity: ${tx} transactions, ${lookup.activity.tokenTransfers ?? "unknown"} token transfers`);
+      body.push(`- Activity: ${tx} transactions, ${lookup.activity.tokenTransfers ?? "unknown"} token transfers`);
       if (tx < 5) notes.push(`New counterparty: only ${tx} transactions on Aevum.`);
     }
     if (lookup.recentTUSD8Counterparties.length) {
-      lines.push(`- Recent tUSD8 counterparties:`);
-      for (const c of lookup.recentTUSD8Counterparties.slice(0, 5)) lines.push(`  - \`${c.address}\`: ${c.payments} payments, sent ${c.sent}, received ${c.received}`);
+      body.push(`- Recent tUSD8 counterparties:`);
+      for (const c of lookup.recentTUSD8Counterparties.slice(0, 5)) body.push(`  - \`${c.address}\`: ${c.payments} payments, sent ${c.sent}, received ${c.received}`);
     } else {
       notes.push("No recent tUSD8 history.");
     }
-    lines.push(`- Explorer: ${lookup.explorer}`, ``);
+    body.push(``);
   } else {
     notes.push("Could not buy the Aevum lookup; the brief is incomplete.");
   }
   if (doc) {
-    lines.push(`## Document`, ``, `- Title: ${doc.title ?? "(none)"}`, `- ${doc.wordCount} words`);
-    if (doc.description) lines.push(`- Summary: ${doc.description}`);
+    body.push(`## Document`, ``, `- Title: ${doc.title ?? "(none)"}`, `- ${doc.wordCount} words`);
+    if (doc.description) body.push(`- Summary: ${doc.description}`);
     if (doc.outline.length) {
-      lines.push(`- Outline:`);
-      for (const h of doc.outline.slice(0, 8)) lines.push(`  - ${h.replace(/^#+\s*/, "")}`);
+      body.push(`- Outline:`);
+      for (const h of doc.outline.slice(0, 8)) body.push(`  - ${h.replace(/^#+\s*/, "")}`);
     }
-    lines.push(``);
+    body.push(``);
   } else {
     notes.push("Could not buy the page extract; the brief is incomplete.");
   }
-  lines.push(`## Notes`, ``, ...(notes.length ? notes.map((n) => `- ${n}`) : ["- Nothing unusual found."]), ``);
-  lines.push(`## Purchases`, ``);
+
+  const assessment: Assessment = !lookup || !doc ? "incomplete" : notes.length ? "review" : "no-red-flags";
+  const verdict = {
+    "no-red-flags": "No red flags in the two sources checked.",
+    review: "Review before transacting: see the notes below.",
+    incomplete: "Incomplete: at least one source could not be bought.",
+  }[assessment];
+
+  const lines: string[] = [
+    `# Counterparty brief`,
+    ``,
+    `Counterparty: \`${input.counterparty}\``,
+    `Document: ${input.documentUrl}`,
+    `Prepared: ${generatedAt}`,
+    ``,
+    `**Assessment:** ${verdict}`,
+    ``,
+    ...body,
+    `## Notes`,
+    ``,
+    ...(notes.length ? notes.map((n) => `- ${n}`) : ["- Nothing unusual found."]),
+    ``,
+    `## Sources`,
+    ``,
+    `- Aevum explorer: ${lookup?.explorer ?? `${EXPLORER}/address/${input.counterparty}`}`,
+    `- Document as fetched at ${generatedAt}: ${input.documentUrl}`,
+    ``,
+    `## Limitations`,
+    ``,
+    `- Two sources only: the address's on-chain record on QDay Aevum testnet and one public document. No identity, legal or off-chain reputation check.`,
+    `- The document is a snapshot of the page when it was fetched; it may have changed since.`,
+    `- Activity counts come from the explorer and can lag the chain.`,
+    `- This is an automated summary, not advice.`,
+    ``,
+    `## Evidence: what was bought`,
+    ``,
+  ];
   for (const p of purchases) {
     const pay = p.payment;
     lines.push(
       `- ${p.service}: HTTP ${p.status}` +
-        (pay ? `, ${Number(pay.amount) / 1e6} tUSD8 ${pay.mode === "sponsored" ? "paid by the sponsor" : "paid from own funds"}${pay.transaction ? ` (tx ${pay.transaction})` : ""}` : "") +
+        (pay ? `, ${Number(pay.amount) / 1e6} tUSD8 ${pay.mode === "sponsored" ? "paid by the sponsor" : "paid from own funds"}` : "") +
+        (pay?.transaction ? `, settlement ${EXPLORER}/tx/${pay.transaction}` : "") +
+        (pay?.receipt ? `, merchant receipt signed by \`${pay.receipt.merchant}\`` : "") +
         (p.stopped ? `, stopped: ${p.stopped}` : ""),
     );
   }
-  return { ok: Boolean(lookup && doc), brief: lines.join("\n"), purchases, notes };
+  const document = doc ? { url: doc.url, title: doc.title, description: doc.description, wordCount: doc.wordCount, outline: doc.outline } : null;
+  return { ok: Boolean(lookup && doc), brief: lines.join("\n"), assessment, generatedAt, input, lookup, document, purchases, notes };
+
 }

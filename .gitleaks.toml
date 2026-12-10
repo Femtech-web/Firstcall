@@ -1,0 +1,24 @@
+# gitleaks configuration (used by .githooks/pre-commit and CI).
+title = "firstcall"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public on-chain data"
+regexTarget = "line"
+# Recorded live runs and examiner data hold public transaction hashes, addresses, signatures and ML-DSA public keys.
+paths = [
+  '''^contracts/(evm/)?lib/''',
+  '''docs/results/.*\.json$''',
+  '''deployments/.*\.json$''',
+  '''examiner/round1/data/(accounting|live-hybrid)\.json$''',
+  '''examiner/round1/data/code_.*''',
+]
+# Public contract addresses next to words like "token" match the generic-api-key rule. An address is 20 bytes
+# (40 hex digits); a private key is 32 bytes (64), so keys are still caught.
+regexes = [
+  '''(?i)(token|treasury|issuer|merchant)\w*["']?\s*[:=]\s*["']?0x[0-9a-f]{40}\b["']?''',
+  # anvil's published default account #0, used only against a local anvil node.
+  '''0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80''',
+]

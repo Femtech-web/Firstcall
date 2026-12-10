@@ -1,0 +1,205 @@
+{
+  "at": "2026-12-10T18:16:33.422Z",
+  "base": "https://firstcall-two.vercel.app",
+  "agent": "0xe8Ec90178c7473917Ea86b2bD7D7C6C553B2D538",
+  "startingBalance": {
+    "tQDAY": "0"
+  },
+  "voucher": {
+    "chainId": 44005,
+    "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+    "beneficiary": "0xe8Ec90178c7473917Ea86b2bD7D7C6C553B2D538",
+    "expiry": 1796933715,
+    "issuerEpoch": 2,
+    "signature": "0xc57def2ef0770ff359549f36ac3dfa5304f56d1d92c8ef3b7d3ad9f0aa917d5679734927e82cfcc0f54b72b8589309d358f0f07455f9f5b910889fd0115fd1cd1c"
+  },
+  "events": [
+    {
+      "type": "step",
+      "text": "buy Aevum Lookup",
+      "ms": 1
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "ms": 461
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0,
+      "ms": 1815
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x5447a6c3e0af3a5a9daaa3de0e56b7a8165f4378e2e488ade64c5414a87093c5",
+        "paymentId": "fc_19256dc3e05a111372acfd0328dfc57797f8f71e779f9b87ea2f56b07a0b4d26",
+        "transaction": "0x46da626c046cb581ae4d2f2a2d345cc0df2fb520f1f08f335bc1c50516f14ba7",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xe8Ec90178c7473917Ea86b2bD7D7C6C553B2D538",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x01f5d38022fa696a8346922100cf5fe6dd5216f550cf113c0dcda59142e462a5",
+          "transaction": "0x46da626c046cb581ae4d2f2a2d345cc0df2fb520f1f08f335bc1c50516f14ba7",
+          "paymentId": "fc_19256dc3e05a111372acfd0328dfc57797f8f71e779f9b87ea2f56b07a0b4d26",
+          "deliveredAt": 1796926559,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x5ff3290fe5cccdbb3524eb3a9e0841b6beb82e8b151b656e45e16492c83f8102305f53239ff06675baa01e9559bc6672e7057312549207165e5ffad121efd9be1c"
+        }
+      },
+      "ms": 41347
+    },
+    {
+      "type": "step",
+      "text": "buy Page Extract",
+      "ms": 41349
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwww.x402.org%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "ms": 41704
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0,
+      "ms": 43487
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+        "amount": "20000",
+        "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+        "nonce": "0x5447a6c3e0af3a5a9daaa3de0e56b7a8165f4378e2e488ade64c5414a87093c5",
+        "paymentId": "fc_a093c6e957a5dd413c9ad87cf9a1741c96794d85ee6e5cabda8bc000945729a0",
+        "transaction": "0xa04a5bb6f277f88d6a3868f18c5106a28a03b158e31e34f8add8929d8c028d04",
+        "replay": null,
+        "requestHash": "0xc62b9e7e2f7e68d7a23f97969b0238f782273d46636ab6df494ed50d6d1c679e",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "20000",
+          "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+          "beneficiary": "0xe8Ec90178c7473917Ea86b2bD7D7C6C553B2D538",
+          "requestHash": "0xc62b9e7e2f7e68d7a23f97969b0238f782273d46636ab6df494ed50d6d1c679e",
+          "responseHash": "0xf136725cae2f5e52d46d879951bd62f23db57ce09afec72720d72d4e1ca6abfa",
+          "transaction": "0xa04a5bb6f277f88d6a3868f18c5106a28a03b158e31e34f8add8929d8c028d04",
+          "paymentId": "fc_a093c6e957a5dd413c9ad87cf9a1741c96794d85ee6e5cabda8bc000945729a0",
+          "deliveredAt": 1796926593,
+          "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+          "chainId": 44005,
+          "signature": "0xbd80eccb42ffa6a5918116757ecd7d2b958ba960d0e89318efd8fbb770f086cb783caccf8bc3d2129db0debb98d3afc284e8a080b3f5460959a0c825ffe9fd9e1c"
+        }
+      },
+      "ms": 75202
+    }
+  ],
+  "ok": true,
+  "brief": "# Counterparty brief\n\nCounterparty: `0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b`\nDocument: https://www.x402.org/\n\n## On Aevum\n\n- Type: contract\n- Source verified on the explorer: no\n- Balances: 10854.5657 tUSD8, 78.58 tQDAY\n- Activity: 184 transactions, 58 token transfers\n- Recent tUSD8 counterparties:\n  - `0x53777764Bf15A7b4091307a5Cfb1DeB05029b7A0`: 16 payments, sent 145.4343, received 0\n  - `0x6776d108cBA38c9DD627e14ec030A8bD5051097e`: 1 payments, sent 0, received 1000\n  - `0x693E322361bdBC101F4028596e89aAcE407Bb09f`: 1 payments, sent 0, received 10000\n- Explorer: https://explorer-test.qday.info/address/0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b\n\n## Document\n\n- Title: x402\n- 798 words\n- Summary: x402 is the internet&#039;s payment standard. An open standard for internet-native payments that empowers agentic payments at scale. Build a more free and fair internet.\n- Outline:\n  - x402\n  - x402{payload} North America 2027\n  - → Accept payments with a single line of code\n  - Payments on the internet are fundamentally flawed.\n  - It’s built-in to the internet.\n  - It’s how the internet should be: open, free, and effortless.\n  - Zero protocol fees\n  - Zero wait\n\n## Notes\n\n- Contract source is not verified: review before paying it.\n\n## Purchases\n\n- Aevum Lookup: HTTP 200, 0.01 tUSD8 paid by the sponsor (tx 0x46da626c046cb581ae4d2f2a2d345cc0df2fb520f1f08f335bc1c50516f14ba7)\n- Page Extract: HTTP 200, 0.02 tUSD8 paid by the sponsor (tx 0xa04a5bb6f277f88d6a3868f18c5106a28a03b158e31e34f8add8929d8c028d04)",
+  "purchases": [
+    {
+      "service": "Aevum Lookup",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x5447a6c3e0af3a5a9daaa3de0e56b7a8165f4378e2e488ade64c5414a87093c5",
+        "paymentId": "fc_19256dc3e05a111372acfd0328dfc57797f8f71e779f9b87ea2f56b07a0b4d26",
+        "transaction": "0x46da626c046cb581ae4d2f2a2d345cc0df2fb520f1f08f335bc1c50516f14ba7",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xe8Ec90178c7473917Ea86b2bD7D7C6C553B2D538",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x01f5d38022fa696a8346922100cf5fe6dd5216f550cf113c0dcda59142e462a5",
+          "transaction": "0x46da626c046cb581ae4d2f2a2d345cc0df2fb520f1f08f335bc1c50516f14ba7",
+          "paymentId": "fc_19256dc3e05a111372acfd0328dfc57797f8f71e779f9b87ea2f56b07a0b4d26",
+          "deliveredAt": 1796926559,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x5ff3290fe5cccdbb3524eb3a9e0841b6beb82e8b151b656e45e16492c83f8102305f53239ff06675baa01e9559bc6672e7057312549207165e5ffad121efd9be1c"
+        }
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "issuedAt": 1796926559,
+          "transaction": ""
+        },
+        "signature": "0x624942d4b0f8a95a9e63de297a2ebbacdd6fc3cd4f2206cc316d50cf8fe9dada2fb59638ab584a215278e3fc8fb7db3cfd22bd5a05dc4afb4b2552ce4ca77f861c"
+      }
+    },
+    {
+      "service": "Page Extract",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwww.x402.org%2F",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+        "amount": "20000",
+        "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+        "nonce": "0x5447a6c3e0af3a5a9daaa3de0e56b7a8165f4378e2e488ade64c5414a87093c5",
+        "paymentId": "fc_a093c6e957a5dd413c9ad87cf9a1741c96794d85ee6e5cabda8bc000945729a0",
+        "transaction": "0xa04a5bb6f277f88d6a3868f18c5106a28a03b158e31e34f8add8929d8c028d04",
+        "replay": null,
+        "requestHash": "0xc62b9e7e2f7e68d7a23f97969b0238f782273d46636ab6df494ed50d6d1c679e",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "20000",
+          "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+          "beneficiary": "0xe8Ec90178c7473917Ea86b2bD7D7C6C553B2D538",
+          "requestHash": "0xc62b9e7e2f7e68d7a23f97969b0238f782273d46636ab6df494ed50d6d1c679e",
+          "responseHash": "0xf136725cae2f5e52d46d879951bd62f23db57ce09afec72720d72d4e1ca6abfa",
+          "transaction": "0xa04a5bb6f277f88d6a3868f18c5106a28a03b158e31e34f8add8929d8c028d04",
+          "paymentId": "fc_a093c6e957a5dd413c9ad87cf9a1741c96794d85ee6e5cabda8bc000945729a0",
+          "deliveredAt": 1796926593,
+          "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+          "chainId": 44005,
+          "signature": "0xbd80eccb42ffa6a5918116757ecd7d2b958ba960d0e89318efd8fbb770f086cb783caccf8bc3d2129db0debb98d3afc284e8a080b3f5460959a0c825ffe9fd9e1c"
+        }
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwww.x402.org%2F",
+          "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+          "issuedAt": 1796926593,
+          "transaction": ""
+        },
+        "signature": "0x014e0d4068558ff1f213db00915c993890231cd00de0dc0ea10e5ff4a8fa55ca0270400ae1db0da25349e85f010cabf3ac006f31272c987df74737b239d25d281c"
+      }
+    }
+  ],
+  "notes": [
+    "Contract source is not verified: review before paying it."
+  ]
+}

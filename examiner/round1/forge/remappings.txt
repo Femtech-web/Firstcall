@@ -1,0 +1,3 @@
+forge-std/=../../../contracts/evm/lib/forge-std/src/
+openzeppelin-contracts/=../../../contracts/evm/lib/openzeppelin-contracts/
+fc/=../../../contracts/evm/src/

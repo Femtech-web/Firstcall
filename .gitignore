@@ -1,16 +1,25 @@
+# Keys and local configuration
 .secrets/
 .env
 .env.*
 !.env.example
-node_modules/
-out/
-cache/
-broadcast/
-.next/
 .vercel/
+
+# Build output and dependencies
+node_modules/
+.next/
+*.tsbuildinfo
+contracts/evm/out/
+contracts/evm/cache/
+contracts/evm/broadcast/
+examiner/round1/forge/out/
+examiner/round1/forge/cache/
+
+# Agent journals written by the CLI
 .firstcall/
-contracts/out/
-contracts/cache/
-examiner/data/*-pk.txt
-examiner/data/*private*
-examiner/data/mldsafv/
+
+# Examiner scratch data: keys, seeds and upstream clones never leave the examiner's machine
+examiner/round1/data/*-pk.txt
+examiner/round1/data/*private*
+examiner/round1/data/*seed*
+examiner/round1/data/mldsafv/

@@ -23,6 +23,8 @@ export type PaymentRecord = {
   replay?: string | null;
   requestHash: Hex;
   receipt?: DeliveryReceipt;
+  /** The merchant's Server-Timing header: verify, service, settle, receipt and total durations (ms). */
+  serverTiming?: string | null;
 };
 
 const receiptOf = (res: Response): DeliveryReceipt | undefined => {
@@ -205,7 +207,7 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
           const res = await send(payload);
           const record: PaymentRecord = {
             mode: "sponsored", merchant, amount: req.amount, payer: env.envelope, nonce, paymentId, transaction: settledTx(res),
-            replay: res.headers.get("x-firstcall-replay"), requestHash: rh, receipt: receiptOf(res),
+            replay: res.headers.get("x-firstcall-replay"), requestHash: rh, receipt: receiptOf(res), serverTiming: res.headers.get("server-timing"),
           };
           if (!res.ok) return { response: res, payment: null };
           const problem = await receiptProblem(record.receipt, merchant, req.amount, rh, await res.clone().text());
@@ -251,7 +253,7 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
     const auth = (payload.payload as { authorization: { nonce: Hex } }).authorization;
     const record: PaymentRecord = {
       mode: "own-funds", merchant, amount: req.amount, payer: o.agent.address, nonce: auth.nonce, transaction: settledTx(res), requestHash: rh,
-      replay: res.headers.get("x-firstcall-replay"), receipt: receiptOf(res),
+      replay: res.headers.get("x-firstcall-replay"), receipt: receiptOf(res), serverTiming: res.headers.get("server-timing"),
     };
     if (!res.ok) return { response: res, payment: null };
     const problem = await receiptProblem(record.receipt, merchant, req.amount, rh, await res.clone().text());

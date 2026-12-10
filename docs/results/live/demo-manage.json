@@ -1,0 +1,48 @@
+[
+  {
+    "at": "2026-12-10T18:37:15.511Z",
+    "action": "close",
+    "args": [
+      "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+    ],
+    "tx": "0xab424ea3b005c6d64e3e4633587f55eb0ba1cdee47cb6b28d47942559c4029b3",
+    "status": "success",
+    "gasUsed": "67221"
+  },
+  {
+    "at": "2026-12-10T18:37:28.949Z",
+    "action": "open",
+    "args": [
+      "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "0.02",
+      "3",
+      "0.80"
+    ],
+    "tx": "0x0ddf457528a3e899d6fdc631b6bce9a9e962e38792db2fc645cda666d5021dde",
+    "status": "success",
+    "gasUsed": "4045516"
+  },
+  {
+    "at": "2026-12-10T18:38:37.201Z",
+    "action": "close",
+    "args": [
+      "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    ],
+    "tx": "0x086a7c75e9be2b2960c22d4c95d7f6556d9fdb2b61e8568eabcc9869453abc91",
+    "status": "success",
+    "gasUsed": "67221"
+  },
+  {
+    "at": "2026-12-10T18:42:35.766Z",
+    "action": "open",
+    "args": [
+      "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "0.01",
+      "3",
+      "0.40"
+    ],
+    "tx": "0x6710d7c5df4894f7d6901562f7c30063c9584b96536160f8f8ea44393a7f8837",
+    "status": "success",
+    "gasUsed": "4047919"
+  }
+]

@@ -86,7 +86,7 @@ Rule: removing power is cheap; granting power or moving money elsewhere needs th
 
 Founder lessons this applies:
 - Revoking authority never strands money. `returnHome` needs no PQ signature, no issuer and no operator.
-- Recovery does not add a trusted party. Unused funds can only go back to where they came from.
+- Recovery does not add a trusted party. Unused funds can only go to the home address fixed at creation, which must differ from the operational key. (The contract enforces home ≠ owner; it cannot know that home really belongs to the funder.)
 - The degraded state is cheap: pausing, revoking and returning home are ordinary ECDSA calls.
 - Hybrid actions carry a per-action nonce and deadline, and are signed over the treasury address and chain ID.
 
@@ -224,7 +224,7 @@ Every metric the console shows must come out of `verify` with the same value.
 
 ## 12. Scope
 
-Must: sections 3–6, AC-1 to AC-22, two merchants, the deterministic agent, console, `verify`, examiner report, README, threat model, JUDGE.md, video.
+Must: sections 3–6, AC-1 to AC-22, two merchants, the deterministic agent, console, `verify`, examiner report, README, threat model, docs/JUDGING.md, video.
 
 Should: verifier V-a; source verification on the explorer; the sponsored-access disclosure fields from x402 issue #4548 in the client.
 
@@ -242,7 +242,7 @@ Cut order if late: LLM → third merchant → analytics polish → explorer veri
 | 18:30 | G3: verifier gate V decided; live hybrid action or disclosed V-c |
 | 19:00 | Independent examiner starts (fresh agent, this spec + addresses only) |
 | 22:30 | G4: live negative scenarios done; console live; examiner findings fixed |
-| 03:30 | Docs, JUDGE.md, video done |
+| 03:30 | Docs, docs/JUDGING.md, video done |
 | 06:00 | Submitted (2-hour buffer before 08:00) |
 
 ## 14. Provenance and licenses
@@ -268,3 +268,11 @@ Recorded here so the examiner can check the implementation against what was actu
 5. **Time.** Payment windows use wall-clock time. Aevum's latest block timestamp was observed up to 496 s behind real time, and facilitators judge windows by their own clocks.
 6. **Own-funds budget.** Spending is derived from the journal, counting only nonces tUSD8 shows as used, so it survives restarts.
 7. **Verifier gate V outcome.** V-b was chosen: eth-act opt-v3, unmodified, with the key-exclusivity argument and tests in [PQ.md](PQ.md). V-a (patched ZKNox) was not needed.
+
+8. **Independent examination findings (fixed in factory v3).**
+   - `fundEnvelope` now refuses a closed envelope.
+   - `returnHome` sweeps every envelope, closed ones included, since tokens can reach a closed envelope by a plain transfer.
+   - The envelope implementation is locked in its constructor.
+
+   The demo campaign remains on factory v2 (source at commit `ab03221`). The fixes are proven live in the `fixcheck-v3` campaign.
+9. **Reopened envelopes.** Reopening a merchant's envelope (hybrid `openEnvelope`) creates a new payer address, so agents' per-merchant quotas start again there. A sponsor reopening an envelope is choosing that.

@@ -8,9 +8,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
   },
   "dependencies": {
+    "@firstcall/agent": "workspace:*",
+    "@firstcall/ledger": "workspace:*",
     "@firstcall/sdk": "workspace:*",
     "@x402/core": "2.33.0",
     "@x402/evm": "2.33.0",
@@ -19,9 +22,7 @@
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "viem": "2.48.11",
-    "@firstcall/agent": "workspace:*",
-    "@firstcall/ledger": "workspace:*"
+    "viem": "2.48.11"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -29,6 +30,7 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "tailwindcss": "4.3.5",
+    "tsx": "4.20.6",
     "typescript": "5.9.3"
   }
 }

@@ -9,6 +9,7 @@
   "scripts": {
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm --filter @firstcall/ledger exec tsx src/verify.ts"
+    "verify": "pnpm --filter @firstcall/ledger exec tsx src/verify.ts",
+    "firstcall": "pnpm --filter @firstcall/cli firstcall"
   }
 }
