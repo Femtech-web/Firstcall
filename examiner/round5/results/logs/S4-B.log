@@ -1,0 +1,4 @@
+[S4-B 22:59:31.956] listening 9111 rpc http://127.0.0.1:9110
+[S4-B 22:59:32.466] answered 402 ?q=s4-b  supported;dur=2, total;dur=31
+[S4-B 22:59:32.817] service ran for ?q=s4-b run 1
+[S4-B 22:59:32.865] answered 200 ?q=s4-b  verify;dur=17, service;dur=0, settle;dur=42, receipt;dur=2, total;dur=79

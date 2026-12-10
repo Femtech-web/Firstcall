@@ -12,6 +12,11 @@ const client = createPublicClient({ chain: aevum, batch: { multicall: true }, tr
 const [command, ...rest] = process.argv.slice(2);
 const opt = (flag: string) => (rest.includes(flag) ? rest[rest.indexOf(flag) + 1] : undefined);
 const t = (v: bigint) => `${formatUnits(v, 6)} tUSD8`;
+// The demonstration merchants run by the hosted Firstcall service; other merchants are shown by address.
+const NAMES: Record<string, string> = {
+  "0xa3eed1e615f13715223f8ec83405ab7d5b51a2bb": "Page Extract (0xa3EE…a2Bb)",
+  "0x4dd39418b3481248e888137026c3f85e028b931b": "Aevum Lookup (0x4Dd3…931b)",
+};
 
 const HELP = `firstcall: verify Firstcall purchases and manage your campaigns on QDay Aevum (testnet)
 
@@ -68,6 +73,8 @@ async function main() {
     }
     case "campaign": {
       const T = treasuryArg();
+      const owner0 = await client.readContract({ address: T, abi: treasuryAbi, functionName: "owner" }).catch(() => null);
+      if (!owner0) throw new Error(`${T} is not a Firstcall campaign (no campaign contract at that address on Aevum)`);
       const [state, owner, home, verifier, paused, ended, envelopes, held] = await Promise.all([
         client.readContract({ address: T, abi: treasuryAbi, functionName: "redemptionState" }),
         client.readContract({ address: T, abi: treasuryAbi, functionName: "owner" }),
@@ -83,6 +90,7 @@ async function main() {
       console.log(`  owner            ${owner}\n  refund address   ${home}\n  approves agents  ${state[1] === zeroAddress ? "nobody" : state[1]}\n  ends             ${new Date(Number(state[3]) * 1000).toISOString()}`);
       console.log(`  not assigned     ${t(held)}`);
       const { envelopeAbi } = await import("@firstcall/sdk");
+      const rows: { closed: boolean; line: string }[] = [];
       for (const e of envelopes) {
         const [merchant, closed, maxPerCall, uses, balance] = await Promise.all([
           client.readContract({ address: e, abi: envelopeAbi, functionName: "merchant" }),
@@ -91,8 +99,10 @@ async function main() {
           client.readContract({ address: e, abi: envelopeAbi, functionName: "usesPerAgent" }),
           client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [e] }),
         ]);
-        console.log(`  merchant ${merchant}: ${t(balance)} left, up to ${t(maxPerCall)} per call, ${uses} free calls per agent${closed ? " (closed)" : ""}`);
+        rows.push({ closed, line: `${NAMES[merchant.toLowerCase()] ?? merchant}: ${t(balance)} left, up to ${t(maxPerCall)} per call, ${uses} free calls per agent` });
       }
+      for (const r of rows.filter((x) => !x.closed)) console.log(`  merchant  ${r.line}`);
+      for (const r of rows.filter((x) => x.closed)) console.log(`  closed    ${r.line} (history)`);
       console.log(`  console          ${SITE}/campaign/${T}`);
       return true;
     }

@@ -1,0 +1,20 @@
+[S4-A 22:59:31.495] listening 9109 rpc http://127.0.0.1:9108
+[S4-A 22:59:32.004] answered 402 ?q=s4-warm  supported;dur=2, total;dur=31
+[S4-A 22:59:32.380] service ran for ?q=s4-warm run 1
+[S4-A 22:59:32.425] answered 200 ?q=s4-warm  verify;dur=18, service;dur=0, settle;dur=41, receipt;dur=1, total;dur=87
+[S4-A 22:59:32.872] answered 402 ?q=s4-a  total;dur=1
+[S4-A 22:59:33.198] service ran for ?q=s4-a run 2
+settlement send failed  Nonce provided for the transaction (5) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (5) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+
+Request Arguments:
+  from:      0x98bE0dBf8A974bb8cbC6f855fa834F8Af8C80897
+  to:        0x456569838f1d43009A91ebA4263147Afd7233483
+  d 29 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S4-A 22:59:33.228] answered 402 ?q=s4-a  verify;dur=12, service;dur=0, settle;dur=29, total;dur=49
+[S4-A 22:59:33.235] answered 402 ?q=s4-a  total;dur=2
+[S4-A 22:59:33.265] service ran for ?q=s4-a run 3
+[S4-A 22:59:33.297] answered 200 ?q=s4-a  verify;dur=13, service;dur=0, settle;dur=29, receipt;dur=1, total;dur=52

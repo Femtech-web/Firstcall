@@ -1,6 +1,6 @@
 {
   "name": "@firstcall/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sponsored x402 payments for AI agents on QDay Aevum: pay from a sponsor's campaign, never twice for one request, never silently from the agent's own funds.",
   "keywords": [
     "x402",

@@ -1,0 +1,64 @@
+{
+  "r1": {
+    "q": "s0-sponsored",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xa6d9d2eb541cc46ad293bfb921de746cfaf8623d75c3a98e6c52efd6532bd979",
+    "receiptTx": "0xa6d9d2eb541cc46ad293bfb921de746cfaf8623d75c3a98e6c52efd6532bd979",
+    "serverTiming": "verify;dur=1373, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=1442",
+    "body": "{\"q\":\"s0-sponsored\",\"instance\":\"S0-A\",\"run\":1}",
+    "nonce": "0xe2a44b9af0b80d91ab012a3cd26129dedd5f29b12905024e9f101dc700b7db00",
+    "payer": "0x129775FbDC9B9eBA181F2fbe4C8c48dF342e8166",
+    "ms": 1846
+  },
+  "r3": {
+    "q": "s0-own",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0x330903ba28b22fa7c83e037e55165786d3ffda7608b93805ee4e92dc7f517538",
+    "receiptTx": "0x330903ba28b22fa7c83e037e55165786d3ffda7608b93805ee4e92dc7f517538",
+    "serverTiming": "verify;dur=507, service;dur=0, settle;dur=23, receipt;dur=1, total;dur=534",
+    "body": "{\"q\":\"s0-own\",\"instance\":\"S0-A\",\"run\":2}",
+    "nonce": "0xaf159bfc0b9a8dc181b786005365af7f83434e4482eab3b3c790059bd01e9581",
+    "payer": "0x469f36f5337367BcA69083f423ad3dF677BB8933",
+    "ms": 547
+  },
+  "merchantDelta": "40000",
+  "facTxs": [
+    {
+      "block": 5367106,
+      "nonce": 0,
+      "hash": "0xa6d9d2eb541cc46ad293bfb921de746cfaf8623d75c3a98e6c52efd6532bd979",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367107,
+      "nonce": 1,
+      "hash": "0x330903ba28b22fa7c83e037e55165786d3ffda7608b93805ee4e92dc7f517538",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRuns": 2,
+  "journal1": [
+    {
+      "index": 0,
+      "payer": "0x129775FbDC9B9eBA181F2fbe4C8c48dF342e8166",
+      "nonce": "0xe2a44b9af0b80d91ab012a3cd26129dedd5f29b12905024e9f101dc700b7db00",
+      "validBefore": "1796943171",
+      "usedOnChain": true
+    }
+  ],
+  "journal3": [
+    {
+      "index": -1,
+      "payer": "0x469f36f5337367BcA69083f423ad3dF677BB8933",
+      "nonce": "0xaf159bfc0b9a8dc181b786005365af7f83434e4482eab3b3c790059bd01e9581",
+      "validBefore": "1796943173",
+      "usedOnChain": true
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { x402Facilitator } from "@x402/core/facilitator";
 import { toFacilitatorEvmSigner } from "@x402/evm";
 import { ExactEvmScheme } from "@x402/evm/exact/facilitator";
 import { createWalletClient, http, publicActions } from "viem";
-import { AEVUM_EXPLORER, AEVUM_NETWORK, AEVUM_RPC, aevum } from "@firstcall/sdk";
+import { AEVUM_NETWORK, AEVUM_RPC, aevum } from "@firstcall/sdk";
 import { facilitatorAccount } from "./config";
 
 // The official facilitator, unmodified, registered for Aevum. One instance per server process.
@@ -18,35 +18,18 @@ export function facilitator(): x402Facilitator {
       pollingInterval: 500,
       transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }),
     }).extend(publicActions);
-    // Settlements are serialized, so this instance counts its own nonces: it looks the nonce up once, then
-    // increments, and looks again after any failed send. Aevum's eth_getTransactionCount and eth_gasPrice
-    // sometimes stall for 30 s or more while the rest of the RPC answers in about a second; when they do, the
-    // nonce comes from the explorer (the last one this key sent, plus one) and the last known gas price is reused.
-    // A stale nonce makes the send fail and the next settlement look it up again; nothing is signed twice.
+    // Settlements are serialized, so this instance counts its own nonces: it asks the chain once, then
+    // increments, and asks again after any failed send. If the chain does not answer it fails before signing
+    // (the agent re-sends the same signed payment later); it never guesses a nonce. Every settlement uses one
+    // fixed gas price (Aevum's is 1 gwei), so two instances sharing the key cannot replace each other's
+    // pending transaction, and a replaced transaction is never accepted as this payment (examiner round 5).
     let nextNonce: number | undefined;
-    let gasPrice: bigint | undefined;
+    const GAS_PRICE = 1_000_000_000n;
     const within = <T>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("rpc timeout")), ms))]);
-    const lookupNonce = async () => {
-      try {
-        return await within(client.getTransactionCount({ address: account.address, blockTag: "pending" }), 8_000);
-      } catch {
-        const res = await fetch(`${AEVUM_EXPLORER}/api/v2/addresses/${account.address}/transactions?filter=from`, { signal: AbortSignal.timeout(10_000), cache: "no-store" });
-        const { items } = (await res.json()) as { items: { nonce: number }[] };
-        return items.length ? Math.max(...items.map((t) => t.nonce)) + 1 : 0;
-      }
-    };
-    const price = async () => {
-      try {
-        gasPrice = await within(client.getGasPrice(), 8_000);
-      } catch {
-        gasPrice ??= 1_100_000_000n;
-      }
-      return gasPrice;
-    };
     const writeContract = async (args: Parameters<typeof client.writeContract>[0]) => {
-      nextNonce ??= await lookupNonce();
+      nextNonce ??= await within(client.getTransactionCount({ address: account.address, blockTag: "pending" }), 8_000);
       try {
-        const hash = await client.writeContract({ ...args, nonce: nextNonce, gasPrice: await price(), type: "legacy" } as never);
+        const hash = await client.writeContract({ ...args, nonce: nextNonce, gasPrice: GAS_PRICE, type: "legacy" } as never);
         nextNonce++;
         return hash;
       } catch (e) {
@@ -57,8 +40,13 @@ export function facilitator(): x402Facilitator {
         throw e;
       }
     };
+    const waitForTransactionReceipt = async (a: Parameters<typeof client.waitForTransactionReceipt>[0]) => {
+      const r = await client.waitForTransactionReceipt({ ...a, timeout: Math.min(a.timeout ?? 40_000, 40_000) });
+      if (r.transactionHash !== a.hash) throw new Error("settlement replaced by another transaction");
+      return r;
+    };
     // viem's generic simulateCalls signature is wider than x402's; the runtime object is the one x402 documents.
-    const signer = toFacilitatorEvmSigner({ ...client, writeContract, address: account.address } as never);
+    const signer = toFacilitatorEvmSigner({ ...client, writeContract, waitForTransactionReceipt, address: account.address } as never);
     instance = new x402Facilitator().register(AEVUM_NETWORK, new ExactEvmScheme(signer));
   }
   return instance;

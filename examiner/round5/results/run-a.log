@@ -1,0 +1,26 @@
+[orch    0.0s] setting up fork campaign
+[orch    6.1s] treasury 0xff5809f32D42b35942Cd26bBBdCE91CA49C7C881 envelope 0xc5b92341D8405ddb41A08bb5b4De506Ca1dac134 merchant 0x407307dfe1AF153018e9687f66d137bDBbCBB86C facilitator 0x92Fe2b4ceAa5d34E1BE9D3A31F9ecAD847dA4891
+[orch    6.1s] ===== S2 =====
+[orch    6.1s] S2 cross-instance: cold B in an RPC stall takes the explorer nonce (pending tx not indexed) and 1.1 gwei
+   [S2-A 22:53:13.594] listening 9101 rpc http://127.0.0.1:9100
+   [S2-A 22:53:13.680] answered 402 ?q=S2-warm  supported;dur=2, total;dur=40
+   [S2-A 22:53:14.366] service ran for ?q=S2-warm run 1
+   [S2-A 22:53:14.430] answered 200 ?q=S2-warm  verify;dur=321, service;dur=0, settle;dur=58, receipt;dur=2, total;dur=417
+[orch    8.4s] agent0-sponsored pay S2-warm -> 200  0xbcfc9ba163e6b0b2dd771c0a0acb0d14f96002f1a71721a97170f08fb9aee921  809 ms verify;dur=321, service;dur=0, settle;dur=58, receipt;dur=2, total;dur=417
+   [S2-B 22:53:15.216] listening 9103 rpc http://127.0.0.1:9102
+   [S2-A 22:53:15.234] answered 402 ?q=S2-a  total;dur=2
+   [S2-A 22:53:15.558] service ran for ?q=S2-a run 2
+[orch    9.7s] pool after A {"pending":[{"nonce":1,"hash":"0x72c3e0893f56dd18263d206b3a04ce23afe4610f6cfd3c48bf612548128a6cbc","gasPrice":"1 gwei"}],"queued":[]}
+   [S2-B 22:53:15.810] answered 402 ?q=S2-b  supported;dur=2, total;dur=43
+   [S2-B 22:53:16.171] service ran for ?q=S2-b run 1
+[orch   26.8s] pool after B {"pending":[{"nonce":1,"hash":"0x35b3d6be0872795e825d977e75f5e3019823c1c98161bf6ac6fd253781ded575","gasPrice":"1.1 gwei"}],"queued":[]}
+   [S2-B 22:53:33.078] answered 200 ?q=S2-b  verify;dur=22, service;dur=0, settle;dur=16898, receipt;dur=3, total;dur=16947
+[orch   27.0s] agent1-sponsored pay S2-b -> 200  0x35b3d6be0872795e825d977e75f5e3019823c1c98161bf6ac6fd253781ded575  17333 ms verify;dur=22, service;dur=0, settle;dur=16898, receipt;dur=3, total;dur=16947
+   [S2-A 22:53:33.960] answered 200 ?q=S2-a  verify;dur=13, service;dur=0, settle;dur=18396, receipt;dur=2, total;dur=18425
+[orch   27.9s] agent0-sponsored pay S2-a -> 200  0x72c3e0893f56dd18263d206b3a04ce23afe4610f6cfd3c48bf612548128a6cbc  18737 ms verify;dur=13, service;dur=0, settle;dur=18396, receipt;dur=2, total;dur=18425
+[orch   28.2s] facts {"aTxReceipt":"no receipt (never mined)","bTxReceipt":{"status":"success","block":5367125},"merchantDelta":"20000","envelopeDelta":"20000","facTxs":[{"block":5367125,"nonce":1,"hash":"0x35b3d6be0872795e825d977e75f5e3019823c1c98161bf6ac6fd253781ded575","gasPrice":"1.1 gwei","status":"success"}],"serviceRunsA":2,"serviceRunsB":1}
+   [S2-A 22:53:34.296] answered 402 ?q=S2-a  total;dur=2
+   [S2-A 22:53:34.314] answered 200 ?q=S2-a cache total;dur=1
+[orch   28.3s] agent0-sponsored pay S2-a -> 200 cache 0x72c3e0893f56dd18263d206b3a04ce23afe4610f6cfd3c48bf612548128a6cbc  28 ms total;dur=1
+[orch   28.3s] ===== S3 =====
+[orch   28.3s] S3 control: same race but B's eth_gasPrice answers 1 gwei (no price bump)

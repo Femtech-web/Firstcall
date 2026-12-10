@@ -94,16 +94,16 @@ export default function Campaigns() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-sm">
               <thead className="text-left text-faint">
-                <tr><th className="py-1.5 font-normal">Campaign</th><th className="font-normal">Owner</th><th className="font-normal">Budget at launch</th><th className="font-normal">Planned end</th><th /></tr>
+                <tr><th className="py-1.5 font-normal">Campaign</th><th className="font-normal">Owner</th><th className="font-normal">Budget at launch</th><th className="font-normal">Planned end</th><th className="text-right font-normal">Details</th></tr>
               </thead>
               <tbody className="tabular-nums">
                 {items.map((c) => (
                   <tr key={c.treasury} className="border-t border-line">
-                    <td className="hash py-2">{short(c.treasury)}{c.treasury === DEMO_TREASURY && <span className="ml-2 font-sans text-xs text-amber">demo</span>}</td>
+                    <td className="hash py-2"><Link href={`/campaign/${c.treasury}`} className="hover:text-amber">{short(c.treasury)}</Link>{c.treasury === DEMO_TREASURY && <span className="ml-2 font-sans text-xs text-amber">demo</span>}</td>
                     <td className="hash text-faint">{short(c.owner)}</td>
                     <td>{usd8(c.budget)} tUSD8</td>
                     <td className={c.end < now ? "text-faint" : ""}>{c.end < now ? "ended " : ""}{new Date(c.end * 1000).toLocaleDateString()}</td>
-                    <td className="text-right"><Link href={`/campaign/${c.treasury}`} className="text-amber hover:underline">open</Link></td>
+                    <td className="text-right"><Link href={`/campaign/${c.treasury}`} className="text-amber hover:underline">View</Link></td>
                   </tr>
                 ))}
               </tbody>

@@ -1,0 +1,4 @@
+[S2-B 22:53:15.216] listening 9103 rpc http://127.0.0.1:9102
+[S2-B 22:53:15.810] answered 402 ?q=S2-b  supported;dur=2, total;dur=43
+[S2-B 22:53:16.171] service ran for ?q=S2-b run 1
+[S2-B 22:53:33.078] answered 200 ?q=S2-b  verify;dur=22, service;dur=0, settle;dur=16898, receipt;dur=3, total;dur=16947

@@ -51,6 +51,7 @@ function History({ treasury, kind, merchants, reloadKey }: { treasury: Address; 
   const [merchant, setMerchant] = useState("");
   const [order, setOrder] = useState<"desc" | "asc">("desc");
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const sponsored = kind === "sponsored";
 
   const fetchPage = useCallback(
     async (after: string | null) => {
@@ -87,11 +88,10 @@ function History({ treasury, kind, merchants, reloadKey }: { treasury: Address; 
     return () => clearTimeout(id);
   }, [fetchPage, search, reloadKey]);
 
-  const sponsored = kind === "sponsored";
   return (
     <div>
       <div className="mt-3 flex flex-wrap gap-2 text-sm">
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by agent address or transaction" aria-label="Search purchases" className="hash min-w-0 flex-1 rounded-lg border border-line bg-ink px-3 py-1.5 outline-none focus:border-amber" />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by agent address or transaction" aria-label={sponsored ? "Search purchases paid by the sponsor" : "Search purchases agents paid themselves"} className="hash min-w-0 basis-full rounded-lg border border-line bg-ink px-3 py-1.5 outline-none focus:border-amber sm:flex-1 sm:basis-auto" />
         <select value={merchant} onChange={(e) => setMerchant(e.target.value)} aria-label="Filter by merchant" className="rounded-lg border border-line bg-ink px-2 py-1.5">
           <option value="">All merchants</option>
           {[...new Map(merchants.map((m) => [m.merchant, m])).values()].map((m) => (
@@ -116,7 +116,7 @@ function History({ treasury, kind, merchants, reloadKey }: { treasury: Address; 
           <table className="w-full min-w-[640px] text-sm">
             <thead className="text-left text-faint">
               <tr>
-                <th className="py-1.5 font-normal">When</th>
+                <th className="py-1.5 font-normal">When (your time)</th>
                 <th className="font-normal">Agent</th>
                 <th className="font-normal">Merchant</th>
                 <th className="font-normal">{sponsored ? "Free call" : "Paid how"}</th>
@@ -170,6 +170,7 @@ export default function CampaignConsole() {
   const treasury = isAddress(params.treasury) ? getAddress(params.treasury) : null;
   const [l, setL] = useState<Summary | null>(null);
   const [loadState, setLoadState] = useState<"loading" | "indexing" | "ready" | "failed">("loading");
+  const [notCampaign, setNotCampaign] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [notice, setNotice] = useState<{ kind: "ok" | "bad" | "info"; text: string; tx?: string } | null>(null);
@@ -192,6 +193,11 @@ export default function CampaignConsole() {
         setTimeout(load, 3000);
         return;
       }
+      if (res.status === 404) {
+        setNotCampaign(true);
+        setLoadState("failed");
+        return;
+      }
       if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
       setL(body);
       setLoadState("ready");
@@ -212,7 +218,7 @@ export default function CampaignConsole() {
 
   const isOwner = Boolean(wallet && l && getAddress(wallet.account) === getAddress(l.state.owner));
   const hybrid = Boolean(l && l.state.verifier !== zeroAddress);
-  const status = !l ? "Loading" : l.state.ended ? "Ended" : l.state.paused ? "Paused" : l.state.issuer === zeroAddress ? "Not admitting new agents" : l.state.active ? "Active" : "Expired";
+  const status = notCampaign ? "Not a campaign" : !l ? "Loading" : l.state.ended ? "Ended" : l.state.paused ? "Paused" : l.state.issuer === zeroAddress ? "Not admitting new agents" : l.state.active ? "Active" : "Expired";
   const statusColor = status === "Active" ? "bg-ok/15 text-ok" : status === "Loading" ? "bg-panel-2 text-muted" : "bg-bad/15 text-bad";
   const unassigned = l ? BigInt(l.treasuryBalance) : 0n;
   const withMerchants = l ? l.envelopes.reduce((x, e) => x + BigInt(e.balance), 0n) : 0n;
@@ -225,7 +231,7 @@ export default function CampaignConsole() {
     ? { label: "Post-quantum protection: on", style: "bg-amber-dim text-amber", text: "Adding money, restarting, approving agents again and withdrawing need the owner's wallet and its ML-DSA-65 (post-quantum) key, both checked on Aevum. Stopping things needs only the wallet." }
     : pqReady
       ? { label: "Post-quantum protection: ready, not on", style: "bg-panel-2 text-muted", text: "A post-quantum key was committed at launch but is not switched on yet. Until it is, the owner's wallet alone controls every action. Switching it on takes one command, shown to the owner below." }
-      : { label: "Standard protection", style: "bg-panel-2 text-muted", text: "The owner's wallet controls every action. Unused money can still only go to the fixed refund address. Post-quantum protection can only be chosen at launch." };
+      : { label: "Standard protection", style: "bg-panel-2 text-muted", text: "The owner's wallet alone controls every action, including withdrawals to any address, so keep it safe. Ending the campaign always refunds the fixed refund address. Post-quantum protection can only be chosen at launch." };
   const cli = (action: string) => `FIRSTCALL_OWNER_KEY=… FIRSTCALL_PQ_SEED_FILE=owner.pq npx @firstcall/cli manage ${treasury} ${action}`;
 
   async function run(label: string, confirmText: string | null, action: (w: Wallet) => Promise<Hex>) {
@@ -297,7 +303,7 @@ export default function CampaignConsole() {
         {l && <span className={`rounded-full px-2.5 py-0.5 text-xs ${protection.style}`}>{protection.label}</span>}
       </div>
       <p className="mt-1 text-sm text-muted">
-        <Addr a={treasury} /> {l && <>· ends {new Date(l.state.end * 1000).toUTCString().replace(" GMT", " UTC")}</>}
+        <Addr a={treasury} /> {l && <>· {l.state.ended ? "ended; unused money returned to the refund address" : `ends ${new Date(l.state.end * 1000).toUTCString().replace(" GMT", " UTC")}`}</>}
       </p>
       {l && <p className="mt-1 max-w-3xl text-xs text-faint">{protection.text}</p>}
       {loadState === "indexing" && (
@@ -305,7 +311,11 @@ export default function CampaignConsole() {
       )}
       {loadState === "failed" && (
         <p className="mt-4 rounded-lg border border-bad/40 bg-bad/10 p-3 text-sm text-bad">
-          Could not load this campaign: {error}. <button onClick={load} className="underline">Try again</button>
+          {notCampaign ? (
+            <>This address is not a Firstcall campaign. <Link href="/campaign" className="underline">Find a campaign</Link></>
+          ) : (
+            <>Could not load this campaign. {error} <button onClick={load} className="underline">Try again</button></>
+          )}
         </p>
       )}
 
@@ -335,7 +345,7 @@ export default function CampaignConsole() {
       </div>
 
       <section className="mt-8 grid gap-6 lg:grid-cols-3">
-        <div className="card p-5 lg:col-span-2">
+        <div className="card min-w-0 p-5 lg:col-span-2">
           <div className="label">Merchants you pay for</div>
           <p className="mt-1 text-xs text-faint">Each merchant has its own allowance: the most it can ever receive from this campaign. Agents get a fixed number of free calls at each.</p>
           <div className="overflow-x-auto">
@@ -350,7 +360,7 @@ export default function CampaignConsole() {
                     <td>{usd8(e.maxPerCall)}</td>
                     <td>{e.usesPerAgent}</td>
                     <td>{usd8(e.paid)}</td>
-                    <td>{usd8(e.balance)}{e.closed ? " (closed)" : null}</td>
+                    <td>{usd8(e.balance)}{e.closed ? " (earlier budget, closed)" : null}</td>
                     <td className="text-right">
                       {isOwner && !e.closed && (
                         <button
@@ -375,11 +385,11 @@ export default function CampaignConsole() {
           </div>
         </div>
 
-        <div className="card p-5">
+        <div className="card min-w-0 p-5">
           <div className="label">Who controls this campaign</div>
           <dl className="mt-3 space-y-2.5 text-sm">
             <div><div className="flex justify-between gap-3"><dt className="text-muted">Owner</dt><dd>{l ? <Addr a={l.state.owner} /> : "…"}</dd></div><span className={help}>The only wallet that can change the campaign.</span></div>
-            <div><div className="flex justify-between gap-3"><dt className="text-muted">Refund address</dt><dd>{l ? <Addr a={l.state.home} /> : "…"}</dd></div><span className={help}>Unused money can only ever go here. It is fixed and differs from the owner.</span></div>
+            <div><div className="flex justify-between gap-3"><dt className="text-muted">Refund address</dt><dd>{l ? <Addr a={l.state.home} /> : "…"}</dd></div><span className={help}>Ending the campaign always refunds here. It is fixed and differs from the owner.</span></div>
             <div>
               <div className="flex justify-between gap-3">
                 <dt className="text-muted">Who approves agents</dt>
@@ -389,9 +399,15 @@ export default function CampaignConsole() {
             </div>
           </dl>
           {!wallet ? (
-            <button onClick={async () => { try { setWallet(await connectWallet()); } catch (e) { setNotice({ kind: "bad", text: explain(e) }); } }} className="mt-4 w-full rounded-lg border border-line py-2 text-sm hover:bg-panel-2">
-              Connect the owner&apos;s wallet to manage
-            </button>
+            <>
+              <button onClick={async () => { try { setWallet(await connectWallet()); } catch (e) { setNotice({ kind: "bad", text: explain(e) }); } }} className="mt-4 w-full rounded-lg border border-line py-2 text-sm hover:bg-panel-2">
+                Connect the owner&apos;s wallet to manage
+              </button>
+              <p className="mt-2 text-xs text-faint">
+                The owner can pause or resume spending, stop or restart approving agents, add money, give a merchant more, stop paying a merchant,
+                create invite links, and end the campaign with a refund.
+              </p>
+            </>
           ) : !isOwner ? (
             <p className="mt-4 text-xs text-faint">Connected as {short(wallet.account)}, which is not the owner. Anyone can read this campaign; only its owner can change it.</p>
           ) : (

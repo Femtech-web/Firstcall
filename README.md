@@ -310,7 +310,7 @@ The demo campaign runs on factory v2 (source at commit `ab03221`), which lacks o
 | Next | An independent merchant on a campaign, and conversion measured per cohort: how many sponsored agents later pay for themselves |
 | Next | Eligibility plug-ins for the issuer: agent registries (ERC-8004), proof of a funded owner, platform attestations |
 | Then | QDay's native ML-DSA precompile in place of the bytecode verifier, through the treasury's verifier slot (`setVerifier`, with proof of possession) |
-| Then | Publish `@firstcall/sdk`, and a merchant middleware that signs delivery receipts |
+| Then | A merchant middleware package that signs delivery receipts, and hosted settlement for campaign merchants |
 | Later | Campaigns that pay per verified self-paid purchase, settled from the same ledger |
 
 ## Hackathon

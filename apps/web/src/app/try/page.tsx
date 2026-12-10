@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { useSearchParams } from "next/navigation";
 import { formatUnits, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
-import { PersistentJournal, TUSD8, createFirstcallFetch, tokenAbi, type Attempt, type FirstcallEvent, type Voucher } from "@firstcall/sdk";
+import { PersistentJournal, TUSD8, createFirstcallFetch, tokenAbi, treasuryAbi, type Attempt, type FirstcallEvent, type Voucher } from "@firstcall/sdk";
 import { runCounterpartyBrief, type BriefResult } from "@firstcall/agent";
 import { publicClient as client } from "@/lib/wallet";
 import { DEMO_MERCHANTS, DEMO_TREASURY, parseInvite } from "@/lib/campaign";
@@ -48,7 +48,7 @@ function download(name: string, text: string, type: string) {
 
 function Brief({ text }: { text: string }) {
   const inline = (s: string) =>
-    s.split(/(`[^`]+`|\*\*[^*]+\*\*|https?:\/\/\S+)/).map((p, j) =>
+    s.split(/(`[^`]+`|\*\*[^*]+\*\*|https?:\/\/[^\s,]+)/).map((p, j) =>
       p.startsWith("`") ? (
         <code key={j} className="hash text-amber/90">{p.slice(1, -1)}</code>
       ) : p.startsWith("**") ? (
@@ -113,6 +113,8 @@ function TryInner() {
   const [voucher, setVoucher] = useState<Voucher | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [campaignState, setCampaignState] = useState<string | null>(null);
   const t0 = useRef(0);
   const stepStart = useRef<Partial<Record<StepKey, number>>>({});
   const current = useRef<StepKey>("access");
@@ -129,6 +131,26 @@ function TryInner() {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);
   const inviteExpired = invite && now !== null ? invite.expiry * 1000 < now : false;
+
+  useEffect(() => {
+    if (!invite) return;
+    const abi = treasuryAbi;
+    Promise.all([
+      client.readContract({ address: invite.treasury, abi, functionName: "ended" }),
+      client.readContract({ address: invite.treasury, abi, functionName: "paused" }),
+      client.readContract({ address: invite.treasury, abi, functionName: "redemptionState" }),
+    ])
+      .then(([ended, paused, state]) =>
+        setCampaignState(
+          ended ? "This campaign has ended: its unused money went back to its sponsor."
+          : paused ? "This campaign is paused by its sponsor."
+          : !state[0] ? "This campaign is no longer running."
+          : state[1] === "0x0000000000000000000000000000000000000000" ? "This campaign is not admitting new agents right now."
+          : null,
+        ),
+      )
+      .catch(() => setCampaignState("This link does not point to a Firstcall campaign."));
+  }, [invite]);
 
   const balances = useCallback(async (): Promise<Balances | null> => {
     if (!agent) return null;
@@ -163,10 +185,16 @@ function TryInner() {
       add({ kind: "plan", text: e.plan === "fresh" ? `sign a sponsored payment (use ${(e.index ?? 0) + 1})` : `${e.plan} an earlier payment for this request` });
     else if (e.type === "sponsor-unavailable") add({ kind: "warn", text: `sponsor unavailable: ${e.reason}` });
     else if (e.type === "own-funds-refused") add({ kind: "warn", text: `own funds not used (${e.reason.replace(/_/g, " ")})` });
+    else if (e.type === "not-settled") add({ kind: "warn", text: `payment not completed yet: ${e.reason}` });
     else if (e.type === "paid") {
       const who = e.record.mode === "sponsored" ? "sponsor paid" : "you paid";
-      add({ kind: "paid", text: `${who} ${usd8(e.record.amount)} tUSD8, merchant receipt verified`, tx: e.record.transaction });
-      mark(current.current, { state: "done", detail: `${usd8(e.record.amount)} tUSD8, ${e.record.mode === "sponsored" ? "paid by the sponsor" : "paid by you"}`, tx: e.record.transaction });
+      if (e.record.replay) {
+        add({ kind: "paid", text: `already paid earlier; delivered again with no new charge, receipt verified`, tx: e.record.transaction });
+        mark(current.current, { state: "done", detail: "already paid in an earlier run; delivered again, no new charge", tx: e.record.transaction });
+      } else {
+        add({ kind: "paid", text: `${who} ${usd8(e.record.amount)} tUSD8, merchant receipt verified`, tx: e.record.transaction });
+        mark(current.current, { state: "done", detail: `${usd8(e.record.amount)} tUSD8, ${e.record.mode === "sponsored" ? "paid by the sponsor" : "paid by you"}`, tx: e.record.transaction });
+      }
     }
   };
 
@@ -181,7 +209,7 @@ function TryInner() {
     t0.current = Date.now();
     current.current = "access";
     try {
-      mark("access", { state: "active", detail: "asking the campaign's issuer for a voucher…" });
+      mark("access", { state: "active", detail: "asking the sponsor for a free pass…" });
       const start = await balances();
       setBefore(start);
       add({ kind: "info", text: `agent ${short(agent.address)} holds ${start ? formatUnits(start.tUSD8, 6) : "?"} tUSD8 and ${start ? formatUnits(start.tQDAY, 18) : "?"} tQDAY` });
@@ -201,8 +229,8 @@ function TryInner() {
       }
       const v = body.voucher as Voucher;
       setVoucher(v);
-      mark("access", { state: "done", detail: `voucher for this agent, valid until ${new Date(v.expiry * 1000).toLocaleTimeString()}` });
-      add({ kind: "info", text: `voucher issued, valid until ${new Date(v.expiry * 1000).toLocaleTimeString()}` });
+      mark("access", { state: "done", detail: `free access pass for this agent, valid until ${new Date(v.expiry * 1000).toLocaleTimeString()} (your time)` });
+      add({ kind: "info", text: `free pass (voucher) issued, valid until ${new Date(v.expiry * 1000).toLocaleTimeString()} (your time)` });
 
       const jkey = `firstcall.journal.${agent.address}`;
       const journal = new PersistentJournal(store<Attempt[]>(jkey, []), (all) => save(jkey, all));
@@ -210,7 +238,13 @@ function TryInner() {
       const r = await runCounterpartyBrief({ baseUrl: window.location.origin, counterparty, documentUrl: docUrl }, paidFetch, () => undefined, onEvent);
       for (const p of r.purchases) {
         const k = SERVICE_STEP[p.service];
-        if (k && !p.payment?.transaction) mark(k, { state: "failed", detail: p.stopped ? `stopped: ${p.stopped}` : `not delivered (HTTP ${p.status})` });
+        if (k && !p.payment?.transaction)
+          mark(k, {
+            state: "failed",
+            detail: p.notSettled
+              ? "the payment did not complete yet (QDay's testnet can be slow). Run again: it collects the payment if it went through, and never pays twice."
+              : `not delivered: ${p.stopped ?? `HTTP ${p.status}`}. Nothing was charged for it.`,
+          });
       }
       const total = ((Date.now() - t0.current) / 1000).toFixed(1);
       setSteps((xs) => ({ ...xs, brief: { state: r.ok ? "done" : "failed", detail: r.ok ? `below, with sources, limitations and receipts (${total} s in all)` : "incomplete: see the notes below" } }));
@@ -235,7 +269,8 @@ function TryInner() {
   }
 
   const paid = result?.purchases.filter((p) => p.payment?.transaction) ?? [];
-  const sponsorPaid = paid.filter((p) => p.payment!.mode === "sponsored").reduce((s, p) => s + BigInt(p.payment!.amount), 0n);
+  const sponsorPaid = paid.filter((p) => p.payment!.mode === "sponsored" && !p.payment!.replay).reduce((s, p) => s + BigInt(p.payment!.amount), 0n);
+  const reDelivered = paid.filter((p) => p.payment!.replay).length;
   const youPaid = before && after ? before.tUSD8 - after.tUSD8 : null;
   const gasPaid = before && after ? before.tQDAY - after.tQDAY : null;
 
@@ -282,7 +317,7 @@ function TryInner() {
               </p>
             ) : (
               <label className="mt-2 block">
-                <span className="text-xs text-faint">Invite code</span>
+                <span className="text-xs text-faint">Invite code: a sponsor gives one to the agents it wants to reach. This public demo uses its own.</span>
                 <input value={code} onChange={(e) => setCode(e.target.value.trim())} disabled={running} className="mt-1 w-full rounded-md border border-line bg-ink px-2.5 py-1.5 text-sm outline-none focus:border-amber" />
               </label>
             )}
@@ -290,7 +325,7 @@ function TryInner() {
               <span className="text-muted">Your agent</span>
               <span className="flex items-center gap-2">
                 {agent ? <a href={addrLink(agent.address)} className="hash text-text hover:text-amber">{short(agent.address)}</a> : <span className="text-faint">creating…</span>}
-                <button onClick={newAgent} disabled={running} className="rounded border border-line px-2 py-0.5 text-xs text-muted hover:bg-panel-2 disabled:opacity-40">new</button>
+                <button onClick={newAgent} disabled={running} aria-label="Create a new agent" className="rounded border border-line px-2 py-0.5 text-xs text-muted hover:bg-panel-2 disabled:opacity-40">new</button>
               </span>
             </div>
             <div className="mt-1 text-xs text-faint">
@@ -298,19 +333,24 @@ function TryInner() {
             </div>
           </div>
 
-          <button onClick={run} disabled={running || !agent || inviteExpired} className="mt-5 w-full rounded-lg bg-amber py-2.5 text-sm font-semibold text-ink hover:brightness-110 disabled:opacity-50">
+          {campaignState && (
+            <p className="mt-4 rounded-lg border border-bad/40 bg-bad/10 p-3 text-sm text-bad">
+              {campaignState} <a href="/try" className="underline">Try the public demo campaign instead</a>.
+            </p>
+          )}
+          <button onClick={run} disabled={running || !agent || inviteExpired || Boolean(campaignState)} className="mt-5 w-full rounded-lg bg-amber py-2.5 text-sm font-semibold text-ink hover:brightness-110 disabled:opacity-50">
             {running ? "Agent working…" : result ? "Run again" : "Run the agent"}
           </button>
           <p className="mt-3 text-xs leading-relaxed text-faint">
-            One run costs the sponsor about 0.03 tUSD8 of test budget. Each agent gets a fixed number of sponsored calls per merchant;
-            after that it stops, because no owner has authorized it to spend its own funds.
+            One run costs the sponsor about 0.03 test dollars. Each agent gets 3 free calls at each of the two services; after that it stops,
+            because no owner has allowed it to spend its own money.
           </p>
         </section>
 
         <section className="lg:col-span-3">
           <div className="card p-5">
             <div className="label">Progress</div>
-            <ol className="mt-1 divide-y divide-line">
+            <ol className="mt-1 divide-y divide-line" aria-live="polite">
               {(Object.keys(STEP_TITLES) as StepKey[]).map((k) => <StepRow key={k} k={k} s={steps[k]} />)}
             </ol>
             {error && <p className="mt-3 rounded-lg border border-bad/40 bg-bad/10 p-3 text-sm text-bad">{error}</p>}
@@ -326,7 +366,7 @@ function TryInner() {
               <div className="p-4">
                 <div className="label">Sponsor paid</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums text-amber">{usd8(sponsorPaid)}</div>
-                <div className="text-xs text-faint">tUSD8 to {paid.length} merchant{paid.length === 1 ? "" : "s"}</div>
+                <div className="text-xs text-faint">{reDelivered ? `tUSD8 now; ${reDelivered} already paid earlier, no new charge` : `tUSD8 to ${paid.length} merchant${paid.length === 1 ? "" : "s"}`}</div>
               </div>
               <div className="p-4">
                 <div className="label">Delivered</div>
@@ -364,7 +404,17 @@ function TryInner() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="label">Your counterparty brief</div>
             <div className="flex flex-wrap gap-2 text-sm">
-              <button onClick={() => navigator.clipboard?.writeText(result.brief)} className="rounded-md border border-line px-3 py-1.5 hover:bg-panel-2">Copy</button>
+              <button
+                onClick={() =>
+                  navigator.clipboard
+                    .writeText(result.brief)
+                    .then(() => setCopied("Copied"), () => setCopied("Copy failed: select the text below instead"))
+                    .finally(() => setTimeout(() => setCopied(null), 2500))
+                }
+                className="rounded-md border border-line px-3 py-1.5 hover:bg-panel-2"
+              >
+                {copied ?? "Copy"}
+              </button>
               <button onClick={() => download("counterparty-brief.md", result.brief + "\n", "text/markdown")} className="rounded-md border border-line px-3 py-1.5 hover:bg-panel-2">Download .md</button>
               <button onClick={exportJson} className="rounded-md border border-line px-3 py-1.5 hover:bg-panel-2">Download evidence .json</button>
             </div>

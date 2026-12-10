@@ -14,7 +14,7 @@ type Lookup = {
 };
 type Extract = { url: string; title: string | null; description: string | null; wordCount: number; outline: string[]; markdown: string };
 
-export type Purchase = { service: string; url: string; status: number; payment: PaymentRecord | null; attempts: number; stopped?: string; receipt?: unknown };
+export type Purchase = { service: string; url: string; status: number; payment: PaymentRecord | null; attempts: number; stopped?: string; notSettled?: string; receipt?: unknown };
 export type Assessment = "no-red-flags" | "review" | "incomplete";
 export type BriefResult = {
   ok: boolean;
@@ -29,6 +29,17 @@ export type BriefResult = {
 };
 
 const EXPLORER = "https://explorer-test.qday.info";
+
+/** One sentence a non-specialist can act on, from the on-chain lookup. */
+function plainWords(l: Lookup): string {
+  const parts = [l.kind === "contract" ? "This address is a program (a smart contract), not a person." : "This address is a wallet, run by a person or an agent."];
+  const dollars = Number(l.balances.tUSD8 ?? "0");
+  const money = `It holds about ${Math.round(dollars).toLocaleString("en-US")} test dollars`;
+  parts.push(l.activity.transactions === null ? `${money}; its activity could not be checked.` : `${money} and has made ${l.activity.transactions} transactions.`);
+  if (l.kind === "contract" && !l.sourceVerified) parts.push("Its code is not published, so be careful before paying it.");
+  else if (l.activity.transactions !== null && l.activity.transactions < 5) parts.push("It is new, so be careful before paying it.");
+  return parts.join(" ");
+}
 
 const MAX_ATTEMPTS = 3;
 
@@ -50,7 +61,7 @@ export async function runCounterpartyBrief(
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       try {
         const r = await paidFetch(url);
-        const p: Purchase = { service, url, status: r.response.status, payment: r.payment, attempts: attempt, stopped: r.stopped ?? r.rejected };
+        const p: Purchase = { service, url, status: r.response.status, payment: r.payment, attempts: attempt, stopped: r.stopped ?? r.rejected, notSettled: r.notSettled };
         if (r.rejected) {
           log({ type: "step", text: `${service}: delivery rejected (${r.rejected})` });
           purchases.push(p);
@@ -65,6 +76,11 @@ export async function runCounterpartyBrief(
         // payment (or collects it if it settled), so a retry never pays twice.
         const retryable = r.response.status >= 500 || (r.response.status === 402 && !r.stopped);
         if (retryable && attempt < MAX_ATTEMPTS) continue;
+        // The merchant refused to serve (and so did not charge): keep its reason.
+        if (!p.stopped && !p.notSettled && r.response.status < 500) {
+          const body = (await r.response.clone().json().catch(() => null)) as { error?: string } | null;
+          if (body?.error) p.stopped = body.error;
+        }
         purchases.push(p);
         return null;
       } catch (e) {
@@ -101,7 +117,7 @@ export async function runCounterpartyBrief(
     }
     if (lookup.recentTUSD8Counterparties.length) {
       body.push(`- Recent tUSD8 counterparties:`);
-      for (const c of lookup.recentTUSD8Counterparties.slice(0, 5)) body.push(`  - \`${c.address}\`: ${c.payments} payments, sent ${c.sent}, received ${c.received}`);
+      for (const c of lookup.recentTUSD8Counterparties.slice(0, 5)) body.push(`  - \`${c.address}\`: ${c.payments} ${c.payments === 1 ? "payment" : "payments"}, sent ${c.sent}, received ${c.received}`);
     } else {
       notes.push("No recent tUSD8 history.");
     }
@@ -136,6 +152,7 @@ export async function runCounterpartyBrief(
     `Prepared: ${generatedAt}`,
     ``,
     `**Assessment:** ${verdict}`,
+    ...(lookup ? [``, `**In plain words:** ${plainWords(lookup)}`] : []),
     ``,
     ...body,
     `## Notes`,
@@ -145,7 +162,7 @@ export async function runCounterpartyBrief(
     `## Sources`,
     ``,
     `- Aevum explorer: ${lookup?.explorer ?? `${EXPLORER}/address/${input.counterparty}`}`,
-    `- Document as fetched at ${generatedAt}: ${input.documentUrl}`,
+    doc ? `- Document as fetched at ${generatedAt}: ${input.documentUrl}` : `- Document: ${input.documentUrl} (could not be fetched; nothing was charged for it)`,
     ``,
     `## Limitations`,
     ``,

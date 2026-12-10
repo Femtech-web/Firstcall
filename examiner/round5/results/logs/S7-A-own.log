@@ -1,0 +1,4 @@
+[S7-A-own 23:00:11.129] listening 9123 rpc http://127.0.0.1:9122
+[S7-A-own 23:00:11.171] answered 402 ?q=s7-o  supported;dur=2, total;dur=32
+[S7-A-own 23:00:11.498] service ran for ?q=s7-o run 1
+[S7-A-own 23:00:23.179] maxDuration 12000 ms reached: 504 and process killed

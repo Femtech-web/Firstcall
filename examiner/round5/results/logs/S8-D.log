@@ -1,0 +1,4 @@
+[S8-D 23:00:59.519] listening 9135 rpc http://127.0.0.1:9134
+[S8-D 23:00:59.560] answered 402 ?q=s8-d  supported;dur=2, total;dur=32
+[S8-D 23:00:59.920] service ran for ?q=s8-d run 1
+[S8-D 23:00:59.969] answered 200 ?q=s8-d  verify;dur=347, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=399

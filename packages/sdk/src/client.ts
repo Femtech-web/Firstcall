@@ -56,12 +56,33 @@ export type FirstcallEvent =
   | { type: "plan"; plan: string; index?: number }
   | { type: "sponsor-unavailable"; reason: string }
   | { type: "own-funds-refused"; reason: SpendRefusal }
-  | { type: "paid"; record: PaymentRecord };
+  | { type: "paid"; record: PaymentRecord }
+  | { type: "not-settled"; reason: string };
 
-/** `rejected`: the merchant answered 200 but its delivery receipt does not match what was paid for. */
-export type PaidResult = { response: Response; payment: PaymentRecord | null; stopped?: string; rejected?: string };
+/**
+ * `rejected`: the merchant answered 200 but its delivery receipt does not match what was paid for.
+ * `notSettled`: the merchant did not complete a payment the agent sent (its reason, e.g. a chain timeout). The signed
+ * payment is in the journal, and it may still settle: calling again for the same request with the same journal
+ * collects it if it did, or re-sends the same payment. It never signs a second one.
+ */
+export type PaidResult = { response: Response; payment: PaymentRecord | null; stopped?: string; rejected?: string; notSettled?: string };
 
 export class QuotaExhausted extends Error {}
+
+/** The merchant's reason for not completing a payment, from its x402 PAYMENT-RESPONSE header when it gives one. */
+function notSettledReason(res: Response): string {
+  const h = res.headers.get("payment-response");
+  if (h) {
+    try {
+      const r = decodePaymentResponseHeader(h) as { errorReason?: string; errorMessage?: string };
+      const reason = [r.errorReason, r.errorMessage].filter(Boolean).join(": ");
+      if (reason) return reason.slice(0, 300);
+    } catch {
+      /* fall through */
+    }
+  }
+  return `HTTP ${res.status}`;
+}
 
 export type FirstcallFetchOptions = {
   fetch?: typeof fetch;
@@ -209,7 +230,11 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
             mode: "sponsored", merchant, amount: req.amount, payer: env.envelope, nonce, paymentId, transaction: settledTx(res),
             replay: res.headers.get("x-firstcall-replay"), requestHash: rh, receipt: receiptOf(res), serverTiming: res.headers.get("server-timing"),
           };
-          if (!res.ok) return { response: res, payment: null };
+          if (!res.ok) {
+            const reason = notSettledReason(res);
+            emit({ type: "not-settled", reason });
+            return { response: res, payment: null, notSettled: reason };
+          }
           const problem = await receiptProblem(record.receipt, merchant, req.amount, rh, await res.clone().text());
           if (problem) return { response: res, payment: record, rejected: problem };
           emit({ type: "paid", record });
@@ -255,7 +280,11 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
       mode: "own-funds", merchant, amount: req.amount, payer: o.agent.address, nonce: auth.nonce, transaction: settledTx(res), requestHash: rh,
       replay: res.headers.get("x-firstcall-replay"), receipt: receiptOf(res), serverTiming: res.headers.get("server-timing"),
     };
-    if (!res.ok) return { response: res, payment: null };
+    if (!res.ok) {
+      const reason = notSettledReason(res);
+      emit({ type: "not-settled", reason });
+      return { response: res, payment: null, notSettled: reason };
+    }
     const problem = await receiptProblem(record.receipt, merchant, req.amount, rh, await res.clone().text());
     if (problem) return { response: res, payment: record, rejected: problem };
     o.journal.attachReceipt?.(auth.nonce, record.receipt);

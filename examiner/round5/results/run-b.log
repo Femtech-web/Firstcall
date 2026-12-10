@@ -1,0 +1,65 @@
+[orch    0.0s] setting up fork campaign
+[orch    5.9s] treasury 0xC46A67501b440A02F0778C4aB4f97bbc78183B3D envelope 0x7E5748Cd530c06A73E8898d5621d954632aB3a23 merchant 0x9D0ef081678a3c5882D53C28880f9c617695dd1D facilitator 0x98bE0dBf8A974bb8cbC6f855fa834F8Af8C80897
+[orch    5.9s] ===== S3 =====
+[orch    5.9s] S3 control: same race but B's eth_gasPrice answers 1 gwei (no price bump)
+[orch    7.3s] agent0-sponsored pay S3-warm -> 200  0xc8aedb655082f7d9c01162978d927b4fe569765c4fb0302bd3d8ed280bccea02  744 ms verify;dur=315, service;dur=0, settle;dur=47, receipt;dur=1, total;dur=388
+[orch    8.2s] pool after A {"pending":[{"nonce":1,"hash":"0x2c87c328f1b046ef607d580135b6b2f2eb4f980b39cde04c67115667db212f88","gasPrice":"1 gwei"}],"queued":[]}
+[orch   16.7s] agent1-sponsored pay S3-b -> 402    8431 ms verify;dur=18, service;dur=0, settle;dur=8046, total;dur=8082
+[orch   17.3s] pool after B {"pending":[{"nonce":1,"hash":"0x2c87c328f1b046ef607d580135b6b2f2eb4f980b39cde04c67115667db212f88","gasPrice":"1 gwei"}],"queued":[]}
+[orch   17.5s] agent0-sponsored pay S3-a -> 200  0x2c87c328f1b046ef607d580135b6b2f2eb4f980b39cde04c67115667db212f88  9761 ms verify;dur=12, service;dur=0, settle;dur=9416, receipt;dur=1, total;dur=9439
+[orch   17.5s] facts {"aTxReceipt":{"status":"success","block":5367132},"bTxReceipt":null,"merchantDelta":"20000","envelopeDelta":"20000","facTxs":[{"block":5367132,"nonce":1,"hash":"0x2c87c328f1b046ef607d580135b6b2f2eb4f980b39cde04c67115667db212f88","gasPrice":"1 gwei","status":"success"}],"serviceRunsA":2,"serviceRunsB":1}
+[orch   17.5s] agent0-sponsored pay S3-a -> 200 cache 0x2c87c328f1b046ef607d580135b6b2f2eb4f980b39cde04c67115667db212f88  19 ms total;dur=1
+[orch   17.5s] ===== S1 =====
+[orch   17.5s] S1 stale explorer: eth_getTransactionCount + eth_gasPrice stall on a cold instance, explorer one tx behind
+[orch   18.5s] agent0-sponsored pay s1-warm -> 200  0x4a2e8b58472d721d5f9e6e30fa5defd365e177d6b563e878f51a0d32bc20151d  441 ms verify;dur=19, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=85
+[orch   35.1s] agent1-sponsored pay s1 -> 402    16128 ms verify;dur=18, service;dur=0, settle;dur=16043, total;dur=16079
+[orch   51.2s] agent1-sponsored pay s1 -> 402    16067 ms verify;dur=11, service;dur=0, settle;dur=16031, total;dur=16051
+[orch   67.3s] agent1-sponsored pay s1 -> 200  0xa8fd00ec1371c9550e589ff82feba1cb19ae301470899c7e3eca7d6fadbc22b0  16072 ms verify;dur=13, service;dur=0, settle;dur=16031, receipt;dur=1, total;dur=16055
+[orch   67.3s] ===== S4 =====
+[orch   67.3s] S4 cross-instance: warm A's cached nonce goes stale after B settles
+[orch   68.8s] agent0-sponsored pay s4-warm -> 200  0x98e89d444a0f3f81f0361c971b6a9e4043edc382905bceab158fa2ea1bc193c6  461 ms verify;dur=18, service;dur=0, settle;dur=41, receipt;dur=1, total;dur=87
+[orch   69.3s] agent1-sponsored pay s4-b -> 200  0x6cd23fc9261aff84590827cc756d261ed6c152669dea761dba60571818474fa4  440 ms verify;dur=17, service;dur=0, settle;dur=42, receipt;dur=2, total;dur=79
+[orch   69.6s] agent0-sponsored pay s4-a -> 402    361 ms verify;dur=12, service;dur=0, settle;dur=29, total;dur=49
+[orch   69.7s] agent0-sponsored pay s4-a -> 200  0xbab597adb2fa83bae612c6413f17f50f9b84e074fdf7df0e48b32673df15448c  68 ms verify;dur=13, service;dur=0, settle;dur=29, receipt;dur=1, total;dur=52
+[orch   69.7s] ===== S5 =====
+[orch   69.7s] S5 one instance, four simultaneous payments (2 sponsored, 2 own-funds)
+[orch   70.9s] agent2-own pay s5-2 -> 200  0x0d1a2a04c87dfaef2340787c88af20bf50162d330ae6510fd69a614dadbb9833  734 ms verify;dur=327, service;dur=0, settle;dur=346, receipt;dur=1, total;dur=680
+[orch   71.0s] agent1-sponsored pay s5-1 -> 200  0xd6a607a6ecb97477a9d8ad755ad1d00ae8d049adb603675962627b910f4da9d2  766 ms verify;dur=24, service;dur=0, settle;dur=357, receipt;dur=1, total;dur=397
+[orch   71.0s] agent0-sponsored pay s5-0 -> 200  0xc186eec9c2be0f438d818af114dcad7626f86b0388018bd60e6c8c1fc3627a72  795 ms verify;dur=18, service;dur=0, settle;dur=387, receipt;dur=1, total;dur=422
+[orch   71.0s] agent3-own pay s5-3 -> 200  0x47d3abdca093060adcb8f79ce9a45262c107661fa0e991dc5a0c443367a62b23  820 ms verify;dur=491, service;dur=0, settle;dur=261, receipt;dur=1, total;dur=757
+[orch   71.0s] ===== S10 =====
+[orch   71.0s] S10 eth_gasPrice stalled (nonce fine): four simultaneous payments on one instance
+[orch   80.0s] agent2-own pay s10-2 -> 200  0x01153c3089f9cde2a32dab18bbf865f11aa032b7599a24fe1ad7be6d90343834  8454 ms verify;dur=335, service;dur=0, settle;dur=8057, receipt;dur=2, total;dur=8402
+[orch   88.0s] agent3-own pay s10-3 -> 200  0xafaa73a2e1a51c3b3039e077282bb0b8f529d62782fb809cdc99bd68edc9812f  16494 ms verify;dur=335, service;dur=0, settle;dur=16090, receipt;dur=2, total;dur=16432
+[orch   96.0s] agent0-sponsored pay s10-0 -> 200  0xc3dfce86717bbb7705cd2d7d083b41a9e121864436af705a68bd855dfa126c8e  24545 ms verify;dur=14, service;dur=0, settle;dur=24111, receipt;dur=2, total;dur=24142
+[orch  104.1s] agent1-sponsored pay s10-1 -> 200  0x29878c532a53f4584dc3722f71ca9ce0beb55286f5ecb9deef3aae1df4a509aa  32572 ms verify;dur=18, service;dur=0, settle;dur=32144, receipt;dur=1, total;dur=32178
+[orch  104.1s] ===== S6 =====
+[orch  104.1s] S6 eth_sendRawTransaction accepted by the node but answered with an error (-32602)
+[orch  105.7s] agent0-sponsored pay s6-s -> 402    438 ms verify;dur=19, service;dur=0, settle;dur=39, total;dur=76
+[orch  106.1s] agent0-sponsored pay s6-s -> 200 redelivered 0xe48a1baa2b731051300d8a2f2cf1091ee53021637e50283de8a1b916be38d0e3  329 ms service;dur=0, receipt;dur=1, total;dur=311
+[orch  106.4s] agent2-own pay s6-o -> 402    341 ms verify;dur=306, service;dur=0, settle;dur=23, total;dur=331
+[orch  106.4s] agent2-own pay s6-o -> 402    25 ms verify;dur=13, total;dur=16
+[orch  106.5s] agent2-own pay s6-o -> 402    74 ms verify;dur=24, total;dur=30
+[orch  106.5s] ===== S7 =====
+[orch  106.5s] S7 restart mid-settlement: whole RPC unreachable right after the send, instance killed at maxDuration (12 s stand-in for 60 s)
+[orch  119.6s] agent2-own pay s7-o -> 504    12055 ms 
+[orch  119.7s] agent2-own pay s7-o -> 402    82 ms verify;dur=27, total;dur=32
+[orch  119.7s] agent2-own pay s7-o -> 402    24 ms verify;dur=13, total;dur=15
+[orch  132.8s] agent0-sponsored pay s7-s -> 504    12364 ms 
+[orch  133.2s] agent0-sponsored pay s7-s -> 200 redelivered 0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857  326 ms service;dur=0, receipt;dur=1, total;dur=308
+[orch  133.2s] agent0-sponsored pay s7-s -> 200 redelivered 0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857  30 ms service;dur=0, receipt;dur=1, total;dur=13
+[orch  133.2s] ===== S7b =====
+[orch  133.2s] S7b restart while the tx is still pending; the agent retries on another instance before it mines
+[orch  142.9s] agent0-sponsored pay s7b -> 504    8375 ms 
+[orch  143.0s] agent0-sponsored pay s7b -> 402    115 ms verify;dur=16, service;dur=0, settle;dur=27, total;dur=60
+[orch  143.5s] agent0-sponsored pay s7b -> 200 redelivered 0xb0c7ad37118b7e267dc6fad2178668be96687f6437d65c22aa570196935d14a8  329 ms service;dur=0, receipt;dur=2, total;dur=311
+[orch  143.5s] ===== S8 =====
+[orch  143.5s] S8 nonce gap: explorer lists a nonce that never mined (too high by one); does the gap heal?
+[orch  144.7s] agent0-sponsored pay s8-warm -> 200  0xe520549e04e3ad29a19b81fd59469c5d9871498395724e10fda440374f96e12b  494 ms verify;dur=31, service;dur=0, settle;dur=60, receipt;dur=2, total;dur=122
+[orch  155.2s] after C {"pool":{"pending":[{"nonce":22,"hash":"0x7b53d842a8bef6dbd27775034620b89bc4606d8c54f72e262875b1afe29a88f7","gasPrice":"1 gwei"}],"queued":[]},"facNonce":{"latest":21,"pending":21},"cResolved":false}
+[orch  156.4s] agent3-own pay s8-d -> 200  0x9cd8429e4e18e5c30a950837be106ef07a76af18c5ab98e27c3aa3e192357407  450 ms verify;dur=347, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=399
+[orch  156.5s] agent1-sponsored pay s8-c -> 200  0x7b53d842a8bef6dbd27775034620b89bc4606d8c54f72e262875b1afe29a88f7  11333 ms verify;dur=16, service;dur=0, settle;dur=10937, receipt;dur=2, total;dur=10979
+[orch  170.9s] after D {"pool":{"pending":[],"queued":[]},"facNonce":{"latest":23,"pending":23},"cResolved":true,"dResolved":true,"d":{"q":"s8-d","status":200,"ok":true,"replay":null,"tx":"0x9cd8429e4e18e5c30a950837be106ef07a76af18c5ab98e27c3aa3e192357407","receiptTx":"0x9cd8429e4e18e5c30a950837be106ef07a76af18c5ab98e27c3aa3e192357407","serverTiming":"verify;dur=347, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=399","body":"{\"q\":\"s8-d\",\"instance\":\"S8-D\",\"run\":1}","nonce":"0xf8180f91c35c7d13286b4cfd6c819d9e5538d31fd6fb791fc8b9ba9e1d7836a8","payer":"0xCB298bbF9b66c5229ACE507DD03723365B68622D","ms":450}}
+[orch  171.3s] agent0-sponsored pay s8-a -> 402    419 ms verify;dur=13, service;dur=0, settle;dur=31, total;dur=65
+[orch  185.9s] after A {"pool":{"pending":[],"queued":[]},"facNonce":{"latest":23,"pending":23},"cResolved":true,"dResolved":true,"aResolved":true,"a":{"q":"s8-a","status":402,"ok":false,"replay":null,"serverTiming":"verify;dur=13, service;dur=0, settle;dur=31, total;dur=65","body":"{}","ms":419},"c":{"q":"s8-c","status":200,"ok":true,"replay":null,"tx":"0x7b53d842a8bef6dbd27775034620b89bc4606d8c54f72e262875b1afe29a88f7","receiptTx":"0x7b53d842a8bef6dbd27775034620b89bc4606d8c54f72e262875b1afe29a88f7","serverTiming":"verify;dur=16, service;dur=0, settle;dur=10937, receipt;dur=2, total;dur=10979","body":"{\"q\":\"s8-c\",\"instance\":\"S8-C\",\"run\":1}","nonce":"0x009d55a84ce00324db181c9ac9108ca5e01a06f66695d757a0a79d63fab4496e","payer":"0x7E5748Cd530c06A73E8898d5621d954632aB3a23","ms":11333},"d":{"q":"s8-d","status":200,"ok":true,"replay":null,"tx":"0x9cd8429e4e18e5c30a950837be106ef07a76af18c5ab98e27c3aa3e192357407","receiptTx":"0x9cd8429e4e18e5c30a950837be106ef07a76af18c5ab98e27c3aa3e192357407","serverTiming":"verify;dur=347, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=399","body":"{\"q\":\"s8-d\",\"instance\":\"S8-D\",\"run\":1}","nonce":"0xf8180f91c35c7d13286b4cfd6c819d9e5538d31fd6fb791fc8b9ba9e1d7836a8","payer":"0xCB298bbF9b66c5229ACE507DD03723365B68622D","ms":450}}
+[orch  186.0s] done

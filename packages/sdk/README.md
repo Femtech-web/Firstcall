@@ -23,6 +23,7 @@ const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RP
 const agent = privateKeyToAccount(generatePrivateKey()); // 0 tUSD8, 0 gas
 
 // 1. Get an access pass from the campaign's issuer: an invite code, or a sponsor's signed invite link.
+//    The public demo code gives each agent 3 free calls at each of two services (0.01 and 0.02 tUSD8).
 const res = await fetch(`${BASE}/api/issuer/voucher`, {
   method: "POST",
   headers: { "content-type": "application/json" },
@@ -63,6 +64,7 @@ body: JSON.stringify({
 | `response` | The merchant's HTTP response. |
 | `payment` | What was paid: `mode` (`"sponsored"` or `"own-funds"`), `amount` (tUSD8 base units, 6 decimals), `merchant`, `payer`, `transaction`, `requestHash`, and the merchant's signed delivery `receipt`. `null` if nothing was paid. |
 | `stopped` | Why it did not pay, for example the free calls at this merchant are used up and no owner authorized own funds. |
+| `notSettled` | The merchant did not complete a payment the agent sent, with its reason (QDay's testnet is sometimes slow). Call again for the same request with the same journal: the SDK collects the payment if it settled late, or re-sends the same signed payment. |
 | `rejected` | The merchant answered 200, but its receipt does not match what was paid for. Don't trust that response. |
 
 ## Never paying twice
@@ -92,7 +94,7 @@ Without it, the agent stops when the sponsored calls run out.
 ## For merchants and sponsors
 
 - **Merchants** need nothing from this package. A standard x402 v2 route on `eip155:44005` in tUSD8 accepts sponsored payments; the official `@x402/evm` facilitator settles for contract payers. `signDeliveryReceipt` and `verifyDeliveryReceipt` are here if you want to return receipts that bind the request, response and settlement.
-- **Sponsors** launch and manage campaigns in the [web console](https://firstcall-two.vercel.app/sponsor), or with the CLI in the [repository](https://github.com/Femtech-web/Firstcall).
+- **Sponsors** launch and manage campaigns in the [web console](https://firstcall-two.vercel.app/sponsor), or from a terminal with [`@firstcall/cli`](https://www.npmjs.com/package/@firstcall/cli) (`npx @firstcall/cli help`).
 
 ## Also exported
 

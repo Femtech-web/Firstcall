@@ -23,20 +23,37 @@ function Section({ id, label, title, children }: { id: string; label: string; ti
 }
 
 const merchantCode = `
-// app/api/report/route.ts: a standard x402 v2 paid route on Aevum. Nothing Firstcall-specific.
+// app/api/report/route.ts: a standard x402 v2 paid route on Aevum, with the official facilitator in-process.
+// npm install @x402/next @x402/core @x402/evm viem @firstcall/sdk
 import { withX402 } from "@x402/next";
-import { HTTPFacilitatorClient, x402ResourceServer } from "@x402/core/server";
-import { ExactEvmScheme } from "@x402/evm/exact/server";
+import { x402ResourceServer } from "@x402/core/server";
+import { x402Facilitator } from "@x402/core/facilitator";
+import { ExactEvmScheme as ServerScheme } from "@x402/evm/exact/server";
+import { ExactEvmScheme as FacilitatorScheme } from "@x402/evm/exact/facilitator";
+import { toFacilitatorEvmSigner } from "@x402/evm";
+import { createWalletClient, http, publicActions } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { AEVUM_RPC, TUSD8, aevum } from "@firstcall/sdk";
 
-const server = new x402ResourceServer(new HTTPFacilitatorClient({ url: process.env.FACILITATOR_URL! }))
-  .register("eip155:44005", new ExactEvmScheme());
+// The facilitator submits each settlement and pays its gas: give its key a little tQDAY (QDay faucet).
+const account = privateKeyToAccount(process.env.FACILITATOR_PRIVATE_KEY);
+const wallet = createWalletClient({ account, chain: aevum, transport: http(AEVUM_RPC, { timeout: 60_000 }) }).extend(publicActions);
+const facilitator = new x402Facilitator().register("eip155:44005", new FacilitatorScheme(toFacilitatorEvmSigner({ ...wallet, address: account.address })));
+
+const server = new x402ResourceServer({
+  verify: (payload, requirements) => facilitator.verify(payload, requirements),
+  settle: (payload, requirements) => facilitator.settle(payload, requirements),
+  getSupported: async () => facilitator.getSupported(),
+}).register("eip155:44005", new ServerScheme());
+
+const handler = async (req) => Response.json({ report: "…your service's result…" });
 
 export const GET = withX402(handler, {
   accepts: {
     scheme: "exact",
     network: "eip155:44005",
     payTo: "0xYourMerchantAddress",
-    price: { asset: "${deployments.token}", amount: "10000", extra: { name: "tUSD8", version: "2" } }, // 0.01 tUSD8
+    price: { asset: TUSD8, amount: "10000", extra: { name: "tUSD8", version: "2" } }, // 0.01 tUSD8
   },
   description: "Your service",
 }, server);
@@ -45,24 +62,27 @@ export const GET = withX402(handler, {
 const agentCode = `
 import { createPublicClient, http } from "viem";
 import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
-import { AEVUM_RPC, MemoryJournal, aevum, createFirstcallFetch } from "@firstcall/sdk";
+import { AEVUM_RPC, PersistentJournal, aevum, createFirstcallFetch } from "@firstcall/sdk";
 
-const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC) });
-const agent = privateKeyToAccount(generatePrivateKey()); // holds nothing: no tUSD8, no gas
+const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { timeout: 60_000 }) });
+const agent = privateKeyToAccount(generatePrivateKey()); // holds nothing: no tUSD8, no gas. Keep the key if you retry.
 
-// 1. Ask the campaign's issuer for a voucher (an invite code, or the sponsor's signed invite policy).
+// 1. Ask the campaign's issuer for an access pass (an invite code, or the sponsor's signed invite link).
 const res = await fetch("https://firstcall-two.vercel.app/api/issuer/voucher", {
   method: "POST",
   headers: { "content-type": "application/json" },
   body: JSON.stringify({ beneficiary: agent.address, invite: "firstcall-demo" }),
 });
-const { voucher } = await res.json();
+const { voucher, error } = await res.json();
+if (!res.ok) throw new Error(error); // e.g. one pass per minute per visitor
 
 // 2. Use paidFetch like fetch. On HTTP 402 it pays from the sponsor's campaign, never twice for one request,
-//    and never from the agent's own funds unless its owner signed a spend authorization.
-const paidFetch = createFirstcallFetch({ publicClient, agent, voucher, journal: new MemoryJournal() });
-const { response, payment } = await paidFetch("https://firstcall-two.vercel.app/api/m/aevum?address=0x…");
-console.log(await response.json(), payment?.transaction, payment?.receipt);
+//    and never from the agent's own funds unless its owner signed a spending limit.
+const journal = new PersistentJournal(savedAttempts, (all) => saveAttempts(all)); // a file, a database row, localStorage
+const paidFetch = createFirstcallFetch({ publicClient, agent, voucher, journal });
+const { response, payment, notSettled } = await paidFetch("https://firstcall-two.vercel.app/api/m/aevum?address=0x…");
+if (notSettled) console.log("not completed yet:", notSettled, "- call again with the same agent and journal");
+else console.log(await response.json(), payment?.transaction, payment?.receipt);
 `;
 
 const cliCode = `
@@ -114,7 +134,12 @@ export default function DevelopersPage() {
           </p>
           <Code>{merchantCode}</Code>
           <ol className="list-decimal space-y-1.5 pl-5">
-            <li>Run the official x402 facilitator with a key that holds a little tQDAY for gas. The facilitator hosted here only relays for our two demonstration merchants.</li>
+            <li>
+              Give the facilitator&apos;s key a little tQDAY for gas from the{" "}
+              <a href="https://faucet.qday.info/en" className="text-amber hover:underline">QDay faucet</a>. The facilitator hosted on this site only relays for
+              our two demonstration merchants, so run your own as above.
+            </li>
+            <li>Keep your price at or below the campaign&apos;s price limit for your service; a sponsored payment above it is refused by the token.</li>
             <li>Give a sponsor your <code className="hash text-text">payTo</code> address and price. They add you as a merchant when they launch a campaign, or later with <code className="hash text-text">open</code>.</li>
             <li>
               Optional: check that a sponsored payment is for this exact request, and return a signed delivery receipt, as our merchants do (
@@ -125,7 +150,8 @@ export default function DevelopersPage() {
 
         <Section id="agents" label="For agent developers" title="Give your agent a sponsored fetch">
           <p>
-            Install <code className="hash text-text">npm install @firstcall/sdk viem</code>. The agent needs a key, nothing else. A runnable copy of this
+            Install <code className="hash text-text">npm install @firstcall/sdk viem</code>. The agent needs a key, nothing else. The public demo campaign&apos;s invite code is <code className="hash text-text">firstcall-demo</code>: each agent gets
+            3 free calls at each of its two services (Aevum Lookup, 0.01 tUSD8; Page Extract, 0.02 tUSD8). A runnable copy of this
             is in <a href={`${REPO}/tree/main/examples/sponsored-payment`} className="text-amber hover:underline">examples/sponsored-payment</a>.
           </p>
           <Code>{agentCode}</Code>
@@ -133,6 +159,11 @@ export default function DevelopersPage() {
             Use a persistent journal (<code className="hash text-text">PersistentJournal</code>) in production: after a crash or a timeout the SDK
             collects or re-sends the payment it already signed instead of signing a new one. To let the agent pay from its own wallet once the
             sponsor&apos;s calls run out, its owner signs a spend authorization with a total, a per-call cap and an expiry.
+          </p>
+          <p>
+            QDay&apos;s testnet is sometimes slow, and a payment can come back <code className="hash text-text">notSettled</code> even though it lands a minute
+            later. Call again for the same request with the same agent and journal: the SDK collects it if it settled, or re-sends the same signed
+            payment. It never signs a second one, which is why the journal should survive restarts.
           </p>
           <p>
             Or run the reference agent: <code className="hash text-text">make agent</code> writes a counterparty brief with a fresh, unfunded key.

@@ -1,0 +1,8 @@
+[orch    0.0s] setting up fork campaign
+[orch    5.0s] treasury 0xB10AcE38d37de81391Ad00D7E05E8E724f69EF45 envelope 0xa7fbcD6c336EC085eA61ffD8e9f0Bea3c50191a7 merchant 0x7175b7e4016Df377C8DCAB4ac979427797307d8D facilitator 0x5b1Bb12e3CD405E395E772230Ab91c761B92C4cB
+[orch    5.0s] ===== S9 =====
+[orch    5.0s] S9 duplicate charge: settlement stuck behind a nonce gap outlives the authorization by the agent's clock, then mines
+[orch    6.4s] agent0-sponsored pay s9-warm -> 200  0x020be9cd6ac5634b4e4bfcb55bd2960309ad08338fa00dc1e3a818d1074ab91b  773 ms verify;dur=308, service;dur=0, settle;dur=48, receipt;dur=2, total;dur=394
+[orch   21.0s] agent2-own pay s9 -> 504    14048 ms 
+[orch   22.1s] agent2-own pay s9 -> 200  0xfbfed05ea610499e49073d1d6b4c4949a64fc9bcacd8c598c9d45207e6431145  441 ms verify;dur=328, service;dur=0, settle;dur=48, receipt;dur=2, total;dur=386
+[orch   35.7s] done

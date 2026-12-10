@@ -1,0 +1,169 @@
+{
+  "ra": {
+    "q": "S3-a",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+    "receiptTx": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+    "serverTiming": "verify;dur=15, service;dur=0, settle;dur=9145, receipt;dur=1, total;dur=9176",
+    "body": "{\"q\":\"S3-a\",\"instance\":\"S3-A\",\"run\":2}",
+    "nonce": "0xceb70c98977ce1ebba2941a4a7029e916f919ef4ca807f8d2b54b53d9318e468",
+    "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+    "ms": 9678
+  },
+  "rb": {
+    "q": "S3-b",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=18, service;dur=0, settle;dur=8030, total;dur=8065",
+    "body": "{}",
+    "ms": 8115
+  },
+  "poolAfterA": {
+    "pending": [
+      {
+        "nonce": 3,
+        "hash": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "poolAfterB": {
+    "pending": [
+      {
+        "nonce": 3,
+        "hash": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "facts": {
+    "aTxReceipt": {
+      "status": "success",
+      "block": 5367116
+    },
+    "bTxReceipt": null,
+    "merchantDelta": "20000",
+    "envelopeDelta": "20000",
+    "facTxs": [
+      {
+        "block": 5367116,
+        "nonce": 3,
+        "hash": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+        "gasPrice": "1 gwei",
+        "status": "success"
+      }
+    ],
+    "serviceRunsA": 2,
+    "serviceRunsB": 1
+  },
+  "a1Journal": [
+    {
+      "index": 2,
+      "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+      "nonce": "0x8e26d2e2f7e4a6a3fbd07618ac5d498a84c8e26757bc7519096fb623ebdab57f",
+      "validBefore": "1796943290",
+      "usedOnChain": true
+    },
+    {
+      "index": 3,
+      "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+      "nonce": "0xceb70c98977ce1ebba2941a4a7029e916f919ef4ca807f8d2b54b53d9318e468",
+      "validBefore": "1796943291",
+      "usedOnChain": true
+    }
+  ],
+  "a2Journal": [
+    {
+      "index": 0,
+      "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+      "nonce": "0xd29841ce7683626b2bccd2b6db47ed8424eb12df6903d0913bf0b607d8a35df9",
+      "validBefore": "1796943292",
+      "usedOnChain": false
+    }
+  ],
+  "retrySameInstance": {
+    "q": "S3-a",
+    "status": 200,
+    "ok": true,
+    "replay": "cache",
+    "tx": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+    "receiptTx": "0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415",
+    "serverTiming": "total;dur=1",
+    "body": "{\"q\":\"S3-a\",\"instance\":\"S3-A\",\"run\":2}",
+    "nonce": "0xceb70c98977ce1ebba2941a4a7029e916f919ef4ca807f8d2b54b53d9318e468",
+    "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+    "ms": 17
+  },
+  "usedAfterRetry": [
+    {
+      "index": 2,
+      "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+      "nonce": "0x8e26d2e2f7e4a6a3fbd07618ac5d498a84c8e26757bc7519096fb623ebdab57f",
+      "validBefore": "1796943290",
+      "usedOnChain": true
+    },
+    {
+      "index": 3,
+      "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+      "nonce": "0xceb70c98977ce1ebba2941a4a7029e916f919ef4ca807f8d2b54b53d9318e468",
+      "validBefore": "1796943291",
+      "usedOnChain": true
+    }
+  ],
+  "proxyA": [
+    {
+      "t": "  29.2",
+      "method": "eth_getTransactionCount"
+    },
+    {
+      "t": "  29.2",
+      "method": "eth_gasPrice",
+      "note": "answered 1000000000"
+    },
+    {
+      "t": "  29.2",
+      "method": "eth_fillTransaction",
+      "note": "error Method not found"
+    },
+    {
+      "t": "  29.2",
+      "method": "eth_sendRawTransaction"
+    },
+    {
+      "t": "  30.2",
+      "method": "eth_gasPrice",
+      "note": "answered 1000000000"
+    },
+    {
+      "t": "  30.3",
+      "method": "eth_sendRawTransaction"
+    }
+  ],
+  "proxyB": [
+    {
+      "t": "  30.6",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  38.6",
+      "method": "eth_gasPrice",
+      "note": "answered 1000000000"
+    },
+    {
+      "t": "  38.6",
+      "method": "eth_fillTransaction",
+      "note": "error Method not found"
+    },
+    {
+      "t": "  38.6",
+      "method": "eth_estimateGas",
+      "note": "error nonce too low"
+    }
+  ]
+}

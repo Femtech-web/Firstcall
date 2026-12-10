@@ -1,0 +1,80 @@
+{
+  "n0": {
+    "latest": 1,
+    "pending": 1
+  },
+  "first": {
+    "q": "s9",
+    "status": 504,
+    "ok": false,
+    "replay": null,
+    "serverTiming": null,
+    "body": "FUNCTION_INVOCATION_TIMEOUT",
+    "ms": 14048
+  },
+  "poolAfterC": {
+    "pending": [
+      {
+        "nonce": 2,
+        "hash": "0xe344b463acc227bc33db334ffd317c89c760b005eabfcebd52e0780160608b43",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "dDoneBeforeFill": true,
+  "poolAfterD": {
+    "pending": [],
+    "queued": []
+  },
+  "filler": null,
+  "second": {
+    "q": "s9",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xfbfed05ea610499e49073d1d6b4c4949a64fc9bcacd8c598c9d45207e6431145",
+    "receiptTx": "0xfbfed05ea610499e49073d1d6b4c4949a64fc9bcacd8c598c9d45207e6431145",
+    "serverTiming": "verify;dur=328, service;dur=0, settle;dur=48, receipt;dur=2, total;dur=386",
+    "body": "{\"q\":\"s9\",\"instance\":\"S9-D\",\"run\":1}",
+    "nonce": "0xbcc0baabffa6ab7cb39c7ec8dbb736b06727c8b75cbca45499912d868d9b2b00",
+    "payer": "0x5F2f9d98cC434495F99a2E07abbE797fb6Be10D5",
+    "ms": 441
+  },
+  "journal": [
+    {
+      "index": -1,
+      "payer": "0x5F2f9d98cC434495F99a2E07abbE797fb6Be10D5",
+      "nonce": "0x041d4f4a4c5db075b4bc220b6b71ddc3920a113c04c99bfe149de2e44560fb60",
+      "validBefore": "1796944020",
+      "usedOnChain": true
+    },
+    {
+      "index": -1,
+      "payer": "0x5F2f9d98cC434495F99a2E07abbE797fb6Be10D5",
+      "nonce": "0xbcc0baabffa6ab7cb39c7ec8dbb736b06727c8b75cbca45499912d868d9b2b00",
+      "validBefore": "1796944034",
+      "usedOnChain": true
+    }
+  ],
+  "ownBalanceDelta": "-40000",
+  "merchantDelta": "40000",
+  "facTxs": [
+    {
+      "block": 5367159,
+      "nonce": 1,
+      "hash": "0xfbfed05ea610499e49073d1d6b4c4949a64fc9bcacd8c598c9d45207e6431145",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367159,
+      "nonce": 2,
+      "hash": "0xe344b463acc227bc33db334ffd317c89c760b005eabfcebd52e0780160608b43",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "plans": [],
+  "serviceRunsD": 1
+}

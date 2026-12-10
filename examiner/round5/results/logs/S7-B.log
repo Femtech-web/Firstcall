@@ -1,0 +1,13 @@
+[S7-B 23:00:10.622] listening 9121 rpc http://127.0.0.1:9120
+[S7-B 23:00:23.292] answered 402 ?q=s7-o  supported;dur=2, total;dur=36
+paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czctbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHg5RDBlZjA4MTY3OGEzYzU4ODJENTNDMjg4ODBmOWM2MTc2OTVkZDFEIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[S7-B 23:00:23.330] answered 402 ?q=s7-o  verify;dur=27, total;dur=32
+[S7-B 23:00:23.334] answered 402 ?q=s7-o  total;dur=2
+paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czctbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHg5RDBlZjA4MTY3OGEzYzU4ODJENTNDMjg4ODBmOWM2MTc2OTVkZDFEIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[S7-B 23:00:23.354] answered 402 ?q=s7-o  verify;dur=13, total;dur=15
+[S7-B 23:00:36.476] answered 402 ?q=s7-s  total;dur=2
+[S7-B 23:00:36.791] service ran for ?q=s7-s run 1
+[S7-B 23:00:36.793] answered 200 ?q=s7-s redelivered service;dur=0, receipt;dur=1, total;dur=308
+[S7-B 23:00:36.801] answered 402 ?q=s7-s  total;dur=1
+[S7-B 23:00:36.823] service ran for ?q=s7-s run 2
+[S7-B 23:00:36.825] answered 200 ?q=s7-s redelivered service;dur=0, receipt;dur=1, total;dur=13

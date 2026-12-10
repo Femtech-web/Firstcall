@@ -1,0 +1,154 @@
+{
+  "sponsored": {
+    "first": {
+      "q": "s6-s",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=19, service;dur=0, settle;dur=39, total;dur=76",
+      "body": "{}",
+      "ms": 438
+    },
+    "journalAfterFirst": [
+      {
+        "index": 7,
+        "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+        "nonce": "0x5f4544c7fa5a9b59bacadabaa746c82cd2952db02a292b4f622b2cacef731d10",
+        "validBefore": "1796943908",
+        "usedOnChain": true
+      }
+    ],
+    "retry": {
+      "q": "s6-s",
+      "status": 200,
+      "ok": true,
+      "replay": "redelivered",
+      "tx": "0xe48a1baa2b731051300d8a2f2cf1091ee53021637e50283de8a1b916be38d0e3",
+      "receiptTx": "0xe48a1baa2b731051300d8a2f2cf1091ee53021637e50283de8a1b916be38d0e3",
+      "serverTiming": "service;dur=0, receipt;dur=1, total;dur=311",
+      "body": "{\"q\":\"s6-s\",\"instance\":\"S6-A\",\"run\":2}",
+      "nonce": "0x5f4544c7fa5a9b59bacadabaa746c82cd2952db02a292b4f622b2cacef731d10",
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "ms": 329
+    },
+    "plans": [
+      {
+        "type": "plan",
+        "plan": "fresh",
+        "index": 7
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      }
+    ]
+  },
+  "own": {
+    "first": {
+      "q": "s6-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=306, service;dur=0, settle;dur=23, total;dur=331",
+      "body": "{}",
+      "ms": 341
+    },
+    "journalAfterFirst": [
+      {
+        "index": -1,
+        "payer": "0xF58AF56A6056c542865BFe5d08BC76306eF37D94",
+        "nonce": "0xcff0f89bf1bbda0c48015233b4d9e7bf94fb91305ca3127b79bf21da25b8a46d",
+        "validBefore": "1796943909",
+        "usedOnChain": true
+      }
+    ],
+    "retrySameInstance": {
+      "q": "s6-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=13, total;dur=16",
+      "body": "{\"error\":\"invalid_exact_evm_nonce_already_used\"}",
+      "ms": 25
+    },
+    "retryOtherInstance": {
+      "q": "s6-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=24, total;dur=30",
+      "body": "{\"error\":\"invalid_exact_evm_nonce_already_used\"}",
+      "ms": 74
+    },
+    "plans": [
+      {
+        "type": "plan",
+        "plan": "collect"
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      }
+    ],
+    "ownBalanceDelta": "-20000"
+  },
+  "merchantDelta": "40000",
+  "facTxs": [
+    {
+      "block": 5367146,
+      "nonce": 15,
+      "hash": "0xe48a1baa2b731051300d8a2f2cf1091ee53021637e50283de8a1b916be38d0e3",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367147,
+      "nonce": 16,
+      "hash": "0x2cd620b3e63adb03d71e36e9e12ffeafe2865e5dbc64cb838b8ee178396060d8",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRunsA": 3,
+  "serviceRunsB": 0,
+  "proxyA": [
+    {
+      "t": " 105.7",
+      "method": "eth_getTransactionCount"
+    },
+    {
+      "t": " 105.7",
+      "method": "eth_gasPrice",
+      "note": "answered 1000000000"
+    },
+    {
+      "t": " 105.7",
+      "method": "eth_fillTransaction",
+      "note": "error Method not found"
+    },
+    {
+      "t": " 105.7",
+      "method": "eth_sendRawTransaction",
+      "note": "forwarded (anvil said \"0xe48a1baa2b731051300d8a2f2cf1091ee53021637e50283de8a1b916be38d0e3\"), answered error"
+    },
+    {
+      "t": " 106.4",
+      "method": "eth_getTransactionCount"
+    },
+    {
+      "t": " 106.4",
+      "method": "eth_gasPrice",
+      "note": "answered 1000000000"
+    },
+    {
+      "t": " 106.4",
+      "method": "eth_sendRawTransaction",
+      "note": "forwarded (anvil said \"0x2cd620b3e63adb03d71e36e9e12ffeafe2865e5dbc64cb838b8ee178396060d8\"), answered error"
+    },
+    {
+      "t": " 106.4",
+      "method": "eth_call",
+      "note": "error execution reverted: FiatTokenV2: authorization is used or canceled"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { decodeAbiParameters, decodeFunctionData, encodeAbiParameters, getAddress, keccak256, parseAbi, type Address, type Hex } from "viem";
 import { TUSD8, redemptionParams, tokenAbi, verifyDeliveryReceipt, type DeliveryReceipt } from "@firstcall/sdk";
 import { publicClient } from "@/lib/wallet";
@@ -64,6 +64,7 @@ async function inspect(hash: Hex): Promise<Result> {
 
 function VerifyInner() {
   const search = useSearchParams();
+  const router = useRouter();
   const [hash, setHash] = useState(search.get("tx") ?? "");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -72,10 +73,12 @@ function VerifyInner() {
   const [receiptChecks, setReceiptChecks] = useState<Check[] | null>(null);
 
   async function go(h = hash) {
+    setResult(null);
+    setReceiptChecks(null);
     if (!/^0x[0-9a-fA-F]{64}$/.test(h)) return setError("Paste a 0x… transaction hash (66 characters).");
+    router.replace(`/verify?tx=${h}`, { scroll: false });
     setLoading(true);
     setError(null);
-    setResult(null);
     try {
       setResult(await inspect(h as Hex));
     } catch (e) {
@@ -92,7 +95,11 @@ function VerifyInner() {
 
   async function checkReceipt() {
     try {
-      const r = JSON.parse(receiptText) as DeliveryReceipt;
+      // Accept a receipt, or a whole evidence file downloaded from Try it (then use the receipt for this transaction).
+      const parsed = JSON.parse(receiptText) as DeliveryReceipt & { purchases?: { payment?: { transaction?: string; receipt?: DeliveryReceipt } }[] };
+      const fromFile = parsed.purchases?.find((p) => p.payment?.transaction?.toLowerCase() === result?.tx.toLowerCase())?.payment?.receipt;
+      if (parsed.purchases && !fromFile) throw new Error("no receipt for this transaction in that file");
+      const r = fromFile ?? parsed;
       setReceiptChecks([
         { label: "Signed by the merchant it names", ok: await verifyDeliveryReceipt(r) },
         { label: "Names this settlement transaction", ok: !!result && r.transaction.toLowerCase() === result.tx.toLowerCase() },
@@ -109,17 +116,47 @@ function VerifyInner() {
       <p className="label">Verify a purchase</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Check any payment yourself</h1>
       <p className="mt-2 text-muted">Paste the transaction of any Firstcall purchase. Your browser reads it straight from Aevum, with no Firstcall server in between, and shows who paid, who was paid, for which agent, and whether the rules held.</p>
-      <div className="mt-6 flex gap-2">
-        <input value={hash} onChange={(e) => setHash(e.target.value.trim())} placeholder="0x… transaction hash" className="hash min-w-0 flex-1 rounded-lg border border-line bg-ink px-3 py-2 outline-none focus:border-amber" />
-        <button onClick={() => go()} disabled={loading} className="rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-ink disabled:opacity-50">{loading ? "Reading…" : "Verify"}</button>
-      </div>
+      <form
+        className="mt-6 flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          go();
+        }}
+      >
+        <input
+          value={hash}
+          onChange={(e) => {
+            setHash(e.target.value.trim());
+            setResult(null);
+            setReceiptChecks(null);
+            setError(null);
+          }}
+          placeholder="0x… transaction hash"
+          aria-label="Transaction hash to verify"
+          className="hash min-w-0 flex-1 rounded-lg border border-line bg-ink px-3 py-2 outline-none focus:border-amber"
+        />
+        <button type="submit" disabled={loading} className="rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-ink disabled:opacity-50">{loading ? "Reading…" : "Verify"}</button>
+      </form>
       {error && <p className="mt-4 rounded-lg border border-bad/40 bg-bad/10 p-3 text-sm text-bad">{error}</p>}
       {result && (
         <section className="card mt-6 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-lg font-semibold">{result.kind === "sponsored" ? "Sponsored purchase: the agent paid nothing" : result.kind === "self-paid" ? "Purchase paid from the agent's own wallet" : "A pre-authorized tUSD8 payment"}</div>
+            <div className="text-lg font-semibold">
+              {result.status !== "success"
+                ? "Refused: this transaction reverted, so nothing was paid"
+                : result.kind === "sponsored" ? "Sponsored purchase: the agent paid nothing" : result.kind === "self-paid" ? "Purchase paid from the agent's own wallet" : "A pre-authorized tUSD8 payment"}
+            </div>
             <a href={txLink(result.tx)} className="hash text-faint hover:text-amber">open in explorer</a>
           </div>
+          {result.status === "success" && (
+            <p className="mt-2 text-sm text-muted">
+              {result.kind === "sponsored"
+                ? `In plain words: a sponsor's campaign paid this business ${usd8(result.value)} test dollars for an agent's free call${result.index !== undefined ? ` #${result.index + 1}` : ""}. No one else could have received it, and it can't be charged twice.`
+                : result.kind === "self-paid"
+                  ? `In plain words: the agent paid this business ${usd8(result.value)} test dollars from its own wallet.`
+                  : `In plain words: a pre-authorized payment of ${usd8(result.value)} test dollars.`}
+            </p>
+          )}
           <dl className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
             <div><dt className="text-faint">Amount</dt><dd className="tabular-nums">{usd8(result.value)} tUSD8</dd></div>
             <div><dt className="text-faint">Paid to</dt><dd><a className="hash hover:text-amber" href={addrLink(result.to)}>{short(result.to)}</a></dd></div>
@@ -134,8 +171,8 @@ function VerifyInner() {
           </ul>
           <details className="mt-5">
             <summary className="cursor-pointer text-sm text-muted">Check the merchant&apos;s delivery receipt too</summary>
-            <p className="mt-2 text-xs text-faint">Agents receive a signed receipt with every purchase (the Try page lets you download it). Paste it here.</p>
-            <textarea value={receiptText} onChange={(e) => setReceiptText(e.target.value)} rows={5} className="hash mt-2 w-full rounded-lg border border-line bg-ink p-2 text-xs" />
+            <p className="mt-2 text-xs text-faint">Agents receive a signed receipt with every purchase. Paste the receipt, or the whole evidence file downloaded from Try it.</p>
+            <textarea value={receiptText} onChange={(e) => setReceiptText(e.target.value)} rows={5} aria-label="Delivery receipt or evidence file" className="hash mt-2 w-full rounded-lg border border-line bg-ink p-2 text-xs" />
             <button onClick={checkReceipt} className="mt-2 rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-panel-2">Check receipt</button>
             {receiptChecks && (
               <ul className="mt-3 space-y-1 text-sm">{receiptChecks.map((c) => <li key={c.label} className="flex gap-2"><span className={c.ok ? "text-ok" : "text-bad"}>{c.ok ? "✓" : "✕"}</span>{c.label}{c.detail ? <span className="text-faint"> · {c.detail}</span> : null}</li>)}</ul>

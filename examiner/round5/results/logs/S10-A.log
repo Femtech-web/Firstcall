@@ -1,0 +1,13 @@
+[S10-A 22:59:35.099] listening 9115 rpc http://127.0.0.1:9114
+[S10-A 22:59:35.147] answered 402 ?q=s10-0  supported;dur=2, total;dur=30
+[S10-A 22:59:35.151] answered 402 ?q=s10-1  total;dur=2
+[S10-A 22:59:35.153] answered 402 ?q=s10-2  total;dur=2
+[S10-A 22:59:35.155] answered 402 ?q=s10-3  total;dur=2
+[S10-A 22:59:35.497] service ran for ?q=s10-2 run 1
+[S10-A 22:59:35.504] service ran for ?q=s10-3 run 2
+[S10-A 22:59:35.532] service ran for ?q=s10-0 run 3
+[S10-A 22:59:35.532] service ran for ?q=s10-1 run 4
+[S10-A 22:59:43.561] answered 200 ?q=s10-2  verify;dur=335, service;dur=0, settle;dur=8057, receipt;dur=2, total;dur=8402
+[S10-A 22:59:51.600] answered 200 ?q=s10-3  verify;dur=335, service;dur=0, settle;dur=16090, receipt;dur=2, total;dur=16432
+[S10-A 22:59:59.648] answered 200 ?q=s10-0  verify;dur=14, service;dur=0, settle;dur=24111, receipt;dur=2, total;dur=24142
+[S10-A 23:00:07.680] answered 200 ?q=s10-1  verify;dur=18, service;dur=0, settle;dur=32144, receipt;dur=1, total;dur=32178

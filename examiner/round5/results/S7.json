@@ -1,0 +1,174 @@
+{
+  "own": {
+    "first": {
+      "q": "s7-o",
+      "status": 504,
+      "ok": false,
+      "replay": null,
+      "serverTiming": null,
+      "body": "FUNCTION_INVOCATION_TIMEOUT",
+      "ms": 12055
+    },
+    "instanceExit": 3,
+    "journalAfterKill": [
+      {
+        "index": -1,
+        "payer": "0xF58AF56A6056c542865BFe5d08BC76306eF37D94",
+        "nonce": "0x71c336d86153ca67959d2c2963ef71c87581c107ce123a73b3e4199844073756",
+        "validBefore": "1796943911",
+        "usedOnChain": true
+      }
+    ],
+    "retry": {
+      "q": "s7-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=27, total;dur=32",
+      "body": "{\"error\":\"invalid_exact_evm_nonce_already_used\"}",
+      "ms": 82
+    },
+    "retry2": {
+      "q": "s7-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=13, total;dur=15",
+      "body": "{\"error\":\"invalid_exact_evm_nonce_already_used\"}",
+      "ms": 24
+    },
+    "plans": [
+      {
+        "type": "plan",
+        "plan": "collect"
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      }
+    ],
+    "proxyA": [
+      {
+        "t": " 107.9",
+        "method": "eth_getTransactionCount"
+      },
+      {
+        "t": " 107.9",
+        "method": "eth_gasPrice",
+        "note": "answered 1000000000"
+      },
+      {
+        "t": " 107.9",
+        "method": "eth_fillTransaction",
+        "note": "error Method not found"
+      },
+      {
+        "t": " 107.9",
+        "method": "eth_sendRawTransaction",
+        "note": "forwarded; RPC now down for this instance"
+      }
+    ]
+  },
+  "sponsored": {
+    "first": {
+      "q": "s7-s",
+      "status": 504,
+      "ok": false,
+      "replay": null,
+      "serverTiming": null,
+      "body": "FUNCTION_INVOCATION_TIMEOUT",
+      "ms": 12364
+    },
+    "instanceExit": 3,
+    "journalAfterKill": [
+      {
+        "index": 8,
+        "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+        "nonce": "0x42c18873e4a7583e754b1a182c30cba0a76eff2a060d4a4d724656bd8720ff81",
+        "validBefore": "1796943924",
+        "usedOnChain": true
+      }
+    ],
+    "retry": {
+      "q": "s7-s",
+      "status": 200,
+      "ok": true,
+      "replay": "redelivered",
+      "tx": "0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857",
+      "receiptTx": "0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857",
+      "serverTiming": "service;dur=0, receipt;dur=1, total;dur=308",
+      "body": "{\"q\":\"s7-s\",\"instance\":\"S7-B\",\"run\":1}",
+      "nonce": "0x42c18873e4a7583e754b1a182c30cba0a76eff2a060d4a4d724656bd8720ff81",
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "ms": 326
+    },
+    "retry2": {
+      "q": "s7-s",
+      "status": 200,
+      "ok": true,
+      "replay": "redelivered",
+      "tx": "0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857",
+      "receiptTx": "0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857",
+      "serverTiming": "service;dur=0, receipt;dur=1, total;dur=13",
+      "body": "{\"q\":\"s7-s\",\"instance\":\"S7-B\",\"run\":2}",
+      "nonce": "0x42c18873e4a7583e754b1a182c30cba0a76eff2a060d4a4d724656bd8720ff81",
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "ms": 30
+    },
+    "plans": [
+      {
+        "type": "plan",
+        "plan": "fresh",
+        "index": 8
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      }
+    ],
+    "proxyA": [
+      {
+        "t": " 120.8",
+        "method": "eth_getTransactionCount"
+      },
+      {
+        "t": " 120.9",
+        "method": "eth_gasPrice",
+        "note": "answered 1000000000"
+      },
+      {
+        "t": " 120.9",
+        "method": "eth_fillTransaction",
+        "note": "error Method not found"
+      },
+      {
+        "t": " 120.9",
+        "method": "eth_sendRawTransaction",
+        "note": "forwarded; RPC now down for this instance"
+      }
+    ]
+  },
+  "ownBalanceDelta": "-20000",
+  "merchantDelta": "40000",
+  "facTxs": [
+    {
+      "block": 5367148,
+      "nonce": 17,
+      "hash": "0x6f636a3bb6e5d641fc323485cf887f0190f8ec415319fee55c94bd7c40e304ff",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367149,
+      "nonce": 18,
+      "hash": "0x4567c046770d9ee1cd3e6948113b029f8c981ca95ede976411a2b028ad59b857",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRunsB": 2
+}

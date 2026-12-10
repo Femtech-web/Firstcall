@@ -1,0 +1,4 @@
+[S9-C 23:02:00.090] listening 9103 rpc http://127.0.0.1:9102
+[S9-C 23:02:00.129] answered 402 ?q=s9  supported;dur=2, total;dur=30
+[S9-C 23:02:00.467] service ran for ?q=s9 run 1
+[S9-C 23:02:14.139] maxDuration 14000 ms reached: 504 and process killed

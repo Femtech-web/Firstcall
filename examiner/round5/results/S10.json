@@ -1,0 +1,87 @@
+{
+  "rs": [
+    {
+      "q": "s10-0",
+      "status": 200,
+      "ok": true,
+      "replay": null,
+      "tx": "0xc3dfce86717bbb7705cd2d7d083b41a9e121864436af705a68bd855dfa126c8e",
+      "receiptTx": "0xc3dfce86717bbb7705cd2d7d083b41a9e121864436af705a68bd855dfa126c8e",
+      "serverTiming": "verify;dur=14, service;dur=0, settle;dur=24111, receipt;dur=2, total;dur=24142",
+      "body": "{\"q\":\"s10-0\",\"instance\":\"S10-A\",\"run\":3}",
+      "nonce": "0xa9a3b1e01b8e9dda0d2d6d3d61bb99eded722ec866b9d361f754ffbb34b48eeb",
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "ms": 24545
+    },
+    {
+      "q": "s10-1",
+      "status": 200,
+      "ok": true,
+      "replay": null,
+      "tx": "0x29878c532a53f4584dc3722f71ca9ce0beb55286f5ecb9deef3aae1df4a509aa",
+      "receiptTx": "0x29878c532a53f4584dc3722f71ca9ce0beb55286f5ecb9deef3aae1df4a509aa",
+      "serverTiming": "verify;dur=18, service;dur=0, settle;dur=32144, receipt;dur=1, total;dur=32178",
+      "body": "{\"q\":\"s10-1\",\"instance\":\"S10-A\",\"run\":4}",
+      "nonce": "0x48c9d11e48d229c5817ba15452774e5a2ab79c6f36f786b9d2f4e30820c509ba",
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "ms": 32572
+    },
+    {
+      "q": "s10-2",
+      "status": 200,
+      "ok": true,
+      "replay": null,
+      "tx": "0x01153c3089f9cde2a32dab18bbf865f11aa032b7599a24fe1ad7be6d90343834",
+      "receiptTx": "0x01153c3089f9cde2a32dab18bbf865f11aa032b7599a24fe1ad7be6d90343834",
+      "serverTiming": "verify;dur=335, service;dur=0, settle;dur=8057, receipt;dur=2, total;dur=8402",
+      "body": "{\"q\":\"s10-2\",\"instance\":\"S10-A\",\"run\":1}",
+      "nonce": "0x4309708e211a2a2889605e375fff52aa08a4d4497eeaf3ac685c97b54102ab34",
+      "payer": "0xF58AF56A6056c542865BFe5d08BC76306eF37D94",
+      "ms": 8454
+    },
+    {
+      "q": "s10-3",
+      "status": 200,
+      "ok": true,
+      "replay": null,
+      "tx": "0xafaa73a2e1a51c3b3039e077282bb0b8f529d62782fb809cdc99bd68edc9812f",
+      "receiptTx": "0xafaa73a2e1a51c3b3039e077282bb0b8f529d62782fb809cdc99bd68edc9812f",
+      "serverTiming": "verify;dur=335, service;dur=0, settle;dur=16090, receipt;dur=2, total;dur=16432",
+      "body": "{\"q\":\"s10-3\",\"instance\":\"S10-A\",\"run\":2}",
+      "nonce": "0x49684a8ae1947f113d301389e382c0fb75128fa1337673f2026f114583eed08d",
+      "payer": "0xCB298bbF9b66c5229ACE507DD03723365B68622D",
+      "ms": 16494
+    }
+  ],
+  "facTxs": [
+    {
+      "block": 5367142,
+      "nonce": 11,
+      "hash": "0x01153c3089f9cde2a32dab18bbf865f11aa032b7599a24fe1ad7be6d90343834",
+      "gasPrice": "1.1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367143,
+      "nonce": 12,
+      "hash": "0xafaa73a2e1a51c3b3039e077282bb0b8f529d62782fb809cdc99bd68edc9812f",
+      "gasPrice": "1.1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367144,
+      "nonce": 13,
+      "hash": "0xc3dfce86717bbb7705cd2d7d083b41a9e121864436af705a68bd855dfa126c8e",
+      "gasPrice": "1.1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367145,
+      "nonce": 14,
+      "hash": "0x29878c532a53f4584dc3722f71ca9ce0beb55286f5ecb9deef3aae1df4a509aa",
+      "gasPrice": "1.1 gwei",
+      "status": "success"
+    }
+  ],
+  "note": "ms = agent-observed time per request; Vercel maxDuration for these routes is 60 s"
+}

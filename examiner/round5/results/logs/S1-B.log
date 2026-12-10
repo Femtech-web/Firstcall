@@ -1,0 +1,30 @@
+[S1-B 22:58:42.607] listening 9107 rpc http://127.0.0.1:9106
+[S1-B 22:58:42.657] answered 402 ?q=s1  supported;dur=2, total;dur=31
+[S1-B 22:58:42.702] service ran for ?q=s1 run 1
+settlement send failed  Nonce provided for the transaction (2) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (2) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+
+Request Arguments:
+  from:      0x98bE0dBf8A974bb8cbC6f855fa834F8Af8C80897
+  to:        0x456569838f1d43009A91ebA4263147Afd7233483
+  d 16044 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S1-B 22:58:58.748] answered 402 ?q=s1  verify;dur=18, service;dur=0, settle;dur=16043, total;dur=16079
+[S1-B 22:58:58.760] answered 402 ?q=s1  total;dur=2
+[S1-B 22:58:58.790] service ran for ?q=s1 run 2
+settlement send failed  Nonce provided for the transaction (2) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (2) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+
+Request Arguments:
+  from:      0x98bE0dBf8A974bb8cbC6f855fa834F8Af8C80897
+  to:        0x456569838f1d43009A91ebA4263147Afd7233483
+  d 16031 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S1-B 22:59:14.823] answered 402 ?q=s1  verify;dur=11, service;dur=0, settle;dur=16031, total;dur=16051
+[S1-B 22:59:14.827] answered 402 ?q=s1  total;dur=2
+[S1-B 22:59:14.856] service ran for ?q=s1 run 3
+[S1-B 22:59:30.891] answered 200 ?q=s1  verify;dur=13, service;dur=0, settle;dur=16031, receipt;dur=1, total;dur=16055

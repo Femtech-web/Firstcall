@@ -1,0 +1,128 @@
+{
+  "facNonceBefore": {
+    "latest": 5,
+    "pending": 5
+  },
+  "r1": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=20, service;dur=0, settle;dur=16223, total;dur=16261",
+    "body": "{}",
+    "ms": 16325
+  },
+  "afterFirst": {
+    "facNonce": {
+      "latest": 5,
+      "pending": 5
+    },
+    "pool": {
+      "pending": [],
+      "queued": []
+    },
+    "journal": [
+      {
+        "index": 0,
+        "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+        "nonce": "0xd29841ce7683626b2bccd2b6db47ed8424eb12df6903d0913bf0b607d8a35df9",
+        "validBefore": "1796943302",
+        "usedOnChain": false
+      }
+    ]
+  },
+  "r2": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=650, service;dur=0, settle;dur=16569, total;dur=17511",
+    "body": "{}",
+    "ms": 17977
+  },
+  "r3": {
+    "q": "s1",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0x2e8e8a6674db4507139284a43894438f374a7e6bc8140fefac02240855800ab2",
+    "receiptTx": "0x2e8e8a6674db4507139284a43894438f374a7e6bc8140fefac02240855800ab2",
+    "serverTiming": "verify;dur=242, service;dur=2, settle;dur=16286, receipt;dur=2, total;dur=16749",
+    "body": "{\"q\":\"s1\",\"instance\":\"S1-B\",\"run\":3}",
+    "nonce": "0xd29841ce7683626b2bccd2b6db47ed8424eb12df6903d0913bf0b607d8a35df9",
+    "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+    "ms": 17235
+  },
+  "merchantDelta": "20000",
+  "facTxs": [
+    {
+      "block": 5367118,
+      "nonce": 5,
+      "hash": "0x2e8e8a6674db4507139284a43894438f374a7e6bc8140fefac02240855800ab2",
+      "gasPrice": "1.1 gwei",
+      "status": "success"
+    }
+  ],
+  "journal": [
+    {
+      "index": 0,
+      "payer": "0x04127Ab4613D95C773F65581654217c6ea004E7a",
+      "nonce": "0xd29841ce7683626b2bccd2b6db47ed8424eb12df6903d0913bf0b607d8a35df9",
+      "validBefore": "1796943302",
+      "usedOnChain": true
+    }
+  ],
+  "serviceRunsB": 3,
+  "explorerHits": 5,
+  "proxyB": [
+    {
+      "t": "  41.1",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  49.3",
+      "method": "eth_gasPrice",
+      "note": "hang"
+    },
+    {
+      "t": "  57.2",
+      "method": "eth_fillTransaction",
+      "note": "error Method not found"
+    },
+    {
+      "t": "  57.3",
+      "method": "eth_estimateGas",
+      "note": "error nonce too low"
+    },
+    {
+      "t": "  59.4",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  67.5",
+      "method": "eth_gasPrice",
+      "note": "hang"
+    },
+    {
+      "t": "  75.5",
+      "method": "eth_estimateGas",
+      "note": "error nonce too low"
+    },
+    {
+      "t": "  76.8",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  84.8",
+      "method": "eth_gasPrice",
+      "note": "hang"
+    },
+    {
+      "t": "  92.8",
+      "method": "eth_sendRawTransaction"
+    }
+  ]
+}

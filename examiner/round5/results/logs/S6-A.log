@@ -1,0 +1,29 @@
+[S6-A 23:00:08.407] listening 9117 rpc http://127.0.0.1:9116
+[S6-A 23:00:08.940] answered 402 ?q=s6-s  supported;dur=2, total;dur=31
+[S6-A 23:00:09.299] service ran for ?q=s6-s run 1
+settlement send failed  Invalid parameters were provided to the RPC method.
+Double check you have provided the correct parameters.
+settle failed invalid_exact_evm_transaction_failed Invalid parameters were provided to the RPC method.
+Double check you have provided the correct parameters.
+
+URL: http://127.0.0.1:9116
+Request body: {"method":"eth_sendRawTransaction","params":["0xf903ad0f843b9aca008301f2bf94456569838f1d43009a91eba4263147afd723348380b90344cf0929950000000000000000000 39 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S6-A 23:00:09.340] answered 402 ?q=s6-s  verify;dur=19, service;dur=0, settle;dur=39, total;dur=76
+[S6-A 23:00:09.347] answered 402 ?q=s6-s  total;dur=2
+[S6-A 23:00:09.666] service ran for ?q=s6-s run 2
+[S6-A 23:00:09.668] answered 200 ?q=s6-s redelivered service;dur=0, receipt;dur=1, total;dur=311
+[S6-A 23:00:09.676] answered 402 ?q=s6-o  total;dur=2
+[S6-A 23:00:09.989] service ran for ?q=s6-o run 3
+settlement send failed  Invalid parameters were provided to the RPC method.
+Double check you have provided the correct parameters.
+settle failed invalid_exact_evm_transaction_failed Invalid parameters were provided to the RPC method.
+Double check you have provided the correct parameters.
+
+URL: http://127.0.0.1:9116
+Request body: {"method":"eth_sendRawTransaction","params":["0xf9018d10843b9aca00830153af94456569838f1d43009a91eba4263147afd723348380b90124e3ee160e0000000000000000000 23 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S6-A 23:00:10.013] answered 402 ?q=s6-o  verify;dur=306, service;dur=0, settle;dur=23, total;dur=331
+[S6-A 23:00:10.019] answered 402 ?q=s6-o  total;dur=1
+paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czYtbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHg5RDBlZjA4MTY3OGEzYzU4ODJENTNDMjg4ODBmOWM2MTc2OTVkZDFEIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[S6-A 23:00:10.040] answered 402 ?q=s6-o  verify;dur=13, total;dur=16

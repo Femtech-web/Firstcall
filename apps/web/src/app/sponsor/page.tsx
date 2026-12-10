@@ -165,7 +165,10 @@ export default function SponsorPage() {
                 )}
               </p>
             ) : (
-              <p className="mt-1 text-sm text-muted">Connect the wallet that will own and fund the campaign, on QDay Aevum testnet.</p>
+              <p className="mt-1 text-sm text-muted">
+                Connect the wallet that will own and fund the campaign, on QDay Aevum testnet. It needs test tUSD8 for the budget and a little tQDAY for
+                fees, both free from the <a className="text-amber underline" href="https://faucet.qday.info/en">QDay faucet</a>.
+              </p>
             )}
           </div>
           {!wallet && (
@@ -189,25 +192,25 @@ export default function SponsorPage() {
               <div className="flex items-center justify-between gap-3">
                 <label className="flex items-center gap-2 text-sm font-medium">
                   <input type="checkbox" checked={r.enabled} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, enabled: e.target.checked } : x)))} />
-                  {r.custom ? <input placeholder="Merchant name" value={r.name} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} className="rounded border border-line bg-ink px-2 py-1" /> : r.name}
+                  {r.custom ? <input placeholder="Merchant name" aria-label="New merchant's name" value={r.name} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} className="rounded border border-line bg-ink px-2 py-1" /> : r.name}
                 </label>
                 {!r.custom && <span className="text-xs text-faint">{DEMO_MERCHANTS[i]?.what}</span>}
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <label className="col-span-2 sm:col-span-1">
-                  <span className="label">Pays to</span>
+                  <span className="label">Pays to<span className="sr-only"> for {r.name || "the new merchant"}</span></span>
                   <input value={r.address} disabled={!r.custom} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, address: e.target.value.trim() } : x)))} className={`hash ${field} disabled:opacity-60`} />
                 </label>
                 <label>
-                  <span className="label">Budget (tUSD8)</span>
+                  <span className="label">Budget (tUSD8)<span className="sr-only"> for {r.name || "the new merchant"}</span></span>
                   <input inputMode="decimal" value={r.allocation} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, allocation: e.target.value } : x)))} className={field} />
                 </label>
                 <label>
-                  <span className="label">Price limit per call</span>
+                  <span className="label">Price limit per call<span className="sr-only"> for {r.name || "the new merchant"}</span></span>
                   <input inputMode="decimal" value={r.cap} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, cap: e.target.value } : x)))} className={field} />
                 </label>
                 <label>
-                  <span className="label">Free calls per agent</span>
+                  <span className="label">Free calls per agent<span className="sr-only"> for {r.name || "the new merchant"}</span></span>
                   <input inputMode="numeric" value={r.uses} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, uses: e.target.value } : x)))} className={field} />
                 </label>
               </div>
@@ -237,7 +240,7 @@ export default function SponsorPage() {
         <label className="sm:col-span-2">
           <span className="label">Refund address</span>
           <input placeholder="0x… a cold wallet or your organisation's treasury, not this wallet" value={home} onChange={(e) => setHome(e.target.value.trim())} className={`hash ${field}`} />
-          <span className="mt-1 block text-xs text-faint">Unused money can only ever go here. It is fixed at launch and must differ from this wallet, so a stolen wallet key can only pause the campaign or refund you.</span>
+          <span className="mt-1 block text-xs text-faint">Ending the campaign always refunds here. It is fixed at launch and must differ from this wallet. With post-quantum protection on, a stolen wallet key can only pause the campaign or send the money here.</span>
         </label>
         <div className="sm:col-span-2">
           <span className="label">Who approves new agents</span>
@@ -267,7 +270,7 @@ export default function SponsorPage() {
           <div><div className="text-xs text-faint">Ends</div><div className="text-xl font-semibold">{Number(days) > 0 ? `in ${days} days` : "—"}</div></div>
           <div className="col-span-2 sm:col-span-4"><div className="text-xs text-faint">Protection</div><div className="text-sm">{pqHash ? "Post-quantum ready: your wallet controls it until you switch the post-quantum key on with one command after launch." : "Standard: your wallet controls every action. Post-quantum protection can only be added now, at launch."}</div></div>
         </div>
-        {wallet && problems.length > 0 && (
+        {problems.length > 0 && (rows.some((r) => r.custom) || wallet || problems.some((p) => !/refund address for unused money/.test(p))) && (
           <ul className="mt-4 space-y-1 text-sm text-bad">{problems.map((p) => <li key={p}>· {p}</li>)}</ul>
         )}
         {steps.length > 0 && (

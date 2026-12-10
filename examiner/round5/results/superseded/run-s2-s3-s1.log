@@ -1,0 +1,103 @@
+[orch    0.0s] setting up fork campaign
+[orch    7.4s] treasury 0x28E726629c7f25E1b12D9941e3e2F598119FbCA3 envelope 0x04127Ab4613D95C773F65581654217c6ea004E7a merchant 0xDD6209aeB5C48a6EE9cf22D230Ff6A38a65B4bF1 facilitator 0x48814287a37099Ad9900dF5d1F7d6b3C1AdC5aF5
+[orch    7.4s] ===== S2 =====
+[orch    7.4s] S2 cross-instance: cold B in an RPC stall takes the explorer nonce (pending tx not indexed) and 1.1 gwei
+   [S2-A 22:49:29.872] listening 9101 rpc http://127.0.0.1:9100
+   [S2-A 22:49:29.922] answered 402 ?q=S2-warm  supported;dur=2, total;dur=32
+   [S2-A 22:49:30.865] service ran for ?q=S2-warm run 1
+   [S2-A 22:49:30.915] answered 200 ?q=S2-warm  verify;dur=446, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=514
+[orch    9.0s] agent0-sponsored pay S2-warm -> 200  0xa3015b9c1748063a435bc862cdce97a6d54829724e6f14fb4ee5e4536f0676db  1035 ms verify;dur=446, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=514
+   [S2-B 22:49:31.421] listening 9103 rpc http://127.0.0.1:9102
+   [S2-A 22:49:31.435] answered 402 ?q=S2-a  total;dur=2
+   [S2-A 22:49:31.939] service ran for ?q=S2-a run 2
+[orch   10.3s] pool after A {"pending":[{"nonce":1,"hash":"0x066ea8674313024d64299a92b9283dea5aad59d2faafc2670b6acda710499d43","gasPrice":"1 gwei"}],"queued":[]}
+   [S2-B 22:49:32.232] answered 402 ?q=S2-b  supported;dur=2, total;dur=32
+   [S2-B 22:49:32.835] service ran for ?q=S2-b run 1
+   settlement send failed  Nonce provided for the transaction (1) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (1) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   Request Arguments:
+     from:      0x48814287a37099Ad9900dF5d1F7d6b3C1AdC5aF5
+     to:        0x456569838f1d43009A91ebA4263147Afd7233483
+     d 16030 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   27.0s] agent1-sponsored pay S2-b -> 402    16674 ms verify;dur=17, service;dur=0, settle;dur=16030, total;dur=16066
+   [S2-B 22:49:48.867] answered 402 ?q=S2-b  verify;dur=17, service;dur=0, settle;dur=16030, total;dur=16066
+[orch   27.7s] pool after B {"pending":[{"nonce":1,"hash":"0x066ea8674313024d64299a92b9283dea5aad59d2faafc2670b6acda710499d43","gasPrice":"1 gwei"}],"queued":[]}
+   [S2-A 22:49:49.698] answered 200 ?q=S2-a  verify;dur=14, service;dur=0, settle;dur=17753, receipt;dur=2, total;dur=17780
+[orch   27.8s] agent0-sponsored pay S2-a -> 200  0x066ea8674313024d64299a92b9283dea5aad59d2faafc2670b6acda710499d43  18275 ms verify;dur=14, service;dur=0, settle;dur=17753, receipt;dur=2, total;dur=17780
+[orch   27.9s] facts {"aTxReceipt":{"status":"success","block":5367114},"bTxReceipt":null,"merchantDelta":"20000","envelopeDelta":"20000","facTxs":[{"block":5367114,"nonce":1,"hash":"0x066ea8674313024d64299a92b9283dea5aad59d2faafc2670b6acda710499d43","gasPrice":"1 gwei","status":"success"}],"serviceRunsA":2,"serviceRunsB":1}
+   [S2-A 22:49:49.729] answered 402 ?q=S2-a  total;dur=2
+   [S2-A 22:49:49.738] answered 200 ?q=S2-a cache total;dur=0
+[orch   27.9s] agent0-sponsored pay S2-a -> 200 cache 0x066ea8674313024d64299a92b9283dea5aad59d2faafc2670b6acda710499d43  17 ms total;dur=0
+[orch   27.9s] ===== S3 =====
+[orch   27.9s] S3 control: same race but B's eth_gasPrice answers 1 gwei (no price bump)
+   [S3-A 22:49:50.442] listening 9105 rpc http://127.0.0.1:9104
+   [S3-A 22:49:50.485] answered 402 ?q=S3-warm  supported;dur=2, total;dur=29
+   [S3-A 22:49:51.036] service ran for ?q=S3-warm run 1
+   [S3-A 22:49:51.081] answered 200 ?q=S3-warm  verify;dur=20, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=81
+[orch   29.2s] agent0-sponsored pay S3-warm -> 200  0x35690709185970ed9ab8fc0b75d4ba6a7b9c57a43a06f298ae40a45c042e2f24  633 ms verify;dur=20, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=81
+   [S3-B 22:49:51.574] listening 9107 rpc http://127.0.0.1:9106
+   [S3-A 22:49:51.586] answered 402 ?q=S3-a  total;dur=1
+   [S3-A 22:49:52.108] service ran for ?q=S3-a run 2
+[orch   30.5s] pool after A {"pending":[{"nonce":3,"hash":"0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415","gasPrice":"1 gwei"}],"queued":[]}
+   [S3-B 22:49:52.383] answered 402 ?q=S3-b  supported;dur=2, total;dur=32
+   [S3-B 22:49:52.426] service ran for ?q=S3-b run 1
+   settlement send failed  Nonce provided for the transaction (3) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (3) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   Request Arguments:
+     from:      0x48814287a37099Ad9900dF5d1F7d6b3C1AdC5aF5
+     to:        0x456569838f1d43009A91ebA4263147Afd7233483
+     d 8030 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   38.6s] agent1-sponsored pay S3-b -> 402    8115 ms verify;dur=18, service;dur=0, settle;dur=8030, total;dur=8065
+   [S3-B 22:50:00.458] answered 402 ?q=S3-b  verify;dur=18, service;dur=0, settle;dur=8030, total;dur=8065
+[orch   39.3s] pool after B {"pending":[{"nonce":3,"hash":"0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415","gasPrice":"1 gwei"}],"queued":[]}
+   [S3-A 22:50:01.258] answered 200 ?q=S3-a  verify;dur=15, service;dur=0, settle;dur=9145, receipt;dur=1, total;dur=9176
+[orch   39.4s] agent0-sponsored pay S3-a -> 200  0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415  9678 ms verify;dur=15, service;dur=0, settle;dur=9145, receipt;dur=1, total;dur=9176
+[orch   39.4s] facts {"aTxReceipt":{"status":"success","block":5367116},"bTxReceipt":null,"merchantDelta":"20000","envelopeDelta":"20000","facTxs":[{"block":5367116,"nonce":3,"hash":"0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415","gasPrice":"1 gwei","status":"success"}],"serviceRunsA":2,"serviceRunsB":1}
+   [S3-A 22:50:01.284] answered 402 ?q=S3-a  total;dur=2
+   [S3-A 22:50:01.294] answered 200 ?q=S3-a cache total;dur=1
+[orch   39.4s] agent0-sponsored pay S3-a -> 200 cache 0xb239161d7bfec6d397db87781eba4251117631f6c7e010b57967f90f2c036415  17 ms total;dur=1
+[orch   39.4s] ===== S1 =====
+[orch   39.4s] S1 stale explorer: eth_getTransactionCount + eth_gasPrice stall on a cold instance, explorer one tx behind
+   [S1-W 22:50:01.818] listening 9109 rpc http://127.0.0.1:9108
+   [S1-W 22:50:01.861] answered 402 ?q=s1-warm  supported;dur=2, total;dur=32
+   [S1-W 22:50:02.225] service ran for ?q=s1-warm run 1
+   [S1-W 22:50:02.275] answered 200 ?q=s1-warm  verify;dur=33, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=98
+[orch   40.4s] agent0-sponsored pay s1-warm -> 200  0x8e12f45fdaf24d0897d709c94d0786b8b969a2040d6226e35d72b80ef5799344  455 ms verify;dur=33, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=98
+   [S1-B 22:50:02.845] listening 9111 rpc http://127.0.0.1:9110
+   [S1-B 22:50:02.895] answered 402 ?q=s1  supported;dur=4, total;dur=32
+   [S1-B 22:50:02.941] service ran for ?q=s1 run 1
+   settlement send failed  Nonce provided for the transaction (4) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (4) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   Request Arguments:
+     from:      0x48814287a37099Ad9900dF5d1F7d6b3C1AdC5aF5
+     to:        0x456569838f1d43009A91ebA4263147Afd7233483
+     d 16223 ms
+   paid route extract: payment not accepted (HTTP 402) 
+   [S1-B 22:50:19.166] answered 402 ?q=s1  verify;dur=20, service;dur=0, settle;dur=16223, total;dur=16261
+[orch   57.3s] agent1-sponsored pay s1 -> 402    16325 ms verify;dur=20, service;dur=0, settle;dur=16223, total;dur=16261
+   [S1-B 22:50:19.539] answered 402 ?q=s1  total;dur=2
+   [S1-B 22:50:20.842] service ran for ?q=s1 run 2
+   settlement send failed  Nonce provided for the transaction (4) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (4) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   Request Arguments:
+     from:      0x48814287a37099Ad9900dF5d1F7d6b3C1AdC5aF5
+     to:        0x456569838f1d43009A91ebA4263147Afd7233483
+     d 16570 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   75.6s] agent1-sponsored pay s1 -> 402    17977 ms verify;dur=650, service;dur=0, settle;dur=16569, total;dur=17511
+   [S1-B 22:50:37.433] answered 402 ?q=s1  verify;dur=650, service;dur=0, settle;dur=16569, total;dur=17511
+   [S1-B 22:50:37.551] answered 402 ?q=s1  total;dur=114
+   [S1-B 22:50:38.368] service ran for ?q=s1 run 3
+   [S1-B 22:50:54.661] answered 200 ?q=s1  verify;dur=242, service;dur=2, settle;dur=16286, receipt;dur=2, total;dur=16749
+[orch   92.8s] agent1-sponsored pay s1 -> 200  0x2e8e8a6674db4507139284a43894438f374a7e6bc8140fefac02240855800ab2  17235 ms verify;dur=242, service;dur=2, settle;dur=16286, receipt;dur=2, total;dur=16749
+[orch   92.8s] done

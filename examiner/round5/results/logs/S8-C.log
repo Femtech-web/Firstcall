@@ -1,0 +1,4 @@
+[S8-C 23:00:48.787] listening 9133 rpc http://127.0.0.1:9132
+[S8-C 23:00:48.827] answered 402 ?q=s8-c  supported;dur=2, total;dur=32
+[S8-C 23:00:49.173] service ran for ?q=s8-c run 1
+[S8-C 23:01:00.118] answered 200 ?q=s8-c  verify;dur=16, service;dur=0, settle;dur=10937, receipt;dur=2, total;dur=10979

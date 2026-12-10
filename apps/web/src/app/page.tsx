@@ -6,7 +6,7 @@ const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Femtech-web
 const rules = [
   "Which businesses can be paid",
   "The most a single purchase can cost",
-  "How many free purchases each agent gets",
+  "How many free purchases each agent gets at each business",
   "The most each business can receive",
   "When the campaign ends",
 ];
@@ -20,7 +20,13 @@ const compare: [string, string][] = [
 ];
 
 const easy = ["Pause all spending", "Stop approving new agents", "Stop paying a particular business", "End the campaign and get the rest back"];
-const strong = ["Restart spending", "Approve agents again", "Add money or give a business more", "Withdraw money to an address"];
+const strong = ["Restart spending", "Approve agents again", "Add money or give a business more", "Move money anywhere except the refund address, or change that address"];
+
+const terms = [
+  ["QDay", "A blockchain network built for payments between people and AI agents. Firstcall runs on Aevum, its test network, where all money is practice money."],
+  ["tUSD8", "QDay's test dollar. 1 tUSD8 stands for $1 but has no real value. Network fees (\"gas\") are paid in tQDAY; Firstcall's agents need neither."],
+  ["AI agent", "A program with its own digital wallet that can pay for services by itself, usually a few cents per request."],
+];
 
 const customers = [
   ["Blockchain ecosystems", "fund the first purchases new agents make at the services they want to grow."],
@@ -31,8 +37,8 @@ const customers = [
 
 const stack = [
   ["Aevum", "Settles payments in tUSD8.", "live today"],
-  ["Trellis", "Gives agents controlled spending authority.", "announced"],
-  ["Signet", "Connects agents with merchants and payment services.", "announced"],
+  ["Trellis", "Gives agents controlled spending authority.", "announced by QDay"],
+  ["Signet", "Connects agents with merchants and payment services.", "announced by QDay"],
   ["Firstcall", "Helps sponsors and merchants win new customers.", "live on testnet"],
 ];
 
@@ -93,20 +99,29 @@ export default function Home() {
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
       {/* 1. The first call is on us. */}
       <section className="pt-14 pb-16 sm:pt-24 sm:pb-20">
-        <p className="label mb-4">Customer acquisition for the agent economy</p>
+        <p className="label mb-4">Customer acquisition for the agent economy, on QDay</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
           The first call is <span className="text-amber">on us</span>.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           A new restaurant with great food sponsors a few meals, so people can taste it and come back as paying customers. Firstcall does
-          the same for AI agents and the paid services they use: a sponsor pays for an agent&apos;s first purchases, the business is paid in full,
-          and the sponsor&apos;s rules decide exactly where the money can go.
+          the same for AI agents and the paid services they use on QDay: an agent with an invite gets a free pass, the sponsor pays for its first
+          purchases, the business is paid in full in tUSD8 (QDay&apos;s dollar stablecoin), and the sponsor&apos;s rules decide exactly where the
+          money can go.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/try" className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">Try it as an agent</Link>
           <Link href="/sponsor" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">Launch a campaign</Link>
-          <Link href="/developers" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">Install the SDK</Link>
+          <Link href="/developers" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">For developers</Link>
         </div>
+        <dl className="mt-12 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-3">
+          {terms.map(([t, d]) => (
+            <div key={t}>
+              <dt className="font-medium">{t}</dt>
+              <dd className="mt-1 leading-relaxed text-muted">{d}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* 2. Good services need their first customers. */}
@@ -129,12 +144,11 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-6 rounded-xl border border-line p-5 text-sm leading-relaxed text-muted">
-          <span className="text-text">What builders report.</span> In the x402 project, the open standard for agents paying per request,
-          one operator offered free trial calls keyed to wallet signatures: of 3,248 trial wallets, 78% never came back and 3 went on to pay
-          (<a className="text-amber hover:underline" href="https://github.com/x402-foundation/x402/issues/4254">x402 #4254</a>). Another
-          discussion asks how a third party could sponsor access safely (<a className="text-amber hover:underline" href="https://github.com/x402-foundation/x402/issues/4548">#4548</a>).
-          These are one operator&apos;s figures and an open design question, not ecosystem-wide statistics, but they show the trial problem
-          is real and unsolved.
+          <span className="text-text">What builders report.</span> Free trials handed to anonymous agent wallets are easy to abuse and rarely
+          turn into customers. In x402, the open standard for agents paying per request, one operator gave free calls to 3,248 wallets: 78% never
+          came back and only 3 ever paid (<a className="text-amber hover:underline" href="https://github.com/x402-foundation/x402/issues/4254">x402 #4254</a>).
+          Builders are also asking how a third party could safely pay for someone else&apos;s access (<a className="text-amber hover:underline" href="https://github.com/x402-foundation/x402/issues/4548">#4548</a>).
+          That is one operator&apos;s figure and an open question, not an industry statistic, but the problem is real and unsolved.
         </div>
       </Section>
 
@@ -152,7 +166,7 @@ export default function Home() {
               ))}
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              An eligible agent then buys services with nothing in its own wallet. Afterwards QDay sees how the budget was spent, which agents
+              An eligible agent, one that arrives with QDay&apos;s invite link and gets a free access pass, then buys services with nothing in its own wallet. Afterwards QDay sees how the budget was spent, which agents
               took part, and which of them later paid for themselves.
             </p>
           </div>
@@ -194,8 +208,8 @@ export default function Home() {
               <div className="card p-4"><dt className="font-medium">Page Extract <span className="text-faint">· 0.02 tUSD8</span></dt><dd className="mt-1 text-muted">Reads a website and returns its useful content.</dd></div>
             </dl>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Our test agent starts with <b className="text-text">0 tUSD8 and 0 tQDAY</b> (no money and no gas), buys both, and writes a
-              counterparty research brief. It pays nothing; the two businesses receive 0.03 tUSD8 from the sponsor, with a signed receipt
+              Our test agent starts with <b className="text-text">no money and no gas</b> (0 tUSD8, 0 tQDAY), buys both, and writes a short
+              report on whether a counterparty looks safe to deal with. It pays nothing; the two businesses receive 0.03 tUSD8 from the sponsor, with a signed receipt
               for each delivery.
             </p>
             <Link href="/try" className="mt-5 inline-block rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">Run it yourself, in your browser</Link>
@@ -206,7 +220,7 @@ export default function Home() {
         </div>
         <p className="mt-4 text-xs leading-relaxed text-faint">
           tUSD8 is QDay&apos;s test dollar stablecoin. These purchases come mostly from our own test agents buying from our two demonstration
-          services, plus two independent examiners and one invited reviewer: proof that it works, not proof of demand.
+          services, plus independent AI-agent examiners and one invited reviewer: proof that it works, not proof of demand.
         </p>
       </Section>
 
@@ -226,35 +240,45 @@ export default function Home() {
 
       {/* 6. Your campaign. Your rules. */}
       <Section kicker="Control and security" title="Your campaign. Your rules.">
-        <p className="max-w-3xl text-sm leading-relaxed text-muted">
-          A company putting real money into a promotion wants it safe from mistakes, from a stolen key, and from threats that are still to
-          come. Firstcall follows one principle: taking power away is easy, giving power back is deliberately harder.
-        </p>
+        <div className="grid gap-6 text-sm leading-relaxed text-muted md:grid-cols-2">
+          <p>
+            <span className="text-text">Who holds the money?</span> Not Firstcall. The budget sits in the campaign&apos;s own account on QDay,
+            controlled by the sponsor&apos;s wallet. Firstcall&apos;s service only hands out free passes, a pass can only buy from the businesses
+            the sponsor approved within its limits, and the sponsor can switch the service off at once.
+          </p>
+          <p>
+            <span className="text-text">Think of a shared business account</span> where one key can freeze it, but moving money needs two.
+            Taking power away is easy; giving it back is deliberately harder. Ending the campaign always refunds the sponsor&apos;s refund
+            address, which is fixed at launch.
+          </p>
+        </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="card p-5">
-            <div className="font-medium text-ok">Easy: one wallet confirmation</div>
+            <div className="font-medium text-ok">Easy: one approval in the sponsor&apos;s wallet</div>
             <ul className="mt-3 space-y-1.5 text-sm text-muted">{easy.map((x) => <li key={x}>· {x}</li>)}</ul>
           </div>
           <div className="card border-amber/40 p-5">
-            <div className="font-medium text-amber">Stronger: wallet plus a post-quantum key</div>
+            <div className="font-medium text-amber">With post-quantum protection on: the wallet plus a second key</div>
             <ul className="mt-3 space-y-1.5 text-sm text-muted">{strong.map((x) => <li key={x}>· {x}</li>)}</ul>
           </div>
         </div>
         <div className="mt-6 grid gap-6 text-sm leading-relaxed text-muted md:grid-cols-2">
           <p>
-            Unused money can only ever go to the sponsor&apos;s refund address, fixed when the campaign starts. So a stolen wallet key can only
-            pause the campaign or send the money home, and the money stays recoverable even if the stronger check ever stops working.
+            The second key is optional, chosen at launch and switched on per campaign. It is post-quantum: a newer kind of signature (ML-DSA-65,
+            a US federal standard) designed to stay safe even against future quantum computers, checked on QDay by formally verified code.
+            With it on, a stolen wallet key can only pause the campaign or send the money to the refund address. Without it, the wallet alone
+            controls everything, so keep that wallet safe.
           </p>
           <p>
-            The stronger check is optional and is switched on per campaign. Once it is on, those actions also need an ML-DSA-65 signature
-            (a post-quantum standard, FIPS 204) next to the usual one, checked on Aevum. It protects the campaign&apos;s money and powers;
-            the individual payments still use ordinary signatures, so Firstcall is not quantum-resistant end to end.
+            It protects the campaign&apos;s money and powers. The individual payments still use ordinary signatures, so Firstcall is not
+            quantum-resistant end to end. Unused money stays recoverable even if the post-quantum check ever stopped working. Firstcall has been
+            examined by independent AI agents that tried to break it; it has not had a professional audit.
           </p>
         </div>
         <p className="mt-6 font-medium">Security is built into the product, but security is not the product itself.</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a className="text-amber hover:underline" href={`${REPO}#how-it-works`}>The architecture</a>
-          <a className="text-amber hover:underline" href={`${REPO}/tree/main/examiner`}>Two independent examinations</a>
+          <a className="text-amber hover:underline" href={`${REPO}/tree/main/examiner`}>The AI-agent examinations</a>
           <a className="text-amber hover:underline" href={`${REPO}/blob/main/docs/EVIDENCE.md`}>Every transaction, recorded</a>
         </div>
       </Section>
@@ -268,16 +292,22 @@ export default function Home() {
                 <li key={who}><span className="font-medium">{who}</span> <span className="text-muted">{what}</span></li>
               ))}
             </ul>
-            <p className="mt-6 text-sm leading-relaxed text-muted">
-              <span className="text-text">How Firstcall would earn.</span> The contracts take no fee and unused money always returns to the sponsor.
-              The hosted service (campaign management, analytics, integration support) would charge a small share of what a campaign actually
-              spends, or a subscription. This is a proposed model: there are no paying customers and no validated pricing yet.
-            </p>
+            <div className="card mt-6 p-5 text-sm leading-relaxed text-muted">
+              <div className="font-medium text-text">How Firstcall would earn</div>
+              <p className="mt-2">
+                The on-chain part takes no fee, and unused money always goes back to the sponsor. Firstcall would charge for the hosted service a
+                sponsor would otherwise have to build and run: handing out passes, invite links, the campaign dashboard and analytics, and
+                connecting merchants. The price would be a small share of what campaigns actually spend, or a subscription.
+              </p>
+              <p className="mt-2"><span className="text-text">Hypothetical:</span> 2% of a $10,000 campaign is $200, charged only on purchases that really happened.</p>
+              <p className="mt-2 text-xs">A proposed model: no paying customers and no tested pricing yet.</p>
+            </div>
           </div>
           <div>
             <p className="text-sm leading-relaxed text-muted">
-              QDay is building payment rails for an economy where people and agents buy services. Rails alone don&apos;t bring customers.
-              Firstcall removes one barrier to adoption: new agents can try useful paid services before anyone funds their wallets.
+              QDay is building a payment network for a world where people and AI agents buy services from each other. A payment network
+              doesn&apos;t bring customers by itself. Firstcall lets new agents try useful paid services on QDay before anyone funds their wallets,
+              and gives businesses on QDay paying customers from day one.
             </p>
             <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
               {stack.map(([name, what, status]) => (

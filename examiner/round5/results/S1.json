@@ -1,0 +1,128 @@
+{
+  "facNonceBefore": {
+    "latest": 3,
+    "pending": 3
+  },
+  "r1": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=18, service;dur=0, settle;dur=16043, total;dur=16079",
+    "body": "{}",
+    "ms": 16128
+  },
+  "afterFirst": {
+    "facNonce": {
+      "latest": 3,
+      "pending": 3
+    },
+    "pool": {
+      "pending": [],
+      "queued": []
+    },
+    "journal": [
+      {
+        "index": 0,
+        "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+        "nonce": "0x98eb42c97097f90266a4e3b1bff9fbf696bf141c0097e709e49b31327dfc8283",
+        "validBefore": "1796943822",
+        "usedOnChain": false
+      }
+    ]
+  },
+  "r2": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=11, service;dur=0, settle;dur=16031, total;dur=16051",
+    "body": "{}",
+    "ms": 16067
+  },
+  "r3": {
+    "q": "s1",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xa8fd00ec1371c9550e589ff82feba1cb19ae301470899c7e3eca7d6fadbc22b0",
+    "receiptTx": "0xa8fd00ec1371c9550e589ff82feba1cb19ae301470899c7e3eca7d6fadbc22b0",
+    "serverTiming": "verify;dur=13, service;dur=0, settle;dur=16031, receipt;dur=1, total;dur=16055",
+    "body": "{\"q\":\"s1\",\"instance\":\"S1-B\",\"run\":3}",
+    "nonce": "0x98eb42c97097f90266a4e3b1bff9fbf696bf141c0097e709e49b31327dfc8283",
+    "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+    "ms": 16072
+  },
+  "merchantDelta": "20000",
+  "facTxs": [
+    {
+      "block": 5367134,
+      "nonce": 3,
+      "hash": "0xa8fd00ec1371c9550e589ff82feba1cb19ae301470899c7e3eca7d6fadbc22b0",
+      "gasPrice": "1.1 gwei",
+      "status": "success"
+    }
+  ],
+  "journal": [
+    {
+      "index": 0,
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "nonce": "0x98eb42c97097f90266a4e3b1bff9fbf696bf141c0097e709e49b31327dfc8283",
+      "validBefore": "1796943822",
+      "usedOnChain": true
+    }
+  ],
+  "serviceRunsB": 3,
+  "explorerHits": 4,
+  "proxyB": [
+    {
+      "t": "  19.1",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  27.1",
+      "method": "eth_gasPrice",
+      "note": "hang"
+    },
+    {
+      "t": "  35.1",
+      "method": "eth_fillTransaction",
+      "note": "error Method not found"
+    },
+    {
+      "t": "  35.1",
+      "method": "eth_sendRawTransaction",
+      "note": "error nonce too low"
+    },
+    {
+      "t": "  35.2",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  43.2",
+      "method": "eth_gasPrice",
+      "note": "hang"
+    },
+    {
+      "t": "  51.2",
+      "method": "eth_sendRawTransaction",
+      "note": "error nonce too low"
+    },
+    {
+      "t": "  51.3",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  59.3",
+      "method": "eth_gasPrice",
+      "note": "hang"
+    },
+    {
+      "t": "  67.3",
+      "method": "eth_sendRawTransaction"
+    }
+  ]
+}

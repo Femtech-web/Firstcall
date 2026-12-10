@@ -1,0 +1,4 @@
+[S9-A 23:01:58.806] listening 9101 rpc http://127.0.0.1:9100
+[S9-A 23:01:58.851] answered 402 ?q=s9-warm  supported;dur=2, total;dur=33
+[S9-A 23:01:59.527] service ran for ?q=s9-warm run 1
+[S9-A 23:01:59.580] answered 200 ?q=s9-warm  verify;dur=308, service;dur=0, settle;dur=48, receipt;dur=2, total;dur=394

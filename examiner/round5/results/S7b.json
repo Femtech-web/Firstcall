@@ -1,0 +1,88 @@
+{
+  "first": {
+    "q": "s7b",
+    "status": 504,
+    "ok": false,
+    "replay": null,
+    "serverTiming": null,
+    "body": "FUNCTION_INVOCATION_TIMEOUT",
+    "ms": 8375
+  },
+  "poolAfterKill": {
+    "pending": [
+      {
+        "nonce": 19,
+        "hash": "0xb0c7ad37118b7e267dc6fad2178668be96687f6437d65c22aa570196935d14a8",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "second": {
+    "q": "s7b",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=16, service;dur=0, settle;dur=27, total;dur=60",
+    "body": "{}",
+    "ms": 115
+  },
+  "poolBeforeMine": {
+    "pending": [
+      {
+        "nonce": 19,
+        "hash": "0xb0c7ad37118b7e267dc6fad2178668be96687f6437d65c22aa570196935d14a8",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "third": {
+    "q": "s7b",
+    "status": 200,
+    "ok": true,
+    "replay": "redelivered",
+    "tx": "0xb0c7ad37118b7e267dc6fad2178668be96687f6437d65c22aa570196935d14a8",
+    "receiptTx": "0xb0c7ad37118b7e267dc6fad2178668be96687f6437d65c22aa570196935d14a8",
+    "serverTiming": "service;dur=0, receipt;dur=2, total;dur=311",
+    "body": "{\"q\":\"s7b\",\"instance\":\"S7b-B\",\"run\":2}",
+    "nonce": "0xd7564027fae6b2d71381ff37d1b3a0ed6c3b54efe26c077569b7584df6d4e68a",
+    "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+    "ms": 329
+  },
+  "journal": [
+    {
+      "index": 9,
+      "payer": "0x7E5748Cd530c06A73E8898d5621d954632aB3a23",
+      "nonce": "0xd7564027fae6b2d71381ff37d1b3a0ed6c3b54efe26c077569b7584df6d4e68a",
+      "validBefore": "1796943938",
+      "usedOnChain": true
+    }
+  ],
+  "merchantDelta": "20000",
+  "facTxs": [
+    {
+      "block": 5367150,
+      "nonce": 19,
+      "hash": "0xb0c7ad37118b7e267dc6fad2178668be96687f6437d65c22aa570196935d14a8",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRunsB": 2,
+  "plans": [
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 9
+    },
+    {
+      "type": "plan",
+      "plan": "resend"
+    },
+    {
+      "type": "plan",
+      "plan": "collect"
+    }
+  ]
+}

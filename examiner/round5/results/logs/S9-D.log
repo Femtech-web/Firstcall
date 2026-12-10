@@ -1,0 +1,4 @@
+[S9-D 23:02:14.820] listening 9105 rpc http://127.0.0.1:9104
+[S9-D 23:02:14.860] answered 402 ?q=s9  supported;dur=2, total;dur=32
+[S9-D 23:02:15.203] service ran for ?q=s9 run 1
+[S9-D 23:02:15.258] answered 200 ?q=s9  verify;dur=328, service;dur=0, settle;dur=48, receipt;dur=2, total;dur=386

@@ -1,0 +1,10 @@
+[+0.0s] agent 0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42 (existing key)
+[+0.6s] balance before: 0 tUSD8, 0 tQDAY
+[+0.6s] voucher: campaign 0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB, beneficiary 0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42, expires 2026-12-11T00:04:44.000Z, issuer epoch 2
+[+1.6s] event 402 {"type":"402","url":"https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b","amount":"10000","payTo":"0x4Dd39418B3481248E888137026C3f85E028b931b"}
+[+3.0s] event plan {"type":"plan","plan":"resend"}
+[+53.7s] HTTP 402 after 53.1 s
+[+53.7s] body: {}
+[+53.7s] header payment-response: {"success":false,"errorReason":"invalid_exact_evm_transaction_failed","errorMessage":"The request took too long to respond.\n\nURL: https://rpc-test.qday.info/\nRequest body: {\"method\":\"eth_sendRawTransaction\",\"params\":[\"0xf903ad2d844190ab008301f2a794456569838f1d43009a91eba4263147afd723348380b90344cf09299500000000000000000000000001b4db4b5affa1ce276fc49f690ef3864b7a516d0000000000000000000000004dd39418b3481248e888137026c3f85e028b931b00000000000000000000000000000000000000000000000000000000000027100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b1b232c05ef94356d4b1a8a080582832cc28a150f142cdb82e9ec04d827374dbcba227c00000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000
+[+53.7s] header server-timing: verify;dur=1043, service;dur=804, settle;dur=47938, total;dur=50265
+[+54.4s] balance after: 0 tUSD8, 0 tQDAY

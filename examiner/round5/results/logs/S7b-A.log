@@ -1,0 +1,4 @@
+[S7b-A 23:00:37.523] listening 9127 rpc http://127.0.0.1:9126
+[S7b-A 23:00:38.144] answered 402 ?q=s7b  supported;dur=2, total;dur=32
+[S7b-A 23:00:38.514] service ran for ?q=s7b run 1
+[S7b-A 23:00:46.479] maxDuration 8000 ms reached: 504 and process killed

@@ -1,0 +1,9 @@
+[+0.0s] agent 0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42 (brand-new key)
+[+1.3s] balance before: 0 tUSD8, 0 tQDAY
+[+5.5s] issuer: HTTP 200 in 4.2 s {"voucher":{"chainId":44005,"treasury":"0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB","beneficiary":"0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42","expiry":1796947484,"issuerEpoch":2,"signature":"0x0914e273ef6239f5b1ac9e64ebc8068b3e419b2e2d4f93e8dbeeb210dfe2dfeb30889b0757d1821d94048c3aa56dc6ef4b3a5d9797c2b0c9189bd5214d77486d1c"},"code":"eyJjaGFpbklkIjo0NDAwNSwidHJlYXN1cnkiOiIweDhBYTc3RkIwQzJDNEUzRUVENjcyNDdiMWQwYzY4MGQxNUMwMTBEZkIiLCJiZW5lZmljaWFyeSI6IjB4YkFGNGVkNGZlRmQ1OUE4RTRBQmU0YzhkODRiZjM1NmYyMTdGQkY0MiIsImV4cGlyeSI6MTc5Njk0NzQ4NCwiaXNzdWVyRXBvY2giOjIsInNpZ25hdHVyZSI6IjB4MDkxNGUyNzNlZjYyMzlmNWIxYWM5ZTY0ZWJjODA2OGIzZTQxOWIyZTJkNGY5M2U4ZGJlZWIyMTBkZmUyZGZlYjMwODg5YjA3NTdkMTgyMWQ5NDA0OGMzYWE1NmRjNmVmNGIzYTVkOTc5N2MyYjBjOTE4OWJkNTIxNGQ3NzQ4NmQxYyJ9"}
+[+5.5s] voucher: campaign 0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB, beneficiary 0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42, expires 2026-12-11T00:04:44.000Z, issuer epoch 2
+[+5.8s] event 402 {"type":"402","url":"https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b","amount":"10000","payTo":"0x4Dd39418B3481248E888137026C3f85E028b931b"}
+[+7.4s] event plan {"type":"plan","plan":"fresh","index":0}
+[+41.1s] HTTP 402 after 35.6 s
+[+41.1s] body: {}
+[+41.8s] balance after: 0 tUSD8, 0 tQDAY

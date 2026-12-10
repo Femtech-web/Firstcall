@@ -1,4 +1,4 @@
-import { defineChain, type Address } from "viem";
+import { defineChain, type Address, type Chain } from "viem";
 
 export const AEVUM_CHAIN_ID = 44005;
 export const AEVUM_NETWORK = "eip155:44005" as const;
@@ -10,7 +10,8 @@ export const TUSD8_DOMAIN = { name: "tUSD8", version: "2" } as const;
 /** The ML-DSA-65 verifier adapter a campaign registers to require post-quantum signatures for power-granting actions. */
 export const PQ_VERIFIER: Address = "0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415";
 
-export const aevum = defineChain({
+// Typed as Chain so declaration files do not inline viem internals that change between viem versions.
+export const aevum: Chain = defineChain({
   id: AEVUM_CHAIN_ID,
   name: "QDay Aevum Testnet",
   nativeCurrency: { name: "tQDAY", symbol: "tQDAY", decimals: 18 },

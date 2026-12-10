@@ -1,0 +1,4 @@
+[S1-W 22:58:41.670] listening 9105 rpc http://127.0.0.1:9104
+[S1-W 22:58:41.713] answered 402 ?q=s1-warm  supported;dur=2, total;dur=32
+[S1-W 22:58:42.062] service ran for ?q=s1-warm run 1
+[S1-W 22:58:42.112] answered 200 ?q=s1-warm  verify;dur=19, service;dur=0, settle;dur=45, receipt;dur=2, total;dur=85

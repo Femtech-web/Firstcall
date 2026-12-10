@@ -1,0 +1,40 @@
+[+0.0s] agent 0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42 (existing key)
+[+1.0s] balance before: 0 tUSD8, 0 tQDAY
+[+1.0s] voucher: campaign 0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB, beneficiary 0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42, expires 2026-12-11T00:04:44.000Z, issuer epoch 2
+[+2.0s] event 402 {"type":"402","url":"https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b","amount":"10000","payTo":"0x4Dd39418B3481248E888137026C3f85E028b931b"}
+[+5.1s] event plan {"type":"plan","plan":"collect"}
+[+7.4s] event paid {"type":"paid","record":{"mode":"sponsored","merchant":"0x4Dd39418B3481248E888137026C3f85E028b931b","amount":"10000","payer":"0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D","nonce":"0x05ef94356d4b1a8a080582832cc28a150f142cdb82e9ec04d827374dbcba227c","paymentId":"fc_ea4dffeb01db2bfadcb0e5d6b68e959a81cb0
+[+7.4s] HTTP 200 after 6.4 s
+[+7.4s] body: {"address":"0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b","kind":"contract","contractName":null,"sourceVerified":false,"createdBy":"0x4c88A4034e2509f97d75beC6a5F20A34A5f0D314","balances":{"tQDAY":"78.58","tUSD8":"10854.5657"},"activity":{"transactions":184,"tokenTransfers":58,"earliestRecentTUSD8Transfer":"2026-10-16T05:39:43.000000Z"},"recentTUSD8Counterparties":[{"address":"0x53777764Bf15A7b4091307a5Cfb1DeB05029b7A0","payments":16,"sent":"145.4343","received":"0"},{"address":"0x6776d108cBA38c9DD627e14ec030A8bD5051097e","payments":1,"sent":"0","received":"1000"},{"address":"0x693E322361bdBC101F
+[+7.4s] payment: {
+ "mode": "sponsored",
+ "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+ "amount": "10000",
+ "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+ "nonce": "0x05ef94356d4b1a8a080582832cc28a150f142cdb82e9ec04d827374dbcba227c",
+ "paymentId": "fc_ea4dffeb01db2bfadcb0e5d6b68e959a81cb00e43039261d2f75e0d7ba5ea29d",
+ "transaction": "0x08c902c840d2145f2d9655475832715f16bc8f3b19cc1fd6df7cdbb7b54b94ed",
+ "replay": "redelivered",
+ "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+ "receipt": {
+  "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "amount": "10000",
+  "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+  "beneficiary": "0xbAF4ed4feFd59A8E4ABe4c8d84bf356f217FBF42",
+  "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+  "responseHash": "0x696faaef05b0dde4fffc1ff720014a364ec37cbc69b8838651386e550bc82e1e",
+  "transaction": "0x08c902c840d2145f2d9655475832715f16bc8f3b19cc1fd6df7cdbb7b54b94ed",
+  "paymentId": "fc_ea4dffeb01db2bfadcb0e5d6b68e959a81cb00e43039261d2f75e0d7ba5ea29d",
+  "deliveredAt": 1796941602,
+  "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+  "chainId": 44005,
+  "signature": "0xfbee90188fe3d01c25a1c51e2c7fe4f3a2dd0eca6f8bdc048372e0319542a6406149bb860b9d96ba2421d2760af1405c6dba6a3fa511e5de5b2cc2e3ecf4c7361b"
+ },
+ "serverTiming": "service;dur=779, receipt;dur=3, total;dur=1994"
+}
+[+7.4s] receipt signature valid for merchant 0x4Dd39418B3481248E888137026C3f85E028b931b: true
+[+7.8s] chain: tx success in block 5366433, gas 126247, submitted by 0xddef6232ff5a6d285b58603e4667561a4fd91ccf
+[+7.8s] chain: tUSD8 Transfer 0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D -> 0x4Dd39418B3481248E888137026C3f85E028b931b 0.01
+[+7.8s] explorer: https://explorer-test.qday.info/tx/0x08c902c840d2145f2d9655475832715f16bc8f3b19cc1fd6df7cdbb7b54b94ed
+[+7.8s] verify:   https://firstcall-two.vercel.app/verify?tx=0x08c902c840d2145f2d9655475832715f16bc8f3b19cc1fd6df7cdbb7b54b94ed
+[+8.6s] balance after: 0 tUSD8, 0 tQDAY

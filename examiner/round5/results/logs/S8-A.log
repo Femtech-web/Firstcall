@@ -1,0 +1,17 @@
+[S8-A 23:00:47.755] listening 9131 rpc http://127.0.0.1:9130
+[S8-A 23:00:47.802] answered 402 ?q=s8-warm  supported;dur=2, total;dur=32
+[S8-A 23:00:48.189] service ran for ?q=s8-warm run 1
+[S8-A 23:00:48.255] answered 200 ?q=s8-warm  verify;dur=31, service;dur=0, settle;dur=60, receipt;dur=2, total;dur=122
+[S8-A 23:01:14.551] answered 402 ?q=s8-a  total;dur=8
+[S8-A 23:01:14.921] service ran for ?q=s8-a run 2
+settlement send failed  Nonce provided for the transaction (21) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (21) is lower than the current nonce of the account.
+Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+
+Request Arguments:
+  from:      0x98bE0dBf8A974bb8cbC6f855fa834F8Af8C80897
+  to:        0x456569838f1d43009A91ebA4263147Afd7233483
+   31 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S8-A 23:01:14.953] answered 402 ?q=s8-a  verify;dur=13, service;dur=0, settle;dur=31, total;dur=65

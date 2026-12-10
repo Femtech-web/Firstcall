@@ -1,0 +1,10 @@
+[S3-B 22:58:31.322] listening 9103 rpc http://127.0.0.1:9102
+[S3-B 22:58:31.879] answered 402 ?q=S3-b  supported;dur=2, total;dur=32
+[S3-B 22:58:32.223] service ran for ?q=S3-b run 1
+settlement send failed  Transaction creation failed.
+settle failed invalid_exact_evm_transaction_failed Transaction creation failed.
+
+URL: http://127.0.0.1:9102
+Request body: {"method":"eth_sendRawTransaction","params":["0xf903ad01843b9aca008301f2a794456569838f1d43009a91eba4263147afd723348380b90344cf0929950000000000000000000000007e5748cd530c06a73e8898d5621d954632ab3a230000000000000000000000009d0ef0816 8046 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S3-B 22:58:40.271] answered 402 ?q=S3-b  verify;dur=18, service;dur=0, settle;dur=8046, total;dur=8082
