@@ -1,0 +1,784 @@
+{
+  "at": "2026-12-10T15:51:29.304Z",
+  "evm": "anvil --hardfork shanghai (local)",
+  "verifier": {
+    "source": "eth-act/ml-dsa-fv tag opt-v3-proved, MlDsaOpt/65/opt.hex, unmodified",
+    "bytes": 23422,
+    "deployGas": "5075514"
+  },
+  "vectors": {
+    "total": 57,
+    "agree": 57,
+    "results": [
+      {
+        "note": "valid mlen=0",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3806555",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped c~",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3806740",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped z",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3806555",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "extended message",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3806559",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped t1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3806730",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped rho",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3799235",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=1",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3820906",
+        "expandA": {
+          "maxBytes": 777,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=31",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3793620",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=32",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3801902",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped c~",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3802072",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped z",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3801902",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "extended message",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3802081",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped t1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3802077",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped rho",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3831335",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=69",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3856731",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=70",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3863589",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=71",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3893578",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped c~",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3893463",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped z",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3893578",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "extended message",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3893582",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped t1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3893578",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped rho",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3898005",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=135",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3870517",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=136",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3881952",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=137",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3891350",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped c~",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3891720",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped z",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3891350",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "extended message",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3891354",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped t1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3891350",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped rho",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3926652",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=205",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3857172",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=206",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3916552",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=207",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3947052",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped c~",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3947612",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped z",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3947052",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "extended message",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3947056",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped t1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3946877",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped rho",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3928527",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid mlen=1000",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "4070343",
+        "expandA": {
+          "maxBytes": 774,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "z = gamma1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792301",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "z = gamma1 - beta",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792325",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "hint count > omega",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792317",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "hint counts decrease",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792393",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "repeated hint index",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792344",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "nonzero hint padding",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792356",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "z = -(gamma1 - beta)",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792337",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "z = gamma1 - beta - 1",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792325",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "z = -(gamma1 - beta - 1)",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792337",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "last hint count = omega",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3793831",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "decreasing hint indices",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792344",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped last c~ byte",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3791532",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped last t1 byte",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792337",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "flipped last z byte",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "3792337",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "valid malformed-base",
+        "expected": 1,
+        "bytecode": 1,
+        "noble": 1,
+        "agree": true,
+        "gas": "3792337",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "acvp tcId=39",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "4848568",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "one byte short",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "104741",
+        "expandA": {
+          "maxBytes": 771,
+          "maxBlocks": 5,
+          "reachesSixthSqueeze": false
+        }
+      },
+      {
+        "note": "empty calldata",
+        "expected": 0,
+        "bytecode": 0,
+        "noble": 0,
+        "agree": true,
+        "gas": "21037",
+        "expandA": null
+      }
+    ]
+  },
+  "sponsorKey": {
+    "keyHash": "0x0c9b973c18bd4cff2a12873edcfd6e16439b719f5951ed42e139c012789e9712",
+    "expandA": {
+      "maxBytes": 771,
+      "maxBlocks": 5,
+      "reachesSixthSqueeze": false
+    },
+    "signaturesVerified": 20,
+    "tamperedRejected": 20,
+    "gas": [
+      "3797916",
+      "3798362",
+      "3798489",
+      "3798729",
+      "3798418",
+      "3798306",
+      "3799400",
+      "3798732",
+      "3798331",
+      "3797772",
+      "3798940",
+      "3799938",
+      "3799776",
+      "3798717",
+      "3799100",
+      "3798980",
+      "3798383",
+      "3798817",
+      "3797523",
+      "3799819"
+    ]
+  }
+}

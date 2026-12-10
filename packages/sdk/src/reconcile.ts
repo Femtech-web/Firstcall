@@ -11,11 +11,15 @@ export type Attempt = {
   paymentId: string;
   validBefore: string;
   payload: unknown;
+  /** The merchant's signed delivery receipt, kept so the agent can collect the same result again later. */
+  receipt?: unknown;
 };
 
 export interface AttemptJournal {
   forRequest(requestHash: Hex): Attempt[];
   record(a: Attempt): void;
+  all(): Attempt[];
+  attachReceipt?(nonce: Hex, receipt: unknown): void;
 }
 
 /** Journal persisted by the caller (file, localStorage): load() at start, save(all) after each record. */
@@ -32,6 +36,10 @@ export class PersistentJournal implements AttemptJournal {
   }
   record(a: Attempt) {
     this.attempts.push(a);
+    this.save(this.attempts);
+  }
+  attachReceipt(nonce: Hex, receipt: unknown) {
+    for (const a of this.attempts) if (a.nonce === nonce) a.receipt = receipt;
     this.save(this.attempts);
   }
   all() {

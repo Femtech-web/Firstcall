@@ -1,0 +1,13 @@
+No files changed, compilation skipped
+Ran 5 tests for test/ExaminerFork.t.sol:ExaminerFork
+[PASS] test_A01_ownerAlone_withdrawToSelf_junkPQ() (gas: 3887691)
+[PASS] test_A02_ownerAlone_withdraw_emptyPQ_and_wrongKey() (gas: 1624885)
+[FAIL: next call did not revert as expected] test_A03_ownerAlone_everyHybridActionRefused() (gas: 38957964)
+[PASS] test_B01_stranger_everythingRefused_returnHomeOnlyAfterGrace() (gas: 418156)
+[PASS] test_B02_envelopeImplementationIsUninitialized() (gas: 106917)
+Suite result: FAILED. 4 passed; 1 failed; 0 skipped; finished in 5.80s (12.72s CPU time)
+Ran 1 test suite in 5.81s (5.80s CPU time): 4 tests passed, 1 failed, 0 skipped (5 total tests)
+Failing tests:
+Encountered 1 failing test in test/ExaminerFork.t.sol:ExaminerFork
+[FAIL: next call did not revert as expected] test_A03_ownerAlone_everyHybridActionRefused() (gas: 38957964)
+Encountered a total of 1 failing tests, 4 tests succeeded

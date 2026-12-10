@@ -11,7 +11,7 @@ import { buildLedger } from "./ledger.ts";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const name = process.argv[2] ?? "demo";
 const campaign = JSON.parse(readFileSync(resolve(ROOT, `deployments/campaigns/${name}.json`), "utf8"));
-const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 2 }) });
+const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 2, timeout: 30_000 }) });
 
 let failures = 0;
 const check = (ok: boolean, label: string) => {

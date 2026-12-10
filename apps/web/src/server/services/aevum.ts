@@ -3,7 +3,7 @@ import { AEVUM_EXPLORER, AEVUM_RPC, TUSD8, aevum, tokenAbi } from "@firstcall/sd
 import { ServiceError } from "./extract";
 
 const API = `${AEVUM_EXPLORER}/api/v2`;
-const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1 }) });
+const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 
 async function explorer<T>(path: string): Promise<T | null> {
   const res = await fetch(`${API}${path}`, { signal: AbortSignal.timeout(15_000) }).catch(() => null);

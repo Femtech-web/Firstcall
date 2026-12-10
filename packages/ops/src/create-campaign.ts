@@ -13,6 +13,8 @@ const opt = (flag: string, fallback: string) => {
 };
 const budget = parseUnits(opt("--budget", "0.30"), 6);
 const hours = Number(opt("--hours", "72"));
+const minutes = Number(opt("--minutes", "0"));
+const grace = BigInt(opt("--grace", "3600"));
 const homeRole = opt("--home", "sponsor-home");
 const reserve = parseUnits(opt("--reserve", "0"), 6); // kept in the treasury for later (hybrid) funding
 const pq = args.includes("--pq") ? pqKey("sponsor") : null;
@@ -30,7 +32,7 @@ const specs = [
   { merchant: extract, maxPerCall: parseUnits("0.02", 6), usesPerAgent: 3, amount: (spendable * 5n) / 8n },
   { merchant: lookup, maxPerCall: parseUnits("0.01", 6), usesPerAgent: 3, amount: (spendable * 3n) / 8n },
 ];
-const end = BigInt((await nowSeconds()) + hours * 3600);
+const end = BigInt((await nowSeconds()) + (minutes > 0 ? minutes * 60 : hours * 3600));
 
 const allowance = await publicClient.readContract({
   address: TUSD8, abi: tokenAbi, functionName: "allowance", args: [sponsor.account.address, deployments.factory.address],
@@ -46,7 +48,7 @@ const hash = await sponsor.writeContract({
   abi: factoryAbi,
   functionName: "createCampaign",
   args: [
-    { pqKeyHash: pq?.keyHash ?? zeroHash, verifier: zeroAddress, home: addressOf(homeRole), issuer: addressOf("issuer"), end, grace: 3600n, budget },
+    { pqKeyHash: pq?.keyHash ?? zeroHash, verifier: zeroAddress, home: addressOf(homeRole), issuer: addressOf("issuer"), end, grace, budget },
     specs,
     "0x",
     "0x",

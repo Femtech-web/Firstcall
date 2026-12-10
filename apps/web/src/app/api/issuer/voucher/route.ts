@@ -5,7 +5,7 @@ import { demoTreasury, inviteCodes, issuerAccount } from "@/server/config";
 
 export const runtime = "nodejs";
 
-const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1 }) });
+const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 const LIFETIME_SECONDS = 2 * 3600;
 const issued = new Map<string, number>(); // beneficiary or ip -> last issue time (ms)
 const WINDOW_MS = 60_000;

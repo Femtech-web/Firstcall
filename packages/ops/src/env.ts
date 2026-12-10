@@ -21,10 +21,10 @@ export function account(role: string) {
 
 export const addressOf = (role: string) => account(role).address;
 
-export const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0 }) });
+export const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }) });
 
 export const walletClient = (role: string) =>
-  createWalletClient({ account: account(role), chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0 }) }).extend(publicActions);
+  createWalletClient({ account: account(role), chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }) }).extend(publicActions);
 
 export function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(resolve(ROOT, path), "utf8"));
@@ -36,4 +36,5 @@ export function writeJson(path: string, data: unknown) {
   writeFileSync(full, JSON.stringify(data, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2) + "\n");
 }
 
-export const nowSeconds = async () => Number((await publicClient.getBlock()).timestamp);
+// Wall-clock based, never behind the chain: facilitators check payment windows against their own clocks.
+export const nowSeconds = async () => Math.max(Math.floor(Date.now() / 1000), Number((await publicClient.getBlock()).timestamp));

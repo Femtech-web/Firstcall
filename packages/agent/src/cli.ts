@@ -29,7 +29,7 @@ function keyFor(role: string): Hex {
 }
 
 const agent = privateKeyToAccount(argv.includes("--fresh") ? generatePrivateKey() : keyFor(opt("--key-role") ?? "agent-1"));
-const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1 }) });
+const publicClient = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 
 let voucher: Voucher | undefined;
 if (opt("--invite")) {

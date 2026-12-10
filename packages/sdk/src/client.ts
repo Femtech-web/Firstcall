@@ -4,12 +4,12 @@ import type { PaymentPayload, PaymentRequired, PaymentRequirements } from "@x402
 import { toClientEvmSigner } from "@x402/evm";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import { getAddress, type Address, type Hex, type LocalAccount, type PublicClient } from "viem";
-import { treasuryAbi } from "./abi.ts";
+import { tokenAbi, treasuryAbi } from "./abi.ts";
 import { AEVUM_NETWORK, TUSD8 } from "./chain.ts";
 import { checkOwnFundsPurchase, type SpendAuthorization, type SpendRefusal } from "./ownFunds.ts";
 import { planPayment, type AttemptJournal } from "./reconcile.ts";
-import { RECEIPT_HEADER, decodeReceiptHeader, responseHash, verifyDeliveryReceipt, type DeliveryReceipt } from "./receipt.ts";
-import { buildSponsoredPayment, readEnvelope } from "./sponsored.ts";
+import { RECEIPT_HEADER, decodeReceiptHeader, encodeReceiptHeader, responseHash, verifyDeliveryReceipt, type DeliveryReceipt } from "./receipt.ts";
+import { buildSponsoredPayment, paymentIdFor, readEnvelope } from "./sponsored.ts";
 import { requestHash, type Voucher } from "./voucher.ts";
 
 export type PaymentRecord = {
@@ -68,7 +68,6 @@ export type FirstcallFetchOptions = {
   voucher?: Voucher;
   spendAuthorization?: SpendAuthorization;
   journal: AttemptJournal;
-  ownFundsSpent?: () => bigint;
   onEvent?: (e: FirstcallEvent) => void;
   now?: () => Promise<number>;
 };
@@ -80,11 +79,30 @@ export type FirstcallFetchOptions = {
 export function createFirstcallFetch(o: FirstcallFetchOptions) {
   const doFetch = o.fetch ?? fetch;
   const emit = (e: FirstcallEvent) => o.onEvent?.(e);
-  const now = o.now ?? (async () => Number((await o.publicClient.getBlock()).timestamp));
-  let ownSpent = 0n;
+  // Wall-clock time: facilitators judge validAfter/validBefore by their own clocks, and Aevum's latest block
+  // timestamp has been observed minutes behind real time. tUSD8 only needs block.timestamp < validBefore.
+  const now = o.now ?? (async () => Math.floor(Date.now() / 1000));
 
+  // Own-funds spending so far: journal entries paid from the agent's wallet whose nonce tUSD8 shows as
+  // used. Survives restarts with the journal; if the journal is lost, the wallet balance is the ceiling.
+  const ownFundsSettled = async () => {
+    let spent = 0n;
+    for (const a of o.journal.all()) {
+      if (getAddress(a.envelope) !== getAddress(o.agent.address)) continue;
+      const used = await o.publicClient.readContract({ address: TUSD8, abi: tokenAbi, functionName: "authorizationState", args: [o.agent.address, a.nonce] });
+      if (used) spent += BigInt((a.payload as { payload: { authorization: { value: string } } }).payload.authorization.value);
+    }
+    return spent;
+  };
+
+  // The official client's own spend controls mirror the owner's authorization: nothing allowed without one.
   const own = new x402Client();
   registerExactEvmScheme(own, { signer: toClientEvmSigner(o.agent as never, o.publicClient as never) });
+  own.setSpendControls({
+    allowedAssets: o.spendAuthorization
+      ? [{ network: AEVUM_NETWORK, asset: TUSD8, maxAmountPerPayment: o.spendAuthorization.maxPerPurchase }]
+      : [],
+  });
 
   return async function paidFetch(url: string, init: RequestInit = {}): Promise<PaidResult> {
     const first = await doFetch(url, init);
@@ -103,8 +121,15 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
     const method = (init.method ?? "GET").toUpperCase();
     const body = typeof init.body === "string" ? init.body : undefined;
     const rh = requestHash({ method, url, body });
-    const send = async (payload: PaymentPayload) =>
-      doFetch(url, { ...init, headers: { ...(init.headers as Record<string, string>), "PAYMENT-SIGNATURE": encodePaymentSignatureHeader(payload) } });
+    const send = async (payload: PaymentPayload, receipt?: DeliveryReceipt) =>
+      doFetch(url, {
+        ...init,
+        headers: {
+          ...(init.headers as Record<string, string>),
+          "PAYMENT-SIGNATURE": encodePaymentSignatureHeader(payload),
+          ...(receipt ? { [RECEIPT_HEADER]: encodeReceiptHeader(receipt) } : {}),
+        },
+      });
     const settledTx = (res: Response) => {
       const h = res.headers.get("payment-response");
       if (h) {
@@ -191,33 +216,47 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
       }
     }
 
-    // 2. Own funds, only inside the owner's authorization. No authorization means no spending.
-    const refusal = await checkOwnFundsPurchase({
-      authorization: o.spendAuthorization, agent: o.agent.address, merchant, amount, alreadySpent: (o.ownFundsSpent?.() ?? 0n) + ownSpent, nowSeconds: await now(),
-    });
-    if (refusal) {
-      emit({ type: "own-funds-refused", reason: refusal });
-      return { response: first, payment: null, stopped: `sponsorship unavailable; own funds refused (${refusal})` };
+    // 2. Own funds. An earlier own-funds payment for this same request is collected or resent first (it is
+    //    not new spending); otherwise only inside the owner's authorization. No authorization, no spending.
+    const t2 = await now();
+    let payload: PaymentPayload | undefined;
+    let priorReceipt: unknown;
+    for (const a of o.journal.forRequest(rh)) {
+      if (getAddress(a.envelope) !== getAddress(o.agent.address)) continue;
+      const used = await o.publicClient.readContract({ address: TUSD8, abi: tokenAbi, functionName: "authorizationState", args: [o.agent.address, a.nonce] });
+      if (used || BigInt(a.validBefore) > BigInt(t2)) {
+        payload = a.payload as PaymentPayload;
+        priorReceipt = a.receipt;
+        emit({ type: "plan", plan: used ? "collect" : "resend" });
+        break;
+      }
     }
-    const prior = o.journal.forRequest(rh).find((a) => getAddress(a.envelope) === getAddress(o.agent.address));
-    let payload: PaymentPayload;
-    if (prior && BigInt(prior.validBefore) > BigInt(await now())) {
-      payload = prior.payload as PaymentPayload;
-    } else {
+    if (!payload) {
+      const refusal = await checkOwnFundsPurchase({
+        authorization: o.spendAuthorization, agent: o.agent.address, merchant, amount, alreadySpent: await ownFundsSettled(), nowSeconds: t2,
+      });
+      if (refusal) {
+        emit({ type: "own-funds-refused", reason: refusal });
+        return { response: first, payment: null, stopped: `sponsorship unavailable; own funds refused (${refusal})` };
+      }
       payload = await own.createPaymentPayload({ ...required, accepts: [req] });
       const auth = (payload.payload as { authorization: { nonce: Hex; validBefore: string } }).authorization;
-      o.journal.record({ requestHash: rh, envelope: o.agent.address, index: -1, nonce: auth.nonce, paymentId: "", validBefore: auth.validBefore, payload });
+      const paymentId = paymentIdFor(o.agent.address, auth.nonce);
+      const ext = (payload.extensions ?? {}) as Record<string, { info?: { id?: string } }>;
+      if (ext["payment-identifier"]?.info) ext["payment-identifier"].info.id = paymentId;
+      payload.extensions = ext;
+      o.journal.record({ requestHash: rh, envelope: o.agent.address, index: -1, nonce: auth.nonce, paymentId, validBefore: auth.validBefore, payload });
     }
-    const res = await send(payload);
+    const res = await send(payload, priorReceipt as DeliveryReceipt | undefined);
     const auth = (payload.payload as { authorization: { nonce: Hex } }).authorization;
     const record: PaymentRecord = {
       mode: "own-funds", merchant, amount: req.amount, payer: o.agent.address, nonce: auth.nonce, transaction: settledTx(res), requestHash: rh,
-      receipt: receiptOf(res),
+      replay: res.headers.get("x-firstcall-replay"), receipt: receiptOf(res),
     };
     if (!res.ok) return { response: res, payment: null };
-    ownSpent += amount;
     const problem = await receiptProblem(record.receipt, merchant, req.amount, rh, await res.clone().text());
     if (problem) return { response: res, payment: record, rejected: problem };
+    o.journal.attachReceipt?.(auth.nonce, record.receipt);
     emit({ type: "paid", record });
     return { response: res, payment: record };
   };

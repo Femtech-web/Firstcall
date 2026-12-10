@@ -11,7 +11,7 @@ let instance: x402Facilitator | undefined;
 export function facilitator(): x402Facilitator {
   if (!instance) {
     const account = facilitatorAccount();
-    const client = createWalletClient({ account, chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0 }) }).extend(publicActions);
+    const client = createWalletClient({ account, chain: aevum, transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }) }).extend(publicActions);
     // viem's generic simulateCalls signature is wider than x402's; the runtime object is the one x402 documents.
     const signer = toFacilitatorEvmSigner({ ...client, address: account.address } as never);
     instance = new x402Facilitator().register(AEVUM_NETWORK, new ExactEvmScheme(signer));

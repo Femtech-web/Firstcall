@@ -1,0 +1,129 @@
+{
+  "at": "2026-12-10T15:56:00.281Z",
+  "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+  "verifier": "0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415",
+  "rows": [
+    {
+      "step": "setVerifier: classical → hybrid with on-chain proof of possession",
+      "expect": "success",
+      "ok": true,
+      "tx": "0x76dbe3ceb70cf5e3fbb8be8fe67b73c6c21575429e43aa11058fd65343b0fa6d",
+      "status": "success",
+      "gasUsed": "3864383"
+    },
+    {
+      "step": "pause with the ECDSA key alone",
+      "expect": "success",
+      "ok": true,
+      "tx": "0x634f061992d9bd7789e6b39318b8e2327a85a54db1716c3778fcd7ceddc481cf",
+      "status": "success",
+      "gasUsed": "29777"
+    },
+    {
+      "step": "unpause with the ECDSA key alone → refused",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0x4ff7aa83abbd33fc626dfc965f9bf39757f78eeeb5141287b4da7929782d4722",
+      "status": "reverted",
+      "gasUsed": "74082"
+    },
+    {
+      "step": "unpause with ECDSA + ML-DSA-65",
+      "expect": "success",
+      "ok": true,
+      "tx": "0xfaa2ad12857800b2a4afec6d834ba44ac62f0ac8c20ef315a37715ca759abf74",
+      "status": "success",
+      "gasUsed": "3829571"
+    },
+    {
+      "step": "old voucher verifies before revocation (facilitator verify, nothing settled)",
+      "expect": "success",
+      "ok": true,
+      "detail": "isValid=true"
+    },
+    {
+      "step": "revokeIssuer with the ECDSA key alone",
+      "expect": "success",
+      "ok": true,
+      "tx": "0x10bc853dbba3386a4a52dc80e09679c45d8ff5738d7d9196b5cd8c6c600de798",
+      "status": "success",
+      "gasUsed": "30167"
+    },
+    {
+      "step": "the same voucher after revocation → refused",
+      "expect": "refused",
+      "ok": true,
+      "detail": "isValid=false invalid_exact_evm_signature"
+    },
+    {
+      "step": "appointIssuer with the ECDSA key alone → refused",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0x03463ca204ff95a4ed719330042232544638402aaa4a0b2a5b99c307cab00a98",
+      "status": "reverted",
+      "gasUsed": "74960"
+    },
+    {
+      "step": "appointIssuer with ECDSA + ML-DSA-65 (new epoch)",
+      "expect": "success",
+      "ok": true,
+      "tx": "0x50762c074c82fcedbd37e7e001b7b69d070a3efe40300fd9745b8ee5de3c769a",
+      "status": "success",
+      "gasUsed": "3832198"
+    },
+    {
+      "step": "voucher from the old epoch stays dead under the re-appointed issuer",
+      "expect": "refused",
+      "ok": true,
+      "detail": "isValid=false"
+    },
+    {
+      "step": "fundEnvelope 0.30 tUSD8 with ECDSA + ML-DSA-65",
+      "expect": "success",
+      "ok": true,
+      "tx": "0x2a03410ce2ab8b0f883c6e561167f300733ce8c8398ce5d4c4b823e16b2669bf",
+      "status": "success",
+      "gasUsed": "3856222"
+    },
+    {
+      "step": "withdraw to the owner with the ECDSA key alone → refused",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0x5df33af9012ae3386bd4c390b492a31fbaf13de08ae8324556148cf22051af19",
+      "status": "reverted",
+      "gasUsed": "75522"
+    },
+    {
+      "step": "payment redirected to an unapproved address → refused by tUSD8 via the envelope",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0x194a438367344a450bb6b6186b47d21cf00bb6ba0ceb7e03c52e3e501ed246bd",
+      "status": "reverted",
+      "gasUsed": "85423"
+    },
+    {
+      "step": "amount above the price cap (0.02 > 0.01) → refused",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0xb6c6c1b95af0b6c494e30d8b2a1d7016de9fd87d2881454cb32abf99a30dc358",
+      "status": "reverted",
+      "gasUsed": "85499"
+    },
+    {
+      "step": "voucher not signed by the issuer → refused",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0xeb4347e9d4cf166d680bd5630d17c251ba4fb59cc5fef48cf0f4af0106ef6eb9",
+      "status": "reverted",
+      "gasUsed": "90421"
+    },
+    {
+      "step": "index at the per-agent quota (3) → refused",
+      "expect": "revert",
+      "ok": true,
+      "tx": "0x0670aa22837fc9f89b2195dd91d4d75f3e02b769ccf21ea70f6adfff65e9681a",
+      "status": "reverted",
+      "gasUsed": "85541"
+    }
+  ]
+}

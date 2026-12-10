@@ -48,7 +48,10 @@ export async function runCounterpartyBrief(
           purchases.push(p);
           return (await r.response.json()) as T;
         }
-        if (r.response.status >= 500 && attempt < MAX_ATTEMPTS) continue; // retry: the SDK reuses the same payment
+        // Retry server errors, and a 402 that follows a payment we sent: the SDK re-sends the same signed
+        // payment (or collects it if it settled), so a retry never pays twice.
+        const retryable = r.response.status >= 500 || (r.response.status === 402 && !r.stopped);
+        if (retryable && attempt < MAX_ATTEMPTS) continue;
         purchases.push(p);
         return null;
       } catch (e) {

@@ -12,5 +12,14 @@
     "address": "0x2773d464C7A5b06c82fB51B2709ef762eF8B403B",
     "tx": "0xcc317b8d77b6e14b35a9064a7031d0ce4d12d083277dc2a07b5db0f5c8dc251c",
     "note": "superseded: allowed home == owner; used only by the smoke campaign"
+  },
+  "pqVerifier": {
+    "implementation": "0x481f077908e9f3a12b0d86272baf892194f06530",
+    "implementationTx": "0x7ca2546bf49147c55bbec8ea96fe5a58d38759b284b1f9296b4eae286e4bf1e4",
+    "implementationKeccak": "0x4ee1e67b20e356263be3ad439052840c844648326e9ca05d1ebbd0e9ae43aa01",
+    "source": "eth-act/ml-dsa-fv tag opt-v3-proved, MlDsaOpt/65/opt.hex (Apache-2.0), unmodified",
+    "adapter": "0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415",
+    "adapterTx": "0x10d7942a46961e28b09fe313aa2e459dcbc4ee98c7d7e74442428bc2fbd8e8ca",
+    "adapterGasLimit": "8000000"
   }
 }

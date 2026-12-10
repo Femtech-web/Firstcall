@@ -1,0 +1,605 @@
+{
+  "at": "2026-12-10T15:45:42.703Z",
+  "agent": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+  "owner": "0x2852C41Bc1D2df9cb5669041bC69608d6f67d0ed",
+  "merchants": {
+    "lookup": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+    "extract": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+  },
+  "note": "Demonstration with our own agent and owner wallets; the owner's tUSD8 came from the sponsor wallet for this test. Not evidence of demand.",
+  "funding": [],
+  "ownerFundingTx": "0x54972a76cea4fc9711cdec573385e0d75cb79ad92d4accaa25d352405e33c783",
+  "spendAuthorization": {
+    "chainId": 44005,
+    "owner": "0x2852C41Bc1D2df9cb5669041bC69608d6f67d0ed",
+    "agent": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+    "merchants": [
+      "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    ],
+    "maxPerPurchase": "10000",
+    "total": "10000",
+    "expiry": 1797003899,
+    "signature": "0xd47b781bb8f850cc8ab78f2c7afac9a5d7d2ebe248084c275f169e8722b1249a1c32d70d513deec7c29c4e0bf3e484d83facd44f4833b8b2db1d95efb534e9721c"
+  },
+  "agentBalance": {
+    "start": "0",
+    "end": "10000"
+  },
+  "steps": [
+    {
+      "step": "lookup #1 (sponsored, index 0): the agent's activation",
+      "expect": "sponsored",
+      "ok": true,
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+        "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+        "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x56af8ea29c6c01772e7e8769fc2fb22ba7a5d91d87bf5d8aae1cce873ab794bc",
+          "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+          "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+          "deliveredAt": 1796917421,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xaf1de8c171674f67fb8316c82c3cc13563cc6dd59d914324e248b1e06c57edf056e26beb1725cb975e8761b03184ca6c7e81b944d61f33789f8d2eea3095eb951b"
+        }
+      }
+    },
+    {
+      "step": "lookup #2 (sponsored, index 1)",
+      "expect": "sponsored",
+      "ok": true,
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xe624239008f05a0c574ac9812887baee1dd585ab53521bcd483b4dbad90c81c7",
+        "paymentId": "fc_e21f6ccf826c3c6e7891a6486d14c59a7e98fccc5dac4659f187555a25326f20",
+        "transaction": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+        "replay": null,
+        "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+          "responseHash": "0x873718fe7899fbd0e905d19f491ce4476887a9c21bc1673ea4caafc0bf3c1d21",
+          "transaction": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+          "paymentId": "fc_e21f6ccf826c3c6e7891a6486d14c59a7e98fccc5dac4659f187555a25326f20",
+          "deliveredAt": 1796917458,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xfbdee2d1142f4e8175677628efac81c24a66b3ae3f690a002d30c899497873640540e48cf666712ce21014151163d201e2f8c9e941a1fb69c9fb29ff85f289871b"
+        }
+      }
+    },
+    {
+      "step": "lookup #3 (sponsored, index 2)",
+      "expect": "sponsored",
+      "ok": true,
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xdda5d94fa5b5cb8327a6f5b69b7d9c72a73e03c349968e1a3e90f1474c23df20",
+        "paymentId": "fc_7f134710aefb883565b2e7a423b5bc83ecbeee53a99996837a103866037db891",
+        "transaction": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+        "replay": null,
+        "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+          "responseHash": "0x42b9f4dabdcdc5cca2e8542563de644a451996be5661e79c4e0d21ebb7beff0c",
+          "transaction": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+          "paymentId": "fc_7f134710aefb883565b2e7a423b5bc83ecbeee53a99996837a103866037db891",
+          "deliveredAt": 1796917490,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x8c81db59c0f821f5f11970469bc05deaaf16ce376f083d61075a456d47d46ee92100081c6e096239ee52a153b1fe39fe13b1ca5d87ecb8936cc1ed35428653e51b"
+        }
+      }
+    },
+    {
+      "step": "lookup #4: sponsored quota used up, no owner authorization → no spending",
+      "expect": "refused",
+      "ok": true,
+      "status": 402,
+      "stopped": "sponsorship unavailable; own funds refused (no_authorization)",
+      "payment": null
+    },
+    {
+      "step": "lookup #4 again: authorized → self-paid from the agent's own wallet",
+      "expect": "own-funds",
+      "ok": true,
+      "status": 200,
+      "payment": {
+        "mode": "own-funds",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+        "nonce": "0xe9e2d714268e48e14ab0d976025bb31d2394ff24bf9e1d512f49283ba386abb8",
+        "transaction": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+        "requestHash": "0x5b5705954afab4236886e0c7c0ec60ae8634712502d6bd0cc101ceb9e8bb40ed",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x5b5705954afab4236886e0c7c0ec60ae8634712502d6bd0cc101ceb9e8bb40ed",
+          "responseHash": "0xd6b9a47043ddccb467cb9f9c039b3dd0b839eef59bb2145988592a0e88f8aea4",
+          "transaction": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+          "paymentId": "fc_ee02086f70425bc040faf9e7e7a81e08b4ce006cdc2f047ddff625548b775ff5",
+          "deliveredAt": 1796917533,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x3acdeebda9e476383ab22ab0c66bb3af5478083aa83f8ea59e73b41a8f4e60550fd9680cb2d833671556937415aea847c4b3d85cc03c91b94cb785cac6bf71a21b"
+        }
+      }
+    },
+    {
+      "step": "extract with own funds: merchant not in the authorization → refused",
+      "expect": "refused",
+      "ok": true,
+      "status": 402,
+      "stopped": "sponsorship unavailable; own funds refused (merchant_not_authorized)",
+      "payment": null
+    },
+    {
+      "step": "repeat of lookup #1 → the earlier result is collected, nothing new paid",
+      "expect": "collected",
+      "ok": true,
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+        "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+        "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+        "replay": "redelivered",
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x7e95866e380448d2be33b8dcbf389dd7e37bbd432a4b2fad6fbbd2e2f415d1d2",
+          "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+          "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+          "deliveredAt": 1796917539,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xead2e0019fe9bed3f67b3958c256759310d08aff13dc05190c050953f398336535b8fe178db2b350c19c0faf3da2e3a5d44b236420424860bc37c03b325e1b831c"
+        }
+      }
+    },
+    {
+      "step": "lookup #5 with own funds: over the authorized total → refused",
+      "expect": "refused",
+      "ok": true,
+      "status": 402,
+      "stopped": "sponsorship unavailable; own funds refused (over_total)",
+      "payment": null
+    }
+  ],
+  "purchases": [
+    {
+      "service": "Aevum Lookup",
+      "url": "lookup #1 (sponsored, index 0): the agent's activation",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+        "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+        "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x56af8ea29c6c01772e7e8769fc2fb22ba7a5d91d87bf5d8aae1cce873ab794bc",
+          "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+          "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+          "deliveredAt": 1796917421,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xaf1de8c171674f67fb8316c82c3cc13563cc6dd59d914324e248b1e06c57edf056e26beb1725cb975e8761b03184ca6c7e81b944d61f33789f8d2eea3095eb951b"
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "service": "Aevum Lookup",
+      "url": "lookup #2 (sponsored, index 1)",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xe624239008f05a0c574ac9812887baee1dd585ab53521bcd483b4dbad90c81c7",
+        "paymentId": "fc_e21f6ccf826c3c6e7891a6486d14c59a7e98fccc5dac4659f187555a25326f20",
+        "transaction": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+        "replay": null,
+        "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+          "responseHash": "0x873718fe7899fbd0e905d19f491ce4476887a9c21bc1673ea4caafc0bf3c1d21",
+          "transaction": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+          "paymentId": "fc_e21f6ccf826c3c6e7891a6486d14c59a7e98fccc5dac4659f187555a25326f20",
+          "deliveredAt": 1796917458,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xfbdee2d1142f4e8175677628efac81c24a66b3ae3f690a002d30c899497873640540e48cf666712ce21014151163d201e2f8c9e941a1fb69c9fb29ff85f289871b"
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "service": "Aevum Lookup",
+      "url": "lookup #3 (sponsored, index 2)",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xdda5d94fa5b5cb8327a6f5b69b7d9c72a73e03c349968e1a3e90f1474c23df20",
+        "paymentId": "fc_7f134710aefb883565b2e7a423b5bc83ecbeee53a99996837a103866037db891",
+        "transaction": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+        "replay": null,
+        "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+          "responseHash": "0x42b9f4dabdcdc5cca2e8542563de644a451996be5661e79c4e0d21ebb7beff0c",
+          "transaction": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+          "paymentId": "fc_7f134710aefb883565b2e7a423b5bc83ecbeee53a99996837a103866037db891",
+          "deliveredAt": 1796917490,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x8c81db59c0f821f5f11970469bc05deaaf16ce376f083d61075a456d47d46ee92100081c6e096239ee52a153b1fe39fe13b1ca5d87ecb8936cc1ed35428653e51b"
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "service": "Aevum Lookup",
+      "url": "lookup #4 again: authorized → self-paid from the agent's own wallet",
+      "status": 200,
+      "payment": {
+        "mode": "own-funds",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+        "nonce": "0xe9e2d714268e48e14ab0d976025bb31d2394ff24bf9e1d512f49283ba386abb8",
+        "transaction": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+        "requestHash": "0x5b5705954afab4236886e0c7c0ec60ae8634712502d6bd0cc101ceb9e8bb40ed",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x5b5705954afab4236886e0c7c0ec60ae8634712502d6bd0cc101ceb9e8bb40ed",
+          "responseHash": "0xd6b9a47043ddccb467cb9f9c039b3dd0b839eef59bb2145988592a0e88f8aea4",
+          "transaction": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+          "paymentId": "fc_ee02086f70425bc040faf9e7e7a81e08b4ce006cdc2f047ddff625548b775ff5",
+          "deliveredAt": 1796917533,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x3acdeebda9e476383ab22ab0c66bb3af5478083aa83f8ea59e73b41a8f4e60550fd9680cb2d833671556937415aea847c4b3d85cc03c91b94cb785cac6bf71a21b"
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "service": "Aevum Lookup",
+      "url": "repeat of lookup #1 → the earlier result is collected, nothing new paid",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+        "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+        "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+        "replay": "redelivered",
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x7e95866e380448d2be33b8dcbf389dd7e37bbd432a4b2fad6fbbd2e2f415d1d2",
+          "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+          "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+          "deliveredAt": 1796917539,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xead2e0019fe9bed3f67b3958c256759310d08aff13dc05190c050953f398336535b8fe178db2b350c19c0faf3da2e3a5d44b236420424860bc37c03b325e1b831c"
+        }
+      },
+      "attempts": 1
+    }
+  ],
+  "events": [
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+        "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+        "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x56af8ea29c6c01772e7e8769fc2fb22ba7a5d91d87bf5d8aae1cce873ab794bc",
+          "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+          "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+          "deliveredAt": 1796917421,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xaf1de8c171674f67fb8316c82c3cc13563cc6dd59d914324e248b1e06c57edf056e26beb1725cb975e8761b03184ca6c7e81b944d61f33789f8d2eea3095eb951b"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x53777764Bf15A7b4091307a5Cfb1DeB05029b7A0",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 1
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xe624239008f05a0c574ac9812887baee1dd585ab53521bcd483b4dbad90c81c7",
+        "paymentId": "fc_e21f6ccf826c3c6e7891a6486d14c59a7e98fccc5dac4659f187555a25326f20",
+        "transaction": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+        "replay": null,
+        "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+          "responseHash": "0x873718fe7899fbd0e905d19f491ce4476887a9c21bc1673ea4caafc0bf3c1d21",
+          "transaction": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+          "paymentId": "fc_e21f6ccf826c3c6e7891a6486d14c59a7e98fccc5dac4659f187555a25326f20",
+          "deliveredAt": 1796917458,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xfbdee2d1142f4e8175677628efac81c24a66b3ae3f690a002d30c899497873640540e48cf666712ce21014151163d201e2f8c9e941a1fb69c9fb29ff85f289871b"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x6776d108cBA38c9DD627e14ec030A8bD5051097e",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 2
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xdda5d94fa5b5cb8327a6f5b69b7d9c72a73e03c349968e1a3e90f1474c23df20",
+        "paymentId": "fc_7f134710aefb883565b2e7a423b5bc83ecbeee53a99996837a103866037db891",
+        "transaction": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+        "replay": null,
+        "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+          "responseHash": "0x42b9f4dabdcdc5cca2e8542563de644a451996be5661e79c4e0d21ebb7beff0c",
+          "transaction": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+          "paymentId": "fc_7f134710aefb883565b2e7a423b5bc83ecbeee53a99996837a103866037db891",
+          "deliveredAt": 1796917490,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x8c81db59c0f821f5f11970469bc05deaaf16ce376f083d61075a456d47d46ee92100081c6e096239ee52a153b1fe39fe13b1ca5d87ecb8936cc1ed35428653e51b"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x1C60A1a3a20a93F6BA6eB5489773Cb69E155E574",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "exhausted"
+    },
+    {
+      "type": "sponsor-unavailable",
+      "reason": "sponsored quota for this merchant used up"
+    },
+    {
+      "type": "own-funds-refused",
+      "reason": "no_authorization"
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x1C60A1a3a20a93F6BA6eB5489773Cb69E155E574",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "exhausted"
+    },
+    {
+      "type": "sponsor-unavailable",
+      "reason": "sponsored quota for this merchant used up"
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "own-funds",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+        "nonce": "0xe9e2d714268e48e14ab0d976025bb31d2394ff24bf9e1d512f49283ba386abb8",
+        "transaction": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+        "requestHash": "0x5b5705954afab4236886e0c7c0ec60ae8634712502d6bd0cc101ceb9e8bb40ed",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x5b5705954afab4236886e0c7c0ec60ae8634712502d6bd0cc101ceb9e8bb40ed",
+          "responseHash": "0xd6b9a47043ddccb467cb9f9c039b3dd0b839eef59bb2145988592a0e88f8aea4",
+          "transaction": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+          "paymentId": "fc_ee02086f70425bc040faf9e7e7a81e08b4ce006cdc2f047ddff625548b775ff5",
+          "deliveredAt": 1796917533,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x3acdeebda9e476383ab22ab0c66bb3af5478083aa83f8ea59e73b41a8f4e60550fd9680cb2d833671556937415aea847c4b3d85cc03c91b94cb785cac6bf71a21b"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+    },
+    {
+      "type": "own-funds-refused",
+      "reason": "merchant_not_authorized"
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "collect"
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+        "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+        "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+        "replay": "redelivered",
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0x7e95866e380448d2be33b8dcbf389dd7e37bbd432a4b2fad6fbbd2e2f415d1d2",
+          "transaction": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+          "paymentId": "fc_15da18ebb97b30c0f9a7f47f2cbc844f9490da518c55032658bf9e390d7c09cc",
+          "deliveredAt": 1796917539,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xead2e0019fe9bed3f67b3958c256759310d08aff13dc05190c050953f398336535b8fe178db2b350c19c0faf3da2e3a5d44b236420424860bc37c03b325e1b831c"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x94ef5dB164e7BBf4149e298c5588C035Ea8E9C05",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "exhausted"
+    },
+    {
+      "type": "sponsor-unavailable",
+      "reason": "sponsored quota for this merchant used up"
+    },
+    {
+      "type": "own-funds-refused",
+      "reason": "over_total"
+    }
+  ]
+}

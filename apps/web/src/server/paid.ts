@@ -16,13 +16,13 @@ import { withX402 } from "@x402/next";
 import { NextResponse, type NextRequest } from "next/server";
 import { createPublicClient, decodeAbiParameters, getAddress, http, parseAbiItem, type Address, type Hex } from "viem";
 import {
-  AEVUM_NETWORK, AEVUM_RPC, RECEIPT_HEADER, TUSD8, TUSD8_DOMAIN, aevum, encodeReceiptHeader, paymentIdFor, redemptionParams,
-  requestHash, responseHash, signDeliveryReceipt, tokenAbi,
+  AEVUM_NETWORK, AEVUM_RPC, RECEIPT_HEADER, TUSD8, TUSD8_DOMAIN, aevum, decodeReceiptHeader, encodeReceiptHeader, paymentIdFor,
+  redemptionParams, requestHash, responseHash, signDeliveryReceipt, tokenAbi, verifyDeliveryReceipt, type DeliveryReceipt,
 } from "@firstcall/sdk";
 import { baseUrl, merchantAccount, merchants, type MerchantKey } from "./config";
 import { ServiceError } from "./services/extract";
 
-const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1 }) });
+const client = createPublicClient({ chain: aevum, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 const servers = new Map<MerchantKey, x402ResourceServer>();
 const authorizationUsed = parseAbiItem("event AuthorizationUsed(address indexed authorizer, bytes32 indexed nonce)");
 
@@ -150,10 +150,43 @@ export function paidRoute(key: MerchantKey, service: (req: NextRequest) => Promi
           return out;
         }
       }
+      // A self-paid retry carries no signed request hash; the agent proves which request it paid for with
+      // the delivery receipt this merchant signed the first time.
+      const presented = req.headers.get(RECEIPT_HEADER);
+      if (!redemption && auth && presented && id === paymentIdFor(auth.from, auth.nonce) && getAddress(auth.to) === merchantAccount(key).address) {
+        let prior: DeliveryReceipt | null = null;
+        try {
+          prior = decodeReceiptHeader(presented);
+        } catch {
+          prior = null;
+        }
+        if (
+          prior &&
+          (await verifyDeliveryReceipt(prior)) &&
+          getAddress(prior.merchant) === merchantAccount(key).address &&
+          prior.paymentId === id &&
+          prior.requestHash === reqHash &&
+          getAddress(prior.payer) === getAddress(auth.from)
+        ) {
+          const spent = await client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "authorizationState", args: [auth.from, auth.nonce] });
+          if (spent) {
+            const res = await handler(req);
+            if (res.status !== 200) return res;
+            const out = await withReceipt(key, res, { tx: prior.transaction, payer: auth.from, payload, beneficiary: prior.beneficiary, reqHash, id });
+            out.headers.set("x-firstcall-replay", "redelivered");
+            out.headers.set("x-firstcall-settlement", prior.transaction);
+            return out;
+          }
+        }
+      }
     }
 
     const res = await paid(req);
-    if (res.status !== 200) return res;
+    if (res.status !== 200) {
+      const why = res.headers.get("payment-required");
+      console.warn(`paid route ${key}: payment not accepted (HTTP ${res.status})`, why ? why.slice(0, 600) : "");
+      return res;
+    }
     const settled = res.headers.get("payment-response");
     if (!settled) return res;
     const { transaction, payer } = decodePaymentResponseHeader(settled);
