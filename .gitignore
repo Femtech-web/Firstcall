@@ -32,3 +32,12 @@ apps/web/AGENTS.md
 
 # Build output of publishable packages
 dist/
+
+# Demo film: brief, recordings, renders and any film workspace stay local
+docs/video/
+video/
+film/
+*.mp4
+*.mov
+*.webm
+*.mkv
