@@ -17,7 +17,7 @@ type Summary = {
   ageMs: number;
   refreshing: boolean;
   treasuryBalance: string;
-  state: { active: boolean; issuer: Address; issuerEpoch: number; end: number; owner: Address; home: Address; verifier: Address; paused: boolean; ended: boolean };
+  state: { active: boolean; issuer: Address; issuerEpoch: number; end: number; owner: Address; home: Address; verifier: Address; paused: boolean; ended: boolean; pqKeyHash: Hex };
   envelopes: Envelope[];
   totals: { sponsoredPurchases: number; sponsoredSpend: string; activatedAgents: number; verifiedSelfPaidPurchases: number; verifiedSelfPaidSpend: string; unusedBudget: string };
 };
@@ -220,7 +220,7 @@ export default function CampaignConsole() {
   const everFunded = spent + unassigned + withMerchants;
   const used = everFunded > 0n ? Number((spent * 1000n) / everFunded) / 10 : 0;
   const openEnvelopes = l?.envelopes.filter((e) => !e.closed) ?? [];
-  const cli = (action: string) => `pnpm firstcall manage ${treasury} ${action}`;
+  const cli = (action: string) => `FIRSTCALL_OWNER_KEY=… FIRSTCALL_PQ_SEED_FILE=owner.pq npx @firstcall/cli manage ${treasury} ${action}`;
 
   async function run(label: string, confirmText: string | null, action: (w: Wallet) => Promise<Hex>) {
     if (confirmText && !window.confirm(confirmText)) return;
@@ -418,6 +418,13 @@ export default function CampaignConsole() {
                 <button className={btn} disabled={!!busy} onClick={() => run("Approve agents again", null, (w) => w.client.writeContract({ account: w.account, chain: undefined, address: treasury, abi: treasuryWriteAbi, functionName: "appointIssuer", args: [HOSTED_ISSUER, classicalAuth()] }))}>
                   Approve agents again<span className={help}>Old access passes stay dead.</span>
                 </button>
+              )}
+              {!hybrid && l && l.state.pqKeyHash !== `0x${"0".repeat(64)}` && !l.state.ended && (
+                <div className="text-sm">
+                  Switch post-quantum protection on
+                  <span className={help}>You committed a post-quantum key at launch. Run this where that key is kept (it signs, nothing leaves your machine):</span>
+                  <Cli command={`FIRSTCALL_OWNER_KEY=… FIRSTCALL_PQ_SEED_FILE=owner.pq npx @firstcall/cli manage ${treasury} protect`} />
+                </div>
               )}
               <button className={`${btn} text-bad`} disabled={!!busy || l?.state.ended} onClick={() => run("End and refund", "End the campaign and send every unspent tUSD8 to the refund address? This cannot be undone.", write("returnHome"))}>
                 End campaign and refund<span className={help}>Sends everything unspent to the refund address. Final.</span>

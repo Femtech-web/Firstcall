@@ -1,0 +1,14 @@
+{
+  "what": "Post-quantum protection for a campaign launched in the browser. The ML-DSA-65 key was created on the sponsor's machine with the published CLI; only its public key hash went into the web launch form; the CLI then switched protection on and ran a protected action. The browser never saw the post-quantum key.",
+  "campaign": "0xfD8353dFa5424Eab12000d63E2aD5C1120f081bE",
+  "packages": "@firstcall/sdk 0.1.0 and @firstcall/cli 0.1.0, installed from their packed tarballs into a fresh npm project outside the repository",
+  "steps": [
+    { "step": "npx firstcall pq-key --out <file>", "result": "seed written with mode 600; printed key hash 0x910f3ccf1166fd3c554c0ef2a82165511c7691dfa45c3a6d24fbc876b3afbdcd" },
+    { "step": "web launch page with that key hash (0.04 tUSD8)", "tx": "0xecffc87620917d47ec0980ac6441bb5376c1480239a3a625a97328f4e6f14e2c", "result": "campaign created with the key hash committed; the console then showed the one command that switches protection on" },
+    { "step": "npx firstcall manage <campaign> protect", "tx": "0x60f5b4d0349289ebd8808db112058a5b134468d97799f52a1fa02cedf8e43f50", "gasUsed": "3917012", "result": "verifier registered after the contract verified the ML-DSA-65 proof of possession on Aevum" },
+    { "step": "npx firstcall manage <campaign> fund <Page Extract> 0.01, without the seed", "result": "refused before sending: this campaign is post-quantum protected: set FIRSTCALL_PQ_SEED to the owner's ML-DSA-65 seed" },
+    { "step": "the same, with the seed", "tx": "0x541de1b416d43201b08ed2ac5410297ec891c17d1990d6a63b51e4627adbdcc5", "gasUsed": "3912601", "result": "funded; ECDSA and ML-DSA-65 both verified on Aevum" },
+    { "step": "npx firstcall campaign <campaign>", "result": "active, post-quantum protected" }
+  ],
+  "alsoFromThePackedCli": { "step": "fund the demo campaign's Page Extract 0.01 tUSD8 from its reserve (hybrid)", "tx": "0x14e0c81679b83322e40bc4c3840e5ca5493d168fbc443fbabb6bd853f38e4c66", "gasUsed": "3857596" }
+}

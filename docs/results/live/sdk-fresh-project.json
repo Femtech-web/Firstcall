@@ -1,0 +1,10 @@
+{
+  "what": "The packed @firstcall/sdk 0.1.0, installed with npm into an empty project outside the repository, ran examples/sponsored-payment/index.mjs against the production deployment.",
+  "install": "npm install firstcall-sdk-0.1.0.tgz viem: 17 packages in 34 s",
+  "agent": "0xDA77e0f438Dd2e03363f0eD6C46b35F0506d87fa",
+  "startingBalance": "0 tUSD8, 0 tQDAY",
+  "campaign": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB (public demo, invite code firstcall-demo)",
+  "purchase": { "merchant": "Aevum Lookup", "amount": "0.01 tUSD8", "paidBy": "the campaign's envelope 0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D", "tx": "0x2bccccc15792a9740fb22cc3de41be616b2ab7584b9721072d1e7260bbde1126", "receiptSigner": "0x4Dd39418B3481248E888137026C3f85E028b931b", "paidCallSeconds": 10.0, "wholeScriptSeconds": 16.6 },
+  "endingBalance": "0 tUSD8",
+  "independentlyChecked": "npx firstcall verify 0x2bcc…1126 (packed @firstcall/cli): sponsored purchase, all four checks pass"
+}

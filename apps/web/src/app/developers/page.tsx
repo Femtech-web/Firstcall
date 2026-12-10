@@ -66,17 +66,19 @@ console.log(await response.json(), payment?.transaction, payment?.receipt);
 `;
 
 const cliCode = `
-git clone ${REPO} && cd firstcall && pnpm install
-pnpm firstcall keys sponsor sponsor-home              # new keys in .secrets/ (git-ignored); prints addresses to fund
+npx @firstcall/cli campaign <treasury>                 # state, owner, refund address, merchants (no key)
+npx @firstcall/cli verify <tx>                         # check any purchase from the chain (no key)
 
-pnpm firstcall create-campaign mine --budget 1.0 --reserve 0.2 --hours 72 --pq   # commits your ML-DSA-65 key hash
-pnpm firstcall invite mine --code launch-week --until 2026-12-20T00:00:00Z      # owner-signed invite link
-pnpm firstcall status <treasury>                                                # balances and envelopes
+# As the owner. The key is read from the environment, never from the command line or a file we choose.
+export FIRSTCALL_OWNER_KEY=0x…
+npx @firstcall/cli invite <treasury> --days 7          # a signed invite link to share with agent developers
+npx @firstcall/cli manage <treasury> pause | revoke | close <merchant> | return-home
 
-# Removing power: the owner's ECDSA key alone, about 30k gas
-pnpm firstcall manage mine pause | revoke | close <merchant> | return-home
-# Granting power: ECDSA + ML-DSA-65 once the verifier is registered, about 3.9M gas
-pnpm firstcall manage mine unpause | appoint <issuer> | fund <merchant> 0.5 | open <merchant> 0.02 3 0.5 | withdraw <to> 0.1
+# Post-quantum protection: create the key on your machine, paste its hash into the launch page, then switch it on.
+npx @firstcall/cli pq-key --out owner.pq               # prints the public key hash; the seed stays in owner.pq
+export FIRSTCALL_PQ_SEED_FILE=owner.pq
+npx @firstcall/cli manage <treasury> protect
+npx @firstcall/cli manage <treasury> unpause | appoint <issuer> | fund <merchant> 0.5 | withdraw <to> 0.1
 `;
 
 const api = [
@@ -123,8 +125,8 @@ export default function DevelopersPage() {
 
         <Section id="agents" label="For agent developers" title="Give your agent a sponsored fetch">
           <p>
-            <code className="hash text-text">@firstcall/sdk</code> is in this repository (<code className="hash text-text">packages/sdk</code>; not yet on npm).
-            The agent needs a key, nothing else.
+            Install <code className="hash text-text">npm install @firstcall/sdk viem</code>. The agent needs a key, nothing else. A runnable copy of this
+            is in <a href={`${REPO}/tree/main/examples/sponsored-payment`} className="text-amber hover:underline">examples/sponsored-payment</a>.
           </p>
           <Code>{agentCode}</Code>
           <p>
@@ -139,14 +141,16 @@ export default function DevelopersPage() {
 
         <Section id="sponsors" label="For sponsors" title="Launch and run a campaign">
           <p>
-            <Link href="/sponsor" className="text-amber hover:underline">Launch</Link> creates a campaign from your wallet: merchants, an allocation
-            and price cap for each, calls per agent, a reserve, an end date and a home address for unused funds. The{" "}
-            <Link href="/campaign" className="text-amber hover:underline">console</Link> monitors it and runs the owner actions that remove power
-            (pause, revoke the issuer, close a merchant, return funds home) and those your campaign&apos;s mode allows. It also creates invite links.
+            <Link href="/sponsor" className="text-amber hover:underline">Launch</Link> creates a campaign from your wallet. You choose the merchants,
+            a budget, price limit and number of free calls for each, money held back, an end date and a refund address. The{" "}
+            <Link href="/campaign" className="text-amber hover:underline">campaign page</Link> shows what it bought and runs every owner action your wallet can sign:
+            invite links, adding money, giving a merchant more, pausing and resuming, stopping and restarting agent approvals, closing a merchant,
+            and ending with a refund.
           </p>
           <p>
-            A campaign with a post-quantum verifier needs an ML-DSA-65 signature next to ECDSA for every action that grants power. That key stays
-            on your machine, so those actions run from the CLI:
+            For post-quantum protection, a second key (ML-DSA-65) must also sign every action that adds money or restores power. It is created and
+            kept on your machine, so those actions run from the published CLI, <code className="hash text-text">@firstcall/cli</code>, which needs no
+            clone of this repository:
           </p>
           <Code>{cliCode}</Code>
         </Section>

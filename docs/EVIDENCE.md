@@ -74,6 +74,57 @@ Both reports, with the examiners' own tools, are in [`examiner/`](../examiner/RE
 
 A campaign owner signs an EIP-712 `InvitePolicy` (campaign, invite-code hash, voucher lifetime, expiry) in the console, or with `pnpm firstcall invite`. The hosted issuer honours a link only if the signer is the campaign's on-chain owner and the hosted issuer is the campaign's current issuer. The first judges' invite was run end to end through the web app: a fresh agent holding 0 tUSD8 and 0 tQDAY got a voucher, then bought Aevum Lookup ([0x55dd…30e9](https://explorer-test.qday.info/tx/0x55dd8375a5130bab1ae8a89e7e242293ee38b3039266b42fc203d4937df730e9)) and Page Extract ([0xa8f0…0b71](https://explorer-test.qday.info/tx/0xa8f05c97af0c78b82f50be59b5e1608cc695f3388935afbc5cd003619b750b71)) from the judges' campaign.
 
+## The sponsor's whole lifecycle, in the browser
+
+Run through the web app on Aevum, one wallet confirmation per step ([web-lifecycle.json](results/live/web-lifecycle.json)). A local QA signing bridge stood in for MetaMask; the key never entered the page.
+
+| Step | Transaction | Gas |
+|---|---|---|
+| Launch: approve the budget, create the campaign (0.20 tUSD8, two merchants, 0.05 held back) | [0xebea…f473](https://explorer-test.qday.info/tx/0xebea144ecc2cab2e341fc8cc83c7ec8d3695dbf98350f519518b1fb64d8bf473), [0x7f7b…be1e](https://explorer-test.qday.info/tx/0x7f7b8c99eb1e100c39d5abb815547c64990ab4fa5563e3a6068700a1f852be1e) | 55,580; 3,175,285 |
+| Invite link signed in the console; an invited agent with 0 tUSD8 bought both services | off-chain signature; two sponsored settlements | — |
+| Pause all spending; a new agent was then refused ("paused or has ended") | [0x8607…29ee](https://explorer-test.qday.info/tx/0x86078d2a1caae8790b8d8eebbf9944484c889aaa2bf5eba2d7ebb4c36b8a29ee) | 29,777 |
+| Resume | [0x45b2…9b75](https://explorer-test.qday.info/tx/0x45b23a410b12e20b0c4fa9d84f79cecc343261384bf5490c4fe80d28467c9b75) | 55,222 |
+| Stop approving agents; a new agent was then refused ("not appointed the hosted issuer") | [0x169f…a1f5](https://explorer-test.qday.info/tx/0x169fed08013a71a2ed5d6334f9b209ed2f90923cccb5d0bec9d730accea5a1f5) | 30,167 |
+| Approve agents again | [0xfd72…af4c](https://explorer-test.qday.info/tx/0xfd72075d03382416de38840221206af1bcd9fec59f94826fae3c0df22da6af4c) | 41,648 |
+| Add money (0.05 tUSD8) | [0xcfc0…864a](https://explorer-test.qday.info/tx/0xcfc03919f564153b138933f91fafe2cc85703f65886b533f5cf64b8d5898864a) | 45,271 |
+| Give Aevum Lookup 0.05 more | [0x5569…51dc](https://explorer-test.qday.info/tx/0x5569bc64e325fb1aca6ce545012bd19884ff05bab4c8d99997cbe35cb6e051dc) | 73,876 |
+| Stop paying Page Extract | [0x0c67…1125](https://explorer-test.qday.info/tx/0x0c67768b73aedf5551d2a1bfcf27dace4963393413e8f20f4c8a0add6f951125) | 67,221 |
+| End and refund everything unspent | [0xbfa0…ec7d](https://explorer-test.qday.info/tx/0xbfa04b652399e0d76ed497af5d552d2c27422b51fdbbd690bc278466b2c3ec7d) | 106,528 |
+
+The judges' campaign ([0x8623…9f50](https://explorer-test.qday.info/address/0x8623039dEC21A2D970BAcF0326355d9A2cb99f50)) was launched the same way. Its invite link is shared privately. Its predecessor had its link published in the repository by mistake; it was paused, then ended and refunded from the console ([0x449f…b7bf](https://explorer-test.qday.info/tx/0x449f64cb890313a4df4a233b58f52ab143f63d97dcec9ff5d07a7cbb5b5db7bf)).
+
+**Incident during this run.** Around 21:00 UTC, Aevum's RPC answered `eth_blockNumber` in under a second, but `eth_getTransactionCount` timed out after 30–40 s for every address.
+- The "stop paying" transaction above was in fact mined, but the console reported a timeout.
+- Retrying it closed an already-closed envelope, which is harmless ([0x92e8…49fa](https://explorer-test.qday.info/tx/0x92e8c05b2ab1ceff58c2c338443120869fb9f6d0be12f6a00f19c3f0e7cc49fa), 53,541 gas).
+- The console now says that a timed-out transaction may still confirm, and links it, instead of reporting a failure.
+- The facilitator now counts its own nonces after one query, so a settlement no longer waits on that call each time.
+
+## Post-quantum protection for a campaign launched in the browser
+
+[web-pq-campaign.json](results/live/web-pq-campaign.json):
+1. The sponsor created an ML-DSA-65 key on its machine with `npx @firstcall/cli pq-key`.
+2. It pasted only the key's hash into the launch page, which created [0xfD83…81bE](https://explorer-test.qday.info/address/0xfD8353dFa5424Eab12000d63E2aD5C1120f081bE).
+3. `manage … protect` registered the verifier once the contract had checked a proof of possession on Aevum ([0x60f5…3f50](https://explorer-test.qday.info/tx/0x60f5b4d0349289ebd8808db112058a5b134468d97799f52a1fa02cedf8e43f50), 3,917,012 gas).
+4. A `fund` without the seed was refused before sending. With it, both signatures were verified on-chain ([0x541d…dcc5](https://explorer-test.qday.info/tx/0x541de1b416d43201b08ed2ac5410297ec891c17d1990d6a63b51e4627adbdcc5), 3,912,601 gas).
+
+The browser never saw the post-quantum key.
+
+## Outside the repository
+
+The packed `@firstcall/sdk` and `@firstcall/cli` 0.1.0 were installed with npm into empty projects ([sdk-fresh-project.json](results/live/sdk-fresh-project.json)):
+- **A sponsored payment.** The example script took an agent from 0 tUSD8 to a sponsored Aevum Lookup on production ([0x2bcc…1126](https://explorer-test.qday.info/tx/0x2bccccc15792a9740fb22cc3de41be616b2ab7584b9721072d1e7260bbde1126)), with the merchant's signed receipt. The paid call took 10.0 s, the whole script 16.6 s.
+- **An independent check.** `npx firstcall verify` checked that payment.
+- **A protected action.** The same CLI ran a hybrid `fund` on the demo campaign ([0x14e0…4c66](https://explorer-test.qday.info/tx/0x14e0c81679b83322e40bc4c3840e5ca5493d168fbc443fbabb6bd853f38e4c66)).
+
+## Accounting at one block
+
+The console's numbers are pinned to the explorer block they were read at (`atBlock`). `pnpm verify <campaign> --to-block <atBlock>` rebuilds them from raw RPC logs and calldata, with balances read at that block. At block 5,363,199 both gave:
+- 25 sponsored purchases;
+- 0.34 tUSD8 spent;
+- 13 activated agents;
+- 2 verified self-paid purchases;
+- 2.66 tUSD8 unused.
+
 ## Who made these purchases
 
 | Source | What it is | Purchases |

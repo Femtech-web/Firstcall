@@ -140,7 +140,7 @@ async function compute(treasury: Address) {
   const atBlock = await indexedHead();
   // Reads are pinned to atBlock so the balances and the transfer history describe the same moment.
   const at = { blockNumber: atBlock };
-  const [envelopes, state, owner, home, verifier, paused, ended, treasuryBalance] = await Promise.all([
+  const [envelopes, state, owner, home, verifier, paused, ended, treasuryBalance, pqKeyHash] = await Promise.all([
     client.readContract({ address: treasury, abi: treasuryAbi, functionName: "envelopes", ...at }),
     client.readContract({ address: treasury, abi: treasuryAbi, functionName: "redemptionState", ...at }),
     client.readContract({ address: treasury, abi: treasuryAbi, functionName: "owner", ...at }),
@@ -149,6 +149,7 @@ async function compute(treasury: Address) {
     client.readContract({ address: treasury, abi: treasuryAbi, functionName: "paused", ...at }),
     client.readContract({ address: treasury, abi: treasuryAbi, functionName: "ended", ...at }),
     client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [treasury], ...at }),
+    client.readContract({ address: treasury, abi: treasuryAbi, functionName: "pqKeyHash", ...at }),
   ]);
   const names = new Map<string, string>();
   for (const k of Object.keys(merchants) as (keyof typeof merchants)[]) {
@@ -248,7 +249,7 @@ async function compute(treasury: Address) {
     treasury,
     computedAt: new Date().toISOString(),
     atBlock: Number(atBlock),
-    state: { active: state[0], issuer: state[1], issuerEpoch: Number(state[2]), end: Number(state[3]), owner, home, verifier, paused, ended },
+    state: { active: state[0], issuer: state[1], issuerEpoch: Number(state[2]), end: Number(state[3]), owner, home, verifier, paused, ended, pqKeyHash },
     treasuryBalance: treasuryBalance.toString(),
     envelopes: envRows,
     sponsored,

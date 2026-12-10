@@ -32,6 +32,7 @@ export default function SponsorPage() {
   const [home, setHome] = useState("");
   const [issuer, setIssuer] = useState<"hosted" | "custom">("hosted");
   const [customIssuer, setCustomIssuer] = useState("");
+  const [pqHash, setPqHash] = useState("");
   const [steps, setSteps] = useState<Step[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -73,9 +74,10 @@ export default function SponsorPage() {
     if (!isAddress(home)) p.push("Enter the refund address for unused money.");
     else if (wallet && getAddress(home) === wallet.account) p.push("The refund address must differ from this wallet: it is where your money goes if this wallet is ever compromised.");
     if (issuer === "custom" && !isAddress(customIssuer)) p.push("Enter the issuer address.");
+    if (pqHash && !/^0x[0-9a-fA-F]{64}$/.test(pqHash)) p.push("The post-quantum key hash is 0x followed by 64 hex characters, as printed by the CLI.");
     if (balances && budget > balances.tUSD8) p.push(`Your wallet holds ${formatUnits(balances.tUSD8, 6)} tUSD8, less than the ${formatUnits(budget, 6)} budget.`);
     return p;
-  }, [enabled, reserve, days, home, wallet, issuer, customIssuer, balances, budget]);
+  }, [enabled, reserve, days, home, wallet, issuer, customIssuer, pqHash, balances, budget]);
 
   async function launch() {
     if (!wallet || problems.length) return;
@@ -110,7 +112,7 @@ export default function SponsorPage() {
         functionName: "createCampaign",
         args: [
           {
-            pqKeyHash: zeroHash,
+            pqKeyHash: pqHash ? (pqHash as `0x${string}`) : zeroHash,
             verifier: zeroAddress,
             home: getAddress(home),
             issuer: issuer === "hosted" ? HOSTED_ISSUER : getAddress(customIssuer),
@@ -245,6 +247,15 @@ export default function SponsorPage() {
           </div>
           {issuer === "custom" && <input placeholder="Issuer address" value={customIssuer} onChange={(e) => setCustomIssuer(e.target.value.trim())} className={`hash ${field}`} />}
         </div>
+        <label className="sm:col-span-2">
+          <span className="label">Post-quantum protection (optional)</span>
+          <input placeholder="0x… public key hash from the CLI" value={pqHash} onChange={(e) => setPqHash(e.target.value.trim())} className={`hash ${field}`} />
+          <span className="mt-1 block text-xs text-faint">
+            Adds a second, post-quantum key (ML-DSA-65) that must also sign whenever money is added or power restored. Create it on your own
+            machine with <span className="hash">npx @firstcall/cli pq-key --out owner.pq</span> and paste the hash it prints; the key itself never
+            leaves your machine. After launch, the campaign page shows the one command that switches protection on.
+          </span>
+        </label>
       </section>
 
       <section className="card mt-4 p-5">
@@ -286,11 +297,7 @@ export default function SponsorPage() {
           Two confirmations in your wallet: permission to move the budget, then the campaign itself. Your keys never touch our servers. Next, you
           create an invite link on the campaign page and share it with the agent developers you want to reach.
         </p>
-        <p className="mt-2 text-xs text-faint">
-          A campaign launched here is controlled by your wallet key. For post-quantum protection, where adding money or restoring power also needs
-          an ML-DSA-65 key that stays on your machine, launch from the command line instead:{" "}
-          <Link href="/developers#sponsors" className="text-amber hover:underline">how</Link>.
-        </p>
+
       </section>
     </main>
   );
