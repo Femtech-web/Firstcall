@@ -18,32 +18,37 @@
 
 ## Description
 
-x402 lets AI agents pay per call. It also removes sign-ups, and with them the free trial, the main way an API wins new customers. Operators are rebuilding trials privately (x402 #4254, #4548). One of them reports that 3 of 3,248 trial wallets ever paid. A new agent on QDay also starts with no tUSD8 and no gas.
+**The first call is on us.** A new restaurant with great food sponsors a few meals so people can taste it and come back as paying customers. Firstcall brings that idea to AI agents and the paid services they use. It is customer acquisition for the agent economy.
 
-Firstcall lets a sponsor pay for new agents' first purchases from standard x402 merchants on Aevum, and measure what that bought. The sponsor might be an ecosystem fund, an agent platform or a merchant.
+**The problem.** Picture an AI agent that researches businesses for its owner. It needs paid services, such as company data, a website summary or an on-chain record, and each charges per request. But its wallet is empty, and its owner isn't yet sure those services are worth paying for. Meanwhile the businesses selling them need customers. Services that agents pay per request (x402) have no sign-up and no account, so the usual free trial has nowhere to live. In the x402 project, one operator reports that of 3,248 wallets given free trial calls, 78% never came back and 3 paid (x402 #4254). That is one operator's figure, not an ecosystem statistic, but the problem is real and unsolved (see also #4548).
 
-**How it works:**
-1. The sponsor launches a campaign in the browser with its own wallet. It chooses:
-   - the merchants, each with an allocation;
-   - a price cap per call;
-   - the calls each agent gets;
-   - a reserve and an end date;
-   - a home address for unused funds.
-2. It shares an invite link it signed. The hosted issuer turns that into a voucher for each new agent, off-chain and free.
-3. When the agent meets HTTP 402, it signs a standard x402 `exact` payment whose payer is the campaign's envelope for that merchant.
-4. tUSD8 asks the envelope, through ERC-1271, whether the payment is allowed. The envelope says yes only if all of these match:
-   - the merchant;
-   - the price cap;
-   - the voucher;
-   - the agent's signature over that exact request;
-   - the quota;
-   - the expiry.
-5. The official x402 facilitator settles. The merchant changes nothing and returns a signed delivery receipt.
-6. The console shows activated agents, sponsored spend, and later purchases the same agents paid for themselves, kept apart. The agents pay for themselves only after their owner authorizes it. Anyone can check a single purchase on the Verify page, or rebuild a whole campaign with `pnpm verify`.
+**How Firstcall works (a hypothetical example).** QDay sets aside $100 to help new agents discover services on its network. With Firstcall, QDay decides:
+- which businesses can be paid;
+- the most one purchase can cost;
+- how many purchases each agent gets;
+- the most each business can receive;
+- when the campaign ends.
 
-**Controls:**
-- **Removing power is cheap.** Pause, revoke the issuer, close a merchant, or send unused funds to the independent home address, with the sponsor's ECDSA key alone.
-- **Granting power or moving money needs more.** Unpausing, appointing an issuer, funding, opening a merchant and withdrawing also need an ML-DSA-65 signature. It is verified on Aevum by eth-act's formally verified verifier, behind the same interface as QDay's planned precompile.
+An eligible agent then buys services with nothing in its own wallet. The merchant receives the real payment in tUSD8 on Aevum, while Firstcall enforces QDay's rules. **The agent gets the service for free, the merchant still gets paid, and the sponsor covers the cost within rules it set in advance.**
+
+**Why not give every agent $5?**
+- Money handed out can be spent anywhere or sent away.
+- With Firstcall, only the approved services can be bought, and payments go straight to them.
+- Every sponsored purchase can be verified.
+- Unused money comes back.
+- Later purchases the agents paid for themselves are identified.
+
+Firstcall distributes access to useful services, not money. Abuse isn't impossible: who gets a pass is the sponsor's choice, and a colluding business can collect at most its own budget.
+
+**After the free purchases.** The agent stops; it can never silently spend its owner's money. If the owner signs a spending limit, it continues on its own funds. Firstcall tells those later self-paid purchases apart, so the sponsor can see whether its promotion led to further paid activity. That is evidence of follow-on spending, not proof of causation.
+
+**Protection.** Taking power away is easy: one wallet confirmation pauses spending, stops approving agents or refunds everything unspent to a refund address fixed at launch. Giving power back is harder: restarting, approving agents again, adding money or withdrawing also need an ML-DSA-65 post-quantum signature, verified on Aevum, once a campaign switches that protection on. Payments themselves still use ordinary signatures; Firstcall is not quantum-resistant end to end.
+
+**Business model (proposed).** Ecosystems, AI platforms, API marketplaces and service providers would fund campaigns. The contracts take no fee; a hosted service would charge a small share of what campaigns actually spend, or a subscription. There are no paying customers yet.
+
+**Why QDay.** QDay builds payment rails for people and agents: Aevum settles payments today, and Trellis and Signet are announced. Rails don't bring customers on their own. Firstcall lets new agents try useful paid services on QDay before anyone funds their wallets, and lets QDay's ecosystem programmes pay real merchants for real service instead of airdrops, with every result on-chain.
+
+**What's live.** Our two demonstration services, Aevum Lookup (0.01 tUSD8) and Page Extract (0.02 tUSD8), are bought by an agent that starts with 0 tUSD8 and 0 tQDAY. The agent writes a counterparty brief; the sponsor pays both merchants 0.03 tUSD8, with signed receipts. Anyone can run it in a browser and verify every payment.
 
 ## What we verified on Aevum testnet
 
@@ -92,9 +97,3 @@ Almost all of this activity came from our own test agents and our two demonstrat
 - Only the treasury is post-quantum protected.
 - There are no outside users or merchants yet.
 - It is not audited, and runs on testnet only.
-
-## Why it matters for QDay
-
-- Merchants on Aevum get paying customers from day one, at list price, without changing their x402 code.
-- New agents transact with zero balance.
-- Sponsors, including QDay's own ecosystem programmes, can fund incentives that pay real merchants for real service, instead of airdrops, and measure what they produced.

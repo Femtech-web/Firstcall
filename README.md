@@ -26,32 +26,149 @@
 
 ![Firstcall](docs/media/home-desktop.png)
 
-## The problem
+## For judges
 
-x402 removes the sign-up: an agent pays per call. That also removes the free trial, the main way an API wins customers. Operators are rebuilding trials privately ([x402 #4254](https://github.com/x402-foundation/x402/issues/4254)), and none of the patterns hold up:
-- **Charge first, rebate later.** The agent needs funds before it can try anything, and can't check the rebate is real.
-- **Signature-keyed free calls.** Farmable. One operator reports 78% of 3,248 trial wallets never came back and **3 ever paid**.
-- **A sponsor's hot key signing each payment.** Whoever steals it spends the budget anywhere; eligibility and fraud are left to each implementation ([#4548](https://github.com/x402-foundation/x402/issues/4548)).
+- **See it:** [run an agent in your browser](https://firstcall-two.vercel.app/try). It starts with 0 tUSD8 and 0 tQDAY, buys two paid services, and hands you a brief. Judges also get a private link to their own campaign in the submission, so a busy public demo can't use up their budget.
+- **Check it:** follow any "verify this purchase" link, or paste a transaction into [Verify](https://firstcall-two.vercel.app/verify), or run `npx @firstcall/cli verify <tx>`.
+- **Challenge every claim at once**, from a clone, with Node 20+, no key and nothing to install: `node scripts/check-live.mjs` prints one PASS line per public claim (13 today). The claims cover the contracts, the authority transactions, every sponsored purchase, the accounting and the merchants.
+- **The proof matrix** against the seven judging criteria is in [docs/JUDGING.md](docs/JUDGING.md).
 
-On QDay a new agent also starts with no tUSD8 and no gas, and a new merchant starts with no customers.
+## 1. The first call is on us
 
-## What Firstcall does
+Imagine opening a restaurant with great food that nobody has tried yet. You sponsor a few meals for new customers so they can taste it; if it's good, they come back and pay.
 
-**A campaign contract becomes the x402 payer for an agent's first calls, and the token asks it before every payment.**
+Firstcall brings that idea to AI agents and the paid digital services they use. A business, a platform or a blockchain ecosystem sponsors an agent's first purchases, and the service providers still receive real payments. It is **customer acquisition for the agent economy**.
 
-1. **A sponsor launches a campaign.** It may be an ecosystem fund, an agent platform or a merchant. It chooses:
-   - the merchants, each with its own allocation;
-   - a price cap per call;
-   - the calls each agent gets;
-   - an end date;
-   - a **home** address for unused funds, which must differ from its operational key.
-2. **New agents get vouchers** from the sponsor's issuer, off-chain and free. The sponsor controls eligibility with an invite code or a signed invite link.
-3. **The agent calls a standard x402 merchant**, holding nothing. The SDK builds a normal `exact` payment whose payer is the campaign's **envelope** for that merchant. tUSD8 asks the envelope, through ERC-1271, whether the payment is allowed.
-4. **The merchant is paid** through the official facilitator. It returns the result with a signed delivery receipt.
-5. **The sponsor sees what it bought:**
-   - sponsored purchases and activated agents;
-   - purchases those agents later paid for themselves, kept apart from sponsored ones.
-6. **When the sponsorship runs out, the agent stops** unless its owner signed a spend authorization. There is no silent spending.
+## 2. What problem are we solving?
+
+Picture an AI agent that researches businesses for its owner. To finish the job it has to buy things: financial information, the content of a website, a record of on-chain activity. Each service charges per request. But the agent has no money in its wallet, and its owner isn't yet convinced those services are worth paying for.
+
+Meanwhile, the businesses selling those services need new customers. Ordinary software uses free trials, discounts and promotional credits for this. Services that agents pay per request, through the open [x402](https://github.com/x402-foundation/x402) standard, have no sign-up and no account. So the usual free trial has nowhere to live, and a new agent can't try anything until someone funds its wallet.
+
+Builders are running into this:
+- **One operator's trial ([x402 #4254](https://github.com/x402-foundation/x402/issues/4254)).** It offered free calls keyed to wallet signatures. Of 3,248 trial wallets, 78% never returned and 3 went on to pay. That is one operator's figure, not an ecosystem statistic. It shows that free calls handed to anonymous wallets are easy to farm and hard to measure.
+- **An open design question ([x402 #4548](https://github.com/x402-foundation/x402/issues/4548)).** It discusses how a third party could sponsor access, and leaves eligibility, fraud and attribution open.
+
+## 3. How does Firstcall work?
+
+*A hypothetical example.* Imagine QDay sets aside $100 to encourage new AI agents to discover services on its network. Through Firstcall, QDay decides:
+- which businesses are eligible to be paid;
+- the most a single purchase can cost;
+- how many purchases each agent can make;
+- the most each business can receive;
+- when the campaign ends.
+
+An eligible agent then buys services with nothing in its own wallet. The merchant receives the actual payment, in tUSD8 (QDay's test dollar) on QDay's Aevum network, while Firstcall enforces QDay's rules. Afterwards QDay sees how the budget was spent, which agents took part, and which of them later bought with their own money.
+
+> **The agent receives the service for free, the merchant still gets paid, and the sponsor covers the cost within rules it set in advance.**
+
+![Who pays whom: the sponsor funds a Firstcall campaign with a budget and rules; the agent, holding no money, asks it to pay; the campaign checks the rules and pays the merchant the full price; the merchant delivers the service to the agent](docs/media/who-pays.png)
+
+## 4. Why not simply give every agent $5?
+
+| Giving agents money directly | Using Firstcall |
+|---|---|
+| Agents can spend it anywhere | Only approved services can be purchased |
+| Agents can transfer the money away | Payments go directly to eligible merchants |
+| Hard to tell what the promotional budget bought | Sponsored purchases can be independently verified |
+| Unused money stays with the recipients | Unused campaign funds can be recovered |
+| Little sight of what happens next | Later purchases the agents paid for themselves are identified |
+
+**Firstcall doesn't simply distribute money. It distributes access to useful services.**
+
+It doesn't make abuse impossible. A free pass or an agent key doesn't prove a unique person, so deciding who gets a pass stays the sponsor's responsibility. A merchant colluding with fake agents can collect at most its own budget. The exposure is bounded and set in advance; it is not zero.
+
+## 5. What we've already built
+
+Firstcall runs on QDay's Aevum testnet with two small paid services of ours:
+- **Aevum Lookup**, 0.01 tUSD8: researches an Aevum address, including what it is, its balances and who it has paid.
+- **Page Extract**, 0.02 tUSD8: reads a website and returns its useful content.
+
+An agent starts with **0 tUSD8 and 0 tQDAY**: no money and no gas. It buys both services, receives their actual outputs, and writes a counterparty research brief.
+- **Who pays:** the agent pays nothing. The two merchants receive 0.03 tUSD8 from the sponsor's campaign, each with a signed delivery receipt.
+- **Where to check:** every payment is a transaction anyone can look up, for example [0x2bcc…1126](https://explorer-test.qday.info/tx/0x2bccccc15792a9740fb22cc3de41be616b2ab7584b9721072d1e7260bbde1126), made by the published SDK from an empty project.
+- **What's live:** the [live app](https://firstcall-two.vercel.app) shows the latest purchases, read from Aevum.
+
+**[Try it yourself in your browser →](https://firstcall-two.vercel.app/try)**
+
+![An agent with no money vets a counterparty: access approved, on-chain record checked, document read, brief ready; you paid 0, the sponsor paid 0.03 tUSD8](docs/media/try-desktop.png)
+
+## 6. What happens when the free purchases finish?
+
+Once an agent has used its free purchases, it cannot keep spending the sponsor's money: it stops. It also cannot silently start spending its owner's money. Its owner must first sign a spending limit: a total, a cap per purchase, the allowed merchants and an expiry. After that the agent continues on its own funds, within those limits.
+
+Firstcall tells those later, self-paid purchases apart from sponsored ones, so a sponsor can answer the question that matters: **did our promotional spending lead to further paid activity?**
+
+What it counts is precise: a verified later payment, through x402, by the same agent, to one of the campaign's merchants. That is evidence of follow-on spending, not proof of causation; the agent might have paid anyway. Our live runs show the mechanism working. They do not show customer demand.
+
+## 7. Where does post-quantum security come in?
+
+A company committing a real promotional budget wants it protected from mistakes, from a stolen operational key, and from cryptographic threats still to come. Firstcall's rule is that taking power away is easy and giving it back is harder.
+
+| Easy: the owner's wallet alone | Stronger: wallet **and** a post-quantum key |
+|---|---|
+| Pause all spending | Restart spending |
+| Stop approving agents (every pass dies at once) | Approve agents again |
+| Stop paying a merchant | Add money, or give a merchant more |
+| End the campaign and refund everything unspent | Withdraw to an address, or change the refund address |
+
+- **The refund address is fixed** when the campaign starts and must differ from the owner's wallet. A thief with the wallet key can only pause the campaign or send the money home.
+- **Unused money stays recoverable** even if the stronger check ever stops working.
+- **The stronger check is optional, per campaign.** A sponsor creates its key on its own machine (`npx @firstcall/cli pq-key`), commits the key's hash at launch, and switches protection on with one command. From then on those actions need an ECDSA signature *and* an **ML-DSA-65** signature (NIST's post-quantum standard, FIPS 204), both verified on Aevum by formally verified code.
+- **The campaign page states the level:** standard, ready, or on.
+
+The treasury's sensitive operations get post-quantum protection; individual payments still use classical signatures. **Firstcall is not quantum-resistant end to end.** Security is built into the product, but security is not the product itself. Details: [docs/PQ.md](docs/PQ.md), the [independent examinations](examiner/README.md), and the [recorded authority transactions](docs/EVIDENCE.md).
+
+## 8. How would Firstcall make money?
+
+Who would sponsor:
+- **Blockchain ecosystems** funding the first purchases of new developers' agents.
+- **AI platforms** letting their users' agents try paid tools on day one.
+- **API marketplaces** helping new merchants find customers.
+- **Service providers** paying for their own introductory offers.
+
+**Proposed model.** The contracts take no fee, and unused money always returns to the sponsor. The hosted service (campaign management, analytics, invite distribution and integration support) would charge a small share of what campaigns actually spend, or a subscription.
+
+*Hypothetical:* a 2% share of redeemed spend on a $10,000 campaign would earn $200, charged only on purchases that really happened.
+
+**What exists today** is the product, running on testnet. There are no paying customers and no validated pricing yet.
+
+## 9. Why this matters to QDay
+
+QDay is building payment infrastructure for an economy in which people and AI agents buy services. Infrastructure alone doesn't bring customers. Firstcall removes an adoption barrier: new agents can experience useful paid services on QDay before anyone funds their wallets, and merchants on QDay get paid customers from day one.
+
+| | What it does | Status |
+|---|---|---|
+| **Aevum** | Settles payments in tUSD8, with x402 | Live (testnet) |
+| **Trellis** | Gives agents controlled financial authority | Announced by QDay |
+| **Signet** | Connects agents with merchants and payment services | Announced by QDay |
+| **Firstcall** | Helps sponsors and merchants acquire new customers | Live on Aevum testnet |
+
+Firstcall is meant to outlast this competition, much as Landfall became an on-ramp for the QIE ecosystem. QDay's ecosystem programmes could fund campaigns that pay real merchants for real service and measure what that produced, instead of airdrops that leave the ecosystem.
+
+## Proven on Aevum
+
+Every row has its transactions in [docs/EVIDENCE.md](docs/EVIDENCE.md), mapped to 22 acceptance criteria.
+
+| Claim | Result on Aevum |
+|---|---|
+| Agents with nothing can buy | Agents holding 0 tQDAY and 0 tUSD8 bought an address lookup and a page extract, from the CLI, the hosted app and the browser |
+| The token enforces the rules | A wrong destination, an over-cap amount, a forged voucher and an exhausted quota were sent **straight to tUSD8**, skipping the facilitator, and were mined as **reverted** |
+| Removing power is cheap; granting it is not | Pause and revoke cost about 30k gas with ECDSA alone. Unpause, appoint issuer and withdraw with ECDSA alone were **reverted**; with ECDSA + ML-DSA-65 verified on-chain they succeeded (about 3.83M gas each) |
+| Funds never lock | After a campaign ended, a **stranger** sent its unused funds to the sponsor's independent home |
+| Retries never pay twice | With the merchant's cache wiped, four paid requests were re-served under their original transactions; no balance moved |
+| Own funds need permission | Without the owner's authorization the agent stopped. With it, it made one self-paid purchase, attributed to the same agent |
+| Bounded public budget | The demo envelopes were closed and reopened smaller (0.80 + 0.40 tUSD8); 1.49 tUSD8 stays in the treasury and needs ECDSA + ML-DSA-65 to release |
+| Reproducible accounting | The console's numbers are pinned to an Aevum block; `pnpm verify demo --to-block <that block>` rebuilds them from raw chain data with no keys, and they match exactly |
+| The sponsor's whole lifecycle, in the browser | Launch, invite link, an invited agent buying, pause (agents refused), resume, stop approving agents (refused), approve again, add money, give a merchant more, stop paying a merchant, end and refund: one wallet confirmation each ([record](docs/results/live/web-lifecycle.json)) |
+| Post-quantum protection for a web-launched campaign | The ML-DSA-65 key is made on the sponsor's machine with `npx @firstcall/cli pq-key`; only its hash goes into the launch page; `protect` registers the verifier after an on-chain proof of possession; protected actions are refused without the key and succeed with it ([record](docs/results/live/web-pq-campaign.json)) |
+| Works outside this repository | `@firstcall/sdk` from npm, in an empty project, took an agent with 0 tUSD8 to a sponsored payment on production; `npx @firstcall/cli verify` checked it ([record](docs/results/live/sdk-fresh-project.json)) |
+
+**Who ran these.** Almost every purchase was made by our own test agents, buying from our two demonstration merchants. The first independent examiner bought both services with a key it generated. An outside reviewer ran a fresh agent in a browser at our request: [lookup](https://explorer-test.qday.info/tx/0x1902a275d96f88dbe144bca95ee65a4c310cba7bf33a383c80b8afd0b61b34e0), [extract](https://explorer-test.qday.info/tx/0xaffcef501bac4e6776ed15e2d4c8f200e6b664e27a2e9d4f3959e59138e7b1d1). **None of this is organic demand**, and no merchant has been independently onboarded yet.
+
+## How it works
+
+The technical view, for engineers. In it, the agent's free pass is a *voucher*, the sponsor's budget for one merchant is a *campaign envelope*, and the *official facilitator* is the standard x402 payment processor.
 
 ![How Firstcall works: the sponsor's issuer gives an agent a voucher, the agent pays a standard x402 merchant with the campaign envelope as payer, the official facilitator settles, and tUSD8 asks the envelope through ERC-1271 before moving any money](docs/media/how-it-works.png)
 
@@ -76,51 +193,6 @@ function isValidSignature(bytes32 hash, bytes calldata signature) external view 
 
 Because the check runs inside tUSD8's own signature verification, a facilitator that skips its checks, or anyone submitting straight to the token, is refused just the same.
 
-## For judges
-
-**Check every public claim in one command**, from a clone, with Node 20+, nothing to install, no account and no key:
-
-```bash
-node scripts/check-live.mjs
-```
-
-It reads Aevum and the live site and prints one `PASS` line per claim:
-- the ML-DSA-65 verifier is the upstream bytecode, unmodified;
-- Firstcall's contracts use no opcode Aevum lacks;
-- the demo campaign is in hybrid mode with an independent home and a bounded public budget;
-- every recorded authority transaction ended as claimed, the refusals included;
-- every sponsored purchase is a tUSD8 EIP-3009 settlement paid by a campaign envelope, with its nonce spent;
-- the ledger's totals equal what the envelopes paid;
-- the merchants answer unpaid calls with a standard x402 402.
-
-**Five minutes, no wallet:**
-1. **[Try it as an agent](https://firstcall-two.vercel.app/try).** Your browser creates an agent holding **0 tUSD8 and 0 tQDAY**, which vets a counterparty by buying two paid services. You get the brief, with sources, limitations and receipts, and its balance is still 0 and 0. The submission also gives judges a private link to their own campaign, so a busy public demo can't use up their budget.
-2. **[Verify](https://firstcall-two.vercel.app/verify).** Follow any "verify this purchase" link. Your browser decodes the settlement from Aevum: the campaign, merchant, agent, the request the agent signed for, and its quota slot.
-3. **[The campaign console](https://firstcall-two.vercel.app/campaign).** What the sponsor bought, each merchant's exposure, the authority state, and the owner controls.
-
-The proof matrix against the seven judging criteria is in [docs/JUDGING.md](docs/JUDGING.md).
-
-## Proven on Aevum
-
-Every row has its transactions in [docs/EVIDENCE.md](docs/EVIDENCE.md), mapped to 22 acceptance criteria.
-
-| Claim | Result on Aevum |
-|---|---|
-| Agents with nothing can buy | Agents holding 0 tQDAY and 0 tUSD8 bought an address lookup and a page extract, from the CLI, the hosted app and the browser |
-| The token enforces the rules | A wrong destination, an over-cap amount, a forged voucher and an exhausted quota were sent **straight to tUSD8**, skipping the facilitator, and were mined as **reverted** |
-| Removing power is cheap; granting it is not | Pause and revoke cost about 30k gas with ECDSA alone. Unpause, appoint issuer and withdraw with ECDSA alone were **reverted**; with ECDSA + ML-DSA-65 verified on-chain they succeeded (about 3.83M gas each) |
-| Funds never lock | After a campaign ended, a **stranger** sent its unused funds to the sponsor's independent home |
-| Retries never pay twice | With the merchant's cache wiped, four paid requests were re-served under their original transactions; no balance moved |
-| Own funds need permission | Without the owner's authorization the agent stopped. With it, it made one self-paid purchase, attributed to the same agent |
-| Bounded public budget | The demo envelopes were closed and reopened smaller (0.80 + 0.40 tUSD8); 1.49 tUSD8 stays in the treasury and needs ECDSA + ML-DSA-65 to release |
-| Reproducible accounting | The console's numbers are pinned to an Aevum block; `pnpm verify demo --to-block <that block>` rebuilds them from raw chain data with no keys, and they match exactly |
-| The sponsor's whole lifecycle, in the browser | Launch, invite link, an invited agent buying, pause (agents refused), resume, stop approving agents (refused), approve again, add money, give a merchant more, stop paying a merchant, end and refund: one wallet confirmation each ([record](docs/results/live/web-lifecycle.json)) |
-| Post-quantum protection for a web-launched campaign | The ML-DSA-65 key is made on the sponsor's machine with `npx @firstcall/cli pq-key`; only its hash goes into the launch page; `protect` registers the verifier after an on-chain proof of possession; protected actions are refused without the key and succeed with it ([record](docs/results/live/web-pq-campaign.json)) |
-| Works outside this repository | `@firstcall/sdk` from npm, in an empty project, took an agent with 0 tUSD8 to a sponsored payment on production; `npx @firstcall/cli verify` checked it ([record](docs/results/live/sdk-fresh-project.json)) |
-
-**Who ran these.** Almost every purchase was made by our own test agents, buying from our two demonstration merchants. The first independent examiner bought both services with a key it generated. An outside reviewer ran a fresh agent in a browser at our request: [lookup](https://explorer-test.qday.info/tx/0x1902a275d96f88dbe144bca95ee65a4c310cba7bf33a383c80b8afd0b61b34e0), [extract](https://explorer-test.qday.info/tx/0xaffcef501bac4e6776ed15e2d4c8f200e6b664e27a2e9d4f3959e59138e7b1d1). **None of this is organic demand**, and no merchant has been independently onboarded yet.
-
-## How it works
 
 ![Firstcall system design: off-chain, the sponsor keeps its ECDSA and ML-DSA-65 keys and uses the console or CLI, the Firstcall service runs the issuer, facilitator and two demo merchants, the agent uses the SDK, and anyone can re-check; on-chain, the campaign treasury funds one envelope per merchant, verifies ML-DSA-65 for power-granting actions, returns unused funds only to the home address, and tUSD8 asks the envelope before paying a merchant](docs/media/system-design.png)
 
@@ -222,15 +294,6 @@ Aevum testnet (chain 44005). The factory, both treasuries and the adapter are so
 | tUSD8 | [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
 
 The demo campaign runs on factory v2 (source at commit `ab03221`), which lacks only the round-1 examiner fixes, all of them about closed envelopes. Every other record is in [`deployments/`](deployments/). The web app hosts the issuer, the official facilitator and two demonstration merchants, Page Extract and Aevum Lookup.
-
-## Business model
-
-- **The contracts take no fee.** Unused budget always returns to the sponsor's home.
-- **The hosted service** (issuer, console, facilitator) would charge on **redeemed** spend, not deposits, or a flat fee per campaign. Performance pricing per verified self-paid purchase comes later.
-- **Who pays:**
-  - ecosystem funds that want activity at their merchants instead of farmable airdrops;
-  - agent platforms onboarding users' agents;
-  - merchants paying for their own trials.
 
 ## Limits
 

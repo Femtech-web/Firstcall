@@ -125,6 +125,17 @@ The console's numbers are pinned to the explorer block they were read at (`atBlo
 - 2 verified self-paid purchases;
 - 2.66 tUSD8 unused.
 
+### Keeping the judges' link private
+
+The replacement judges' invite is stored only in `deployments/invites/` (git-ignored) and is shared outside the repository. On 10 December it was searched for, by its invite code and signature, in:
+- every commit in the git history;
+- every non-ignored file;
+- the web build output;
+- the published npm packages;
+- the production HTML and all 19 JavaScript files it loads.
+
+It was in none of them. The deploy script now also leaves `deployments/invites/` out of what it uploads.
+
 ## Who made these purchases
 
 | Source | What it is | Purchases |

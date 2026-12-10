@@ -220,6 +220,12 @@ export default function CampaignConsole() {
   const everFunded = spent + unassigned + withMerchants;
   const used = everFunded > 0n ? Number((spent * 1000n) / everFunded) / 10 : 0;
   const openEnvelopes = l?.envelopes.filter((e) => !e.closed) ?? [];
+  const pqReady = Boolean(l && l.state.pqKeyHash !== `0x${"0".repeat(64)}`);
+  const protection = hybrid
+    ? { label: "Post-quantum protection: on", style: "bg-amber-dim text-amber", text: "Adding money, restarting, approving agents again and withdrawing need the owner's wallet and its ML-DSA-65 (post-quantum) key, both checked on Aevum. Stopping things needs only the wallet." }
+    : pqReady
+      ? { label: "Post-quantum protection: ready, not on", style: "bg-panel-2 text-muted", text: "A post-quantum key was committed at launch but is not switched on yet. Until it is, the owner's wallet alone controls every action. Switching it on takes one command, shown to the owner below." }
+      : { label: "Standard protection", style: "bg-panel-2 text-muted", text: "The owner's wallet controls every action. Unused money can still only go to the fixed refund address. Post-quantum protection can only be chosen at launch." };
   const cli = (action: string) => `FIRSTCALL_OWNER_KEY=… FIRSTCALL_PQ_SEED_FILE=owner.pq npx @firstcall/cli manage ${treasury} ${action}`;
 
   async function run(label: string, confirmText: string | null, action: (w: Wallet) => Promise<Hex>) {
@@ -288,15 +294,12 @@ export default function CampaignConsole() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Campaign</h1>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusColor}`}>{status}</span>
-        {hybrid && (
-          <span className="rounded-full bg-amber-dim px-2.5 py-0.5 text-xs text-amber" title="Actions that add money or restore power also need the owner's ML-DSA-65 (post-quantum) signature, verified on Aevum.">
-            Post-quantum protected
-          </span>
-        )}
+        {l && <span className={`rounded-full px-2.5 py-0.5 text-xs ${protection.style}`}>{protection.label}</span>}
       </div>
       <p className="mt-1 text-sm text-muted">
         <Addr a={treasury} /> {l && <>· ends {new Date(l.state.end * 1000).toUTCString().replace(" GMT", " UTC")}</>}
       </p>
+      {l && <p className="mt-1 max-w-3xl text-xs text-faint">{protection.text}</p>}
       {loadState === "indexing" && (
         <p className="mt-4 rounded-lg border border-line bg-panel p-3 text-sm text-muted">Reading this campaign from Aevum for the first time. This takes a few seconds…</p>
       )}

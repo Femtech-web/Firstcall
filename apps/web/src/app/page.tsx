@@ -1,197 +1,316 @@
 import Link from "next/link";
-import authority from "../../../../docs/results/live/demo-authority.json";
-import { short, txLink } from "@/lib/format";
 import { LiveStats } from "./LiveStats";
 
-const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Femtech-web/firstcall";
+const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Femtech-web/Firstcall";
 
-const journey = [
-  {
-    title: "A sponsor sets a budget",
-    body: "An ecosystem fund, an agent platform or a merchant puts tUSD8 into a campaign. It picks the merchants, a price limit, how many free calls each agent gets, and an end date.",
-  },
-  {
-    title: "A new agent gets a pass",
-    body: "The agent holds no tokens and no gas. Through the sponsor's invite link it gets a free access pass. Issuing one costs nothing.",
-  },
-  {
-    title: "The merchant is paid in stablecoin",
-    body: "The agent calls a normal pay-per-call (x402) service. The campaign pays the merchant its full price in tUSD8, on Aevum. The merchant changes nothing.",
-  },
-  {
-    title: "The sponsor sees what it bought",
-    body: "Every paid call, every new agent, and every agent that later pays for itself, rebuilt from the chain. Unused money goes back to the sponsor.",
-  },
+const rules = [
+  "Which businesses can be paid",
+  "The most a single purchase can cost",
+  "How many free purchases each agent gets",
+  "The most each business can receive",
+  "When the campaign ends",
 ];
 
-const control = [
-  ["Money goes only where you said", "Each merchant has its own budget. The token itself refuses any payment to anyone else, over the price limit, or past an agent's free calls."],
-  ["Stopping is instant", "Pause all spending, stop approving agents, or stop paying a merchant with one wallet confirmation."],
-  ["Unused money comes back", "End the campaign whenever you like; everything unspent goes to your refund address. After the end date anyone can trigger it, so nothing is ever stuck."],
-  ["A stolen key can't drain it", "Your refund address is fixed and differs from your wallet. A thief with your wallet key can only pause the campaign or refund you."],
+const compare: [string, string][] = [
+  ["Agents can spend it anywhere", "Only the approved services can be bought"],
+  ["Agents can send the money away", "Payments go straight to the approved businesses"],
+  ["Hard to tell what the budget bought", "Every sponsored purchase can be checked independently"],
+  ["Unused money stays with the recipients", "Unused money comes back to the sponsor"],
+  ["Little sight of what happens next", "Later purchases agents paid for themselves are identified"],
 ];
 
-const qday = [
-  ["Real tUSD8 payments to Aevum merchants", "Sponsored calls settle on Aevum at full price, so merchants earn from day one instead of giving trials away."],
-  ["Agents that start with nothing", "A new agent transacts on Aevum before it has bought a token or found gas."],
-  ["Incentives you can measure", "Grant money becomes paid service at the merchants QDay wants to grow, with every result on-chain, instead of airdrops that leave."],
+const easy = ["Pause all spending", "Stop approving new agents", "Stop paying a particular business", "End the campaign and get the rest back"];
+const strong = ["Restart spending", "Approve agents again", "Add money or give a business more", "Withdraw money to an address"];
+
+const customers = [
+  ["Blockchain ecosystems", "fund the first purchases new agents make at the services they want to grow."],
+  ["AI platforms", "let their users' agents try paid tools from day one."],
+  ["API marketplaces", "help new merchants find their first customers."],
+  ["Service providers", "pay for their own introductory offers."],
 ];
 
-const challenge = [
-  ["Run one command", "node scripts/check-live.mjs reads Aevum and this site and checks every public claim. No key, nothing to install.", `${REPO}#for-judges`],
-  ["Check any payment", "The Verify page decodes a settlement straight from Aevum in your browser.", "/verify"],
-  ["Rebuild the books", "pnpm verify rebuilds a campaign's accounting from raw chain data, pinned to the block the console shows.", `${REPO}#run-it-from-source`],
-  ["Read the attacks", "Two independent examiners tried to break it. Both reports, every finding and every fix are public.", `${REPO}/tree/main/examiner`],
+const stack = [
+  ["Aevum", "Settles payments in tUSD8.", "live today"],
+  ["Trellis", "Gives agents controlled spending authority.", "announced"],
+  ["Signet", "Connects agents with merchants and payment services.", "announced"],
+  ["Firstcall", "Helps sponsors and merchants win new customers.", "live on testnet"],
 ];
 
-const compare = [
-  ["", "Send tokens to each agent", "Free tier with API keys", "Firstcall campaign"],
-  ["Where the money can go", "Anywhere; it is the agent's", "Only that merchant", "Only the merchants you chose"],
-  ["Work for the merchant", "None", "Sign-up, keys and quotas", "None: standard x402"],
-  ["Cost before any purchase", "One transfer per agent", "Building the free tier", "One campaign transaction; passes are free"],
-  ["Most you can lose", "Everything sent", "The merchant's serving cost", "Each merchant's budget"],
-  ["Unused money", "Stays with the agents", "Not applicable", "Returns to your refund address"],
-  ["What you can measure", "Transfers out", "The merchant's own logs", "Paid calls, new agents, later self-paid purchases"],
-];
+function Section({ id, kicker, title, children }: { id?: string; kicker: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-24 border-t border-line py-16 sm:py-20">
+      <p className="label">{kicker}</p>
+      <h2 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <div className="mt-8">{children}</div>
+    </section>
+  );
+}
+
+/** Who pays whom: the sponsor's campaign pays the merchant; the agent gets the service and pays nothing. */
+function Flow() {
+  const box = "rounded-xl border px-4 py-3 text-center";
+  return (
+    <figure aria-label="The sponsor funds a campaign, the campaign pays the merchant, and the merchant serves the agent">
+      <svg viewBox="0 0 900 290" className="hidden w-full md:block" role="img">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#9aa1b5" />
+          </marker>
+        </defs>
+        {[
+          [20, 40, "Sponsor", "sets the budget and rules"],
+          [340, 40, "Firstcall campaign", "enforces the rules, pays"],
+          [660, 40, "Merchant", "a paid service"],
+          [340, 200, "Agent", "holds no money"],
+        ].map(([x, y, t, s]) => (
+          <g key={String(t)}>
+            <rect x={Number(x)} y={Number(y)} width="220" height="70" rx="12" fill={t === "Firstcall campaign" ? "#f6b24e22" : "#12141b"} stroke={t === "Firstcall campaign" ? "#f6b24e" : "#252a37"} />
+            <text x={Number(x) + 110} y={Number(y) + 32} textAnchor="middle" fill="#e9eaf0" fontSize="18" fontWeight="600">{t}</text>
+            <text x={Number(x) + 110} y={Number(y) + 54} textAnchor="middle" fill="#9aa1b5" fontSize="14">{s}</text>
+          </g>
+        ))}
+        <line x1="242" y1="75" x2="336" y2="75" stroke="#9aa1b5" strokeWidth="1.5" markerEnd="url(#arrow)" />
+        <text x="289" y="64" textAnchor="middle" fill="#9aa1b5" fontSize="13">funds it</text>
+        <line x1="562" y1="75" x2="656" y2="75" stroke="#f6b24e" strokeWidth="2" markerEnd="url(#arrow)" />
+        <text x="609" y="64" textAnchor="middle" fill="#f6b24e" fontSize="13">full price</text>
+        <line x1="450" y1="196" x2="450" y2="114" stroke="#9aa1b5" strokeWidth="1.5" markerEnd="url(#arrow)" />
+        <text x="462" y="160" fill="#9aa1b5" fontSize="13">“pay for me”</text>
+        <path d="M770 112 L770 235 L566 235" fill="none" stroke="#5bd6a1" strokeWidth="2" markerEnd="url(#arrow)" />
+        <text x="680" y="226" textAnchor="middle" fill="#5bd6a1" fontSize="13">the service, free</text>
+      </svg>
+      <ol className="grid gap-2 text-sm md:hidden">
+        <li className={`${box} border-line`}><b>Sponsor</b> sets a budget and rules, and funds the campaign.</li>
+        <li className={`${box} border-line`}><b>Agent</b> (holding no money) asks a service for something.</li>
+        <li className={`${box} border-amber/60 bg-amber-dim`}><b>Firstcall campaign</b> checks the rules and pays the merchant the full price.</li>
+        <li className={`${box} border-ok/40`}><b>Merchant</b> is paid and delivers. The agent paid nothing.</li>
+      </ol>
+    </figure>
+  );
+}
 
 export default function Home() {
-  const rows = authority.rows.filter((r) => r.tx);
-
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="pt-14 pb-12 sm:pt-24">
-        <p className="label mb-4">Customer acquisition for agent commerce on QDay</p>
+      {/* 1. The first call is on us. */}
+      <section className="pt-14 pb-16 sm:pt-24 sm:pb-20">
+        <p className="label mb-4">Customer acquisition for the agent economy</p>
         <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
           The first call is <span className="text-amber">on us</span>.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          AI agents pay for services per call, so there is no sign-up and no free trial, and a new agent can&apos;t try anything until it holds
-          tokens. Firstcall lets a sponsor pay for new agents&apos; first calls at the merchants it chooses, with spending rules the token itself
-          enforces, and shows exactly what that money bought.
+          A new restaurant with great food sponsors a few meals, so people can taste it and come back as paying customers. Firstcall does
+          the same for AI agents and the paid services they use: a sponsor pays for an agent&apos;s first purchases, the business is paid in full,
+          and the sponsor&apos;s rules decide exactly where the money can go.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/sponsor" className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">
-            Launch a campaign
-          </Link>
-          <Link href="/try" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">
-            Try it as an agent
-          </Link>
+          <Link href="/try" className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">Try it as an agent</Link>
+          <Link href="/sponsor" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">Launch a campaign</Link>
+          <Link href="/developers" className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium hover:bg-panel">Install the SDK</Link>
         </div>
       </section>
 
-      <section>
-        <h2 className="text-2xl font-semibold tracking-tight">How an agent with nothing becomes a customer</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {journey.map((s, i) => (
-            <div key={s.title} className="card p-5">
-              <div className="hash text-amber">0{i + 1}</div>
-              <div className="mt-2 font-medium">{s.title}</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+      {/* 2. Good services need their first customers. */}
+      <Section kicker="The problem" title="Good services need their first customers.">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="card p-6">
+            <div className="font-medium">An agent with work to do, and no money</div>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Picture an AI agent that researches businesses for its owner. To do the job it has to buy things: company data, a summary of a
+              website, a record of on-chain activity. Each service charges per request. But the agent&apos;s wallet is empty, and its owner
+              isn&apos;t yet sure those services are worth paying for.
+            </p>
+          </div>
+          <div className="card p-6">
+            <div className="font-medium">Businesses that need customers</div>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Meanwhile the services that agent needs are looking for customers. Online, free trials, discounts and promotional credits solve
+              this. But pay-per-request services for agents have no sign-up and no account, so the usual free trial has nowhere to live.
+            </p>
+          </div>
+        </div>
+        <div className="mt-6 rounded-xl border border-line p-5 text-sm leading-relaxed text-muted">
+          <span className="text-text">What builders report.</span> In the x402 project, the open standard for agents paying per request,
+          one operator offered free trial calls keyed to wallet signatures: of 3,248 trial wallets, 78% never came back and 3 went on to pay
+          (<a className="text-amber hover:underline" href="https://github.com/x402-foundation/x402/issues/4254">x402 #4254</a>). Another
+          discussion asks how a third party could sponsor access safely (<a className="text-amber hover:underline" href="https://github.com/x402-foundation/x402/issues/4548">#4548</a>).
+          These are one operator&apos;s figures and an open design question, not ecosystem-wide statistics, but they show the trial problem
+          is real and unsolved.
+        </div>
+      </Section>
+
+      {/* 3. Sponsor access, not wallets. */}
+      <Section id="how" kicker="How it works" title="Sponsor access, not wallets.">
+        <div className="grid gap-10 lg:grid-cols-5">
+          <div className="lg:col-span-2">
+            <p className="text-sm leading-relaxed text-muted">
+              <span className="rounded bg-panel-2 px-1.5 py-0.5 text-xs text-faint">Hypothetical</span> Imagine QDay sets aside $100 to help new
+              AI agents discover services on its network. With Firstcall it decides:
+            </p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {rules.map((r) => (
+                <li key={r} className="flex gap-2"><span className="text-amber">→</span>{r}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              An eligible agent then buys services with nothing in its own wallet. Afterwards QDay sees how the budget was spent, which agents
+              took part, and which of them later paid for themselves.
+            </p>
+          </div>
+          <div className="lg:col-span-3">
+            <Flow />
+            <p className="mt-5 rounded-xl border border-amber/40 bg-amber-dim p-4 text-sm font-medium leading-relaxed">
+              The agent gets the service for free, the merchant still gets paid, and the sponsor covers the cost within rules it set in advance.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="mt-16 text-2xl font-semibold tracking-tight">Why not simply give every agent $5?</h3>
+        <div className="mt-6 overflow-hidden rounded-xl border border-line">
+          <div className="grid grid-cols-2 bg-panel text-sm font-medium">
+            <div className="px-4 py-3 text-faint">Giving agents money directly</div>
+            <div className="px-4 py-3 text-amber">Using Firstcall</div>
+          </div>
+          {compare.map(([a, b]) => (
+            <div key={a} className="grid grid-cols-2 border-t border-line text-sm">
+              <div className="px-4 py-3 text-muted">{a}</div>
+              <div className="px-4 py-3">{b}</div>
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Running now on Aevum testnet</h2>
-        <LiveStats />
-        <p className="mt-3 text-xs leading-relaxed text-faint">
-          These are mostly our own test agents buying from our two demonstration merchants, plus two independent examiners and one invited
-          reviewer: evidence that it works, not evidence of demand. Any purchase can be checked on the{" "}
-          <Link href="/verify" className="text-amber hover:underline">Verify</Link> page.
+        <p className="mt-5 text-lg font-medium">Firstcall doesn&apos;t simply distribute money. It distributes access to useful services.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted">
+          It doesn&apos;t make abuse impossible. Deciding who gets a free pass stays the sponsor&apos;s responsibility, and a business that colludes
+          with fake agents can collect at most its own budget, so the most anything can cost is fixed in advance.
         </p>
-      </section>
+      </Section>
 
-      <section className="mt-16 grid gap-10 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">The sponsor stays in control</h2>
-          <dl className="mt-5 divide-y divide-line border-y border-line">
-            {control.map(([k, v]) => (
-              <div key={k} className="py-3 text-sm">
-                <dt className="font-medium">{k}</dt>
-                <dd className="mt-1 text-muted">{v}</dd>
-              </div>
-            ))}
-          </dl>
+      {/* 4. See it happen on Aevum. */}
+      <Section kicker="Live on QDay Aevum testnet" title="See it happen on Aevum.">
+        <div className="grid gap-6 lg:grid-cols-5">
+          <div className="lg:col-span-2">
+            <p className="text-sm leading-relaxed text-muted">We run two small paid services to show the whole thing working:</p>
+            <dl className="mt-4 space-y-3 text-sm">
+              <div className="card p-4"><dt className="font-medium">Aevum Lookup <span className="text-faint">· 0.01 tUSD8</span></dt><dd className="mt-1 text-muted">Researches an address on Aevum: what it is, its balances, who it has paid.</dd></div>
+              <div className="card p-4"><dt className="font-medium">Page Extract <span className="text-faint">· 0.02 tUSD8</span></dt><dd className="mt-1 text-muted">Reads a website and returns its useful content.</dd></div>
+            </dl>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              Our test agent starts with <b className="text-text">0 tUSD8 and 0 tQDAY</b> (no money and no gas), buys both, and writes a
+              counterparty research brief. It pays nothing; the two businesses receive 0.03 tUSD8 from the sponsor, with a signed receipt
+              for each delivery.
+            </p>
+            <Link href="/try" className="mt-5 inline-block rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">Run it yourself, in your browser</Link>
+          </div>
+          <div className="lg:col-span-3">
+            <LiveStats />
+          </div>
         </div>
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">Why it matters for QDay</h2>
-          <dl className="mt-5 divide-y divide-line border-y border-line">
-            {qday.map(([k, v]) => (
-              <div key={k} className="py-3 text-sm">
-                <dt className="font-medium">{k}</dt>
-                <dd className="mt-1 text-muted">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+        <p className="mt-4 text-xs leading-relaxed text-faint">
+          tUSD8 is QDay&apos;s test dollar stablecoin. These purchases come mostly from our own test agents buying from our two demonstration
+          services, plus two independent examiners and one invited reviewer: proof that it works, not proof of demand.
+        </p>
+      </Section>
 
-      <section className="mt-20 grid gap-10 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">What post-quantum protects</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            The money. Taking power away needs only the owner&apos;s normal wallet key, so a sponsor can always stop a campaign. Adding money,
-            restarting a paused campaign, approving agents again or withdrawing also needs an ML-DSA-65 signature (a post-quantum algorithm
-            standardised as FIPS 204), checked on Aevum by formally verified code. Payments themselves use ordinary signatures; Firstcall is
-            not quantum-resistant end to end.
+      {/* 5. From first purchase to paying customer. */}
+      <Section kicker="After the free purchases" title="From first purchase to paying customer.">
+        <ol className="grid gap-4 md:grid-cols-3">
+          <li className="card p-5"><div className="hash text-amber">1</div><div className="mt-2 font-medium">The free purchases run out</div><p className="mt-2 text-sm text-muted">The agent cannot keep spending the sponsor&apos;s money. It stops.</p></li>
+          <li className="card p-5"><div className="hash text-amber">2</div><div className="mt-2 font-medium">The owner decides</div><p className="mt-2 text-sm text-muted">If the services were worth it, the owner signs a spending limit and the agent continues with its own money. Without that signature it can never silently spend its owner&apos;s funds.</p></li>
+          <li className="card p-5"><div className="hash text-amber">3</div><div className="mt-2 font-medium">The sponsor sees it</div><p className="mt-2 text-sm text-muted">Firstcall shows which agents later paid the same businesses themselves, kept apart from the sponsored purchases.</p></li>
+        </ol>
+        <p className="mt-6 text-lg font-medium">Did our promotional spending lead to further paid activity?</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted">
+          That is the question Firstcall lets a sponsor answer with evidence. It counts verified later payments by the same agents; it does
+          not prove they would not have paid anyway, and our demonstration shows the mechanism works, not that customers want it.
+        </p>
+      </Section>
+
+      {/* 6. Your campaign. Your rules. */}
+      <Section kicker="Control and security" title="Your campaign. Your rules.">
+        <p className="max-w-3xl text-sm leading-relaxed text-muted">
+          A company putting real money into a promotion wants it safe from mistakes, from a stolen key, and from threats that are still to
+          come. Firstcall follows one principle: taking power away is easy, giving power back is deliberately harder.
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="card p-5">
+            <div className="font-medium text-ok">Easy: one wallet confirmation</div>
+            <ul className="mt-3 space-y-1.5 text-sm text-muted">{easy.map((x) => <li key={x}>· {x}</li>)}</ul>
+          </div>
+          <div className="card border-amber/40 p-5">
+            <div className="font-medium text-amber">Stronger: wallet plus a post-quantum key</div>
+            <ul className="mt-3 space-y-1.5 text-sm text-muted">{strong.map((x) => <li key={x}>· {x}</li>)}</ul>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-6 text-sm leading-relaxed text-muted md:grid-cols-2">
+          <p>
+            Unused money can only ever go to the sponsor&apos;s refund address, fixed when the campaign starts. So a stolen wallet key can only
+            pause the campaign or send the money home, and the money stays recoverable even if the stronger check ever stops working.
           </p>
-          <p className="mt-3 text-sm text-muted">Recorded on Aevum, each with its transaction:</p>
+          <p>
+            The stronger check is optional and is switched on per campaign. Once it is on, those actions also need an ML-DSA-65 signature
+            (a post-quantum standard, FIPS 204) next to the usual one, checked on Aevum. It protects the campaign&apos;s money and powers;
+            the individual payments still use ordinary signatures, so Firstcall is not quantum-resistant end to end.
+          </p>
         </div>
-        <ul className="space-y-2 self-end text-sm">
-          {rows.map((r) => (
-            <li key={r.tx} className="flex items-start justify-between gap-4 border-b border-line pb-2">
-              <span className={r.status === "success" ? "text-text" : "text-muted"}>
-                <span className={r.status === "success" ? "text-ok" : "text-bad"}>{r.status === "success" ? "✓" : "✕"}</span> {r.step}
-              </span>
-              <a className="hash shrink-0 text-faint hover:text-amber" href={txLink(r.tx!)}>
-                {short(r.tx!)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-20">
-        <h2 className="text-2xl font-semibold tracking-tight">Don&apos;t take our word for it</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {challenge.map(([title, body, href]) => (
-            <a key={title} href={href} className="card block p-5 hover:border-amber/50">
-              <div className="font-medium text-amber">{title}</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
-            </a>
-          ))}
+        <p className="mt-6 font-medium">Security is built into the product, but security is not the product itself.</p>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a className="text-amber hover:underline" href={`${REPO}#how-it-works`}>The architecture</a>
+          <a className="text-amber hover:underline" href={`${REPO}/tree/main/examiner`}>Two independent examinations</a>
+          <a className="text-amber hover:underline" href={`${REPO}/blob/main/docs/EVIDENCE.md`}>Every transaction, recorded</a>
         </div>
-      </section>
+      </Section>
 
-      <section id="compare" className="mt-20 scroll-mt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">Compared with the usual ways to get agents started</h2>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="bg-panel text-faint">
-              <tr>{compare[0].map((h, i) => <th key={i} className={`px-4 py-3 font-medium ${i === 3 ? "text-amber" : ""}`}>{h}</th>)}</tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {compare.slice(1).map((r) => (
-                <tr key={r[0]}>
-                  {r.map((c, i) => <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "font-medium" : i === 3 ? "text-text" : "text-muted"}`}>{c}</td>)}
-                </tr>
+      {/* 7. Built for the growing agent economy. */}
+      <Section kicker="Who it is for" title="Built for the growing agent economy.">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <ul className="space-y-3 text-sm">
+              {customers.map(([who, what]) => (
+                <li key={who}><span className="font-medium">{who}</span> <span className="text-muted">{what}</span></li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+            <p className="mt-6 text-sm leading-relaxed text-muted">
+              <span className="text-text">How Firstcall would earn.</span> The contracts take no fee and unused money always returns to the sponsor.
+              The hosted service (campaign management, analytics, integration support) would charge a small share of what a campaign actually
+              spends, or a subscription. This is a proposed model: there are no paying customers and no validated pricing yet.
+            </p>
+          </div>
+          <div>
+            <p className="text-sm leading-relaxed text-muted">
+              QDay is building payment rails for an economy where people and agents buy services. Rails alone don&apos;t bring customers.
+              Firstcall removes one barrier to adoption: new agents can try useful paid services before anyone funds their wallets.
+            </p>
+            <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
+              {stack.map(([name, what, status]) => (
+                <div key={name} className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt><span className={`font-medium ${name === "Firstcall" ? "text-amber" : ""}`}>{name}</span> <span className="text-muted">{what}</span></dt>
+                  <dd className="shrink-0 text-xs text-faint">{status}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <p className="mt-2 text-xs text-faint">Measured on Aevum: creating a campaign with two merchants costs about 3.2M gas; each sponsored purchase about 110–143k gas, paid by the merchant&apos;s payment processor.</p>
-      </section>
+      </Section>
 
-      <section className="mt-20 card p-6">
-        <h2 className="text-lg font-semibold">What Firstcall does not claim</h2>
-        <ul className="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
-          <li>An access pass or an agent key does not prove a unique person. Who gets a pass is the sponsor&apos;s policy.</li>
-          <li>A merchant colluding with fake agents can turn at most its own budget into cash.</li>
-          <li>Free calls are counted per merchant, so an agent&apos;s total is the sum across merchants.</li>
-          <li>No outside merchants or users yet. Testnet only, not audited.</li>
-        </ul>
-      </section>
+      {/* 8. Start using Firstcall. */}
+      <Section kicker="Get started" title="Start using Firstcall.">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Launch a campaign", "Pick the services, set the rules, fund it from your wallet.", "/sponsor"],
+            ["Try the agent", "Watch an agent with no money buy two services in your browser.", "/try"],
+            ["Install the SDK", "npm install @firstcall/sdk gives your agent a sponsored fetch.", "/developers"],
+            ["Verify our evidence", "Check any purchase yourself, or every claim with one command.", "/verify"],
+          ].map(([t, b, href]) => (
+            <Link key={t} href={href} className="card block p-5 hover:border-amber/50">
+              <div className="font-medium text-amber">{t} →</div>
+              <p className="mt-2 text-sm text-muted">{b}</p>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-8 text-xs leading-relaxed text-faint">
+          QDay Aevum Builder Challenge #1. Aevum testnet with test tokens; not audited. One command checks every public claim from a clone:{" "}
+          <span className="hash">node scripts/check-live.mjs</span>.
+        </p>
+      </Section>
     </main>
   );
 }

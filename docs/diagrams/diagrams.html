@@ -31,6 +31,7 @@
       const NS = 'http://www.w3.org/2000/svg';
 
       const diagrams = {
+        'who-pays': { width: 1300, height: 640, draw: whoPays },
         'how-it-works': { width: 1300, height: 700, draw: howItWorks },
         'system-design': { width: 1400, height: 1015, draw: systemDesign },
       };
@@ -99,6 +100,20 @@
       function title(svg, value, subtitle) {
         text(svg, 50, 62, value, { size: 38, weight: 700, anchor: 'start' });
         if (subtitle) text(svg, 50, 98, subtitle, { size: 22, color: MUTED, anchor: 'start' });
+      }
+
+      function whoPays(c) {
+        title(c.svg, 'Who pays whom', 'The agent gets the service for free, the merchant still gets paid, the sponsor covers the cost within its rules.');
+        box(c, 50, 160, 300, 160, 'Sponsor', ['a business, platform', 'or ecosystem: sets the', 'budget and the rules']);
+        box(c, 500, 160, 300, 160, 'Firstcall campaign', ['holds the budget,', 'checks every rule,', 'then pays'], { fill: AMBER, titleSize: 27 });
+        box(c, 950, 160, 300, 160, 'Merchant', ['a paid service:', 'data, research, tools']);
+        box(c, 500, 420, 300, 130, 'Agent', ['holds no money', 'pays nothing'], { fill: AMBER });
+        arrow(c, 352, 240, 496, 240, 'budget + rules');
+        arrow(c, 802, 240, 946, 240, 'full price');
+        arrow(c, 650, 418, 650, 324, '"pay for me"', { dx: 14, dy: 6, anchor: 'start' });
+        arrow(c, 1100, 322, 802, 470, null);
+        text(c.svg, 990, 420, 'the service', { size: 21 });
+        text(c.svg, 50, 600, 'Unused money goes back to the sponsor. Each merchant can receive at most its own budget. Every payment can be checked on QDay Aevum.', { size: 20, color: MUTED, anchor: 'start' });
       }
 
       function howItWorks(c) {

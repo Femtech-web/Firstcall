@@ -265,6 +265,7 @@ export default function SponsorPage() {
           <div><div className="text-xs text-faint">Free calls it can pay for</div><div className="text-xl font-semibold tabular-nums">{firstCalls}</div></div>
           <div><div className="text-xs text-faint">Merchants</div><div className="text-xl font-semibold tabular-nums">{enabled.length}</div></div>
           <div><div className="text-xs text-faint">Ends</div><div className="text-xl font-semibold">{Number(days) > 0 ? `in ${days} days` : "—"}</div></div>
+          <div className="col-span-2 sm:col-span-4"><div className="text-xs text-faint">Protection</div><div className="text-sm">{pqHash ? "Post-quantum ready: your wallet controls it until you switch the post-quantum key on with one command after launch." : "Standard: your wallet controls every action. Post-quantum protection can only be added now, at launch."}</div></div>
         </div>
         {wallet && problems.length > 0 && (
           <ul className="mt-4 space-y-1 text-sm text-bad">{problems.map((p) => <li key={p}>· {p}</li>)}</ul>

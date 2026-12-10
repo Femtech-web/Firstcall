@@ -6,7 +6,7 @@ ROOT="$(git rev-parse --show-toplevel)"
 OUT="$(mktemp -d)/firstcall"
 rsync -a --exclude '.secrets' --exclude '.env*' --exclude 'node_modules' --exclude '.firstcall' --exclude '.next' --exclude '.git' \
   --exclude 'contracts/evm/out' --exclude 'contracts/evm/cache' --exclude 'contracts/evm/lib' --exclude 'contracts/evm/broadcast' \
-  --exclude 'examiner' --exclude '.vercel' --exclude '*.tsbuildinfo' "$ROOT/" "$OUT/"
+  --exclude 'examiner' --exclude 'deployments/invites' --exclude '.vercel' --exclude '*.tsbuildinfo' "$ROOT/" "$OUT/"
 node -e '
   const fs = require("fs"), path = require("path");
   const keys = fs.readFileSync(process.argv[1], "utf8").trim().split("\n").map((l) => JSON.parse(l).privateKey.slice(2).toLowerCase());
