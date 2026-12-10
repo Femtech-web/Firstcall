@@ -149,7 +149,7 @@ The console's numbers are pinned to the explorer block they were read at (`atBlo
 
 ## Performance
 
-The figures are wall-clock times on the production deployment, measured from Europe.
+The figures are wall-clock times against the production deployment, measured from the builder's connection in West Africa.
 
 **Before** ([baseline](results/perf/)):
 
@@ -171,9 +171,29 @@ The figures are wall-clock times on the production deployment, measured from Eur
 
 None of the changes skip a check. Verification, authorization and retry reconciliation are unchanged.
 
-**After:**
-- Local development server: voucher 3.5 s; Lookup 9.9 s; Extract 13.4 s; agent run 29.7 s.
-- Production figures will be recorded in [results/perf/](results/perf/) after the next deployment.
+**After**, on production, measured with [`scripts/validation/perf.mjs`](../scripts/validation/perf.mjs): every target 5 times, first request and min / median / max, failures counted ([results](results/perf/)).
+
+| Measurement | Before | After (commit 2d44b38, 65 requests, 0 failures) |
+|---|---|---|
+| Home page | 42.0 s cold, 0.6 s warm | 0.69 s first, 0.16 s median |
+| Other pages | 0.4–0.9 s | 0.15–0.51 s first, 0.13–0.16 s median; campaign console 1.1 s first, 0.27 s median |
+| `/api/ledger`, demo campaign | 28.6 s cold | 0.17 s median (cached at the edge; the summary carries its block and age) |
+| `/api/ledger`, a campaign not yet indexed | could exceed the 60 s function limit | 2.2 s first read; a campaign that takes longer answers "indexing" within 8 s and the page retries |
+| Purchase history, one page of 20 | the whole history in one response | 0.15 s median |
+
+"First" is the first request of each series, not a guaranteed serverless cold start.
+
+**The agent workflow** (a fresh key holding nothing, buying both services) on production, three runs 65 s apart ([agent-prod-72b0f43-*.json](results/perf/)):
+- **Runs 1 and 2:** completed in 15.5 s and 16.7 s.
+- **Run 3:** failed. Aevum's `eth_getTransactionCount` was timing out, so each settlement attempt took about 35 s. The agent re-sent the same signed payment twice, paid nothing twice, and stopped after three attempts.
+- **Failure rate:** 1 of 3.
+
+The before figure for a whole run was 80 s, with 39.5 s and 31.7 s per paid call. The payment processor now:
+- counts its own nonces;
+- takes the nonce from the explorer when the RPC stalls;
+- reuses the last gas price.
+
+With that, a payment settled locally during the same stall ([0xf62d…0828](https://explorer-test.qday.info/tx/0xf62d755813479e1d268b9a025b23fa1b80a30ff3a362d0ca02aa3e5faa5e0828)).
 
 ## Measured costs (Aevum, about 1 gwei)
 

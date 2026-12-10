@@ -9,10 +9,12 @@
 ### A sponsor pays for a new AI agent's first purchases from standard x402 merchants on Aevum.
 **The sponsor's rules are enforced by the token itself, merchants change nothing, and every purchase can be checked from the chain.**
 
-[Live app](https://firstcall-two.vercel.app) · [Try it as an agent](https://firstcall-two.vercel.app/try) · [Launch a campaign](https://firstcall-two.vercel.app/sponsor) · [Campaign console](https://firstcall-two.vercel.app/campaign) · [Verify a purchase](https://firstcall-two.vercel.app/verify) · [Developers](https://firstcall-two.vercel.app/developers)
+[Live app](https://firstcall-two.vercel.app) · [Try it as an agent](https://firstcall-two.vercel.app/try) · [Launch a campaign](https://firstcall-two.vercel.app/sponsor) · [Campaigns](https://firstcall-two.vercel.app/campaign) · [Verify a purchase](https://firstcall-two.vercel.app/verify) · [Developers](https://firstcall-two.vercel.app/developers) · [SDK](https://www.npmjs.com/package/@firstcall/sdk) and [CLI](https://www.npmjs.com/package/@firstcall/cli) on npm
 
 [![CI](https://github.com/Femtech-web/firstcall/actions/workflows/ci.yml/badge.svg)](https://github.com/Femtech-web/firstcall/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f6b24e)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@firstcall/sdk?label=%40firstcall%2Fsdk&color=f6b24e)](https://www.npmjs.com/package/@firstcall/sdk)
+[![npm](https://img.shields.io/npm/v/@firstcall/cli?label=%40firstcall%2Fcli&color=f6b24e)](https://www.npmjs.com/package/@firstcall/cli)
 ![Tests](https://img.shields.io/badge/tests-58%20passing-f6b24e)
 ![Live check](https://img.shields.io/badge/live%20check-13%2F13-5bd6a1)
 ![Examiners](https://img.shields.io/badge/independent%20examiners-2×%20PASS-5bd6a1)
@@ -111,7 +113,10 @@ Every row has its transactions in [docs/EVIDENCE.md](docs/EVIDENCE.md), mapped t
 | Retries never pay twice | With the merchant's cache wiped, four paid requests were re-served under their original transactions; no balance moved |
 | Own funds need permission | Without the owner's authorization the agent stopped. With it, it made one self-paid purchase, attributed to the same agent |
 | Bounded public budget | The demo envelopes were closed and reopened smaller (0.80 + 0.40 tUSD8); 1.49 tUSD8 stays in the treasury and needs ECDSA + ML-DSA-65 to release |
-| Reproducible accounting | `pnpm verify demo` rebuilds the ledger from raw chain data with no keys, and matches the console |
+| Reproducible accounting | The console's numbers are pinned to an Aevum block; `pnpm verify demo --to-block <that block>` rebuilds them from raw chain data with no keys, and they match exactly |
+| The sponsor's whole lifecycle, in the browser | Launch, invite link, an invited agent buying, pause (agents refused), resume, stop approving agents (refused), approve again, add money, give a merchant more, stop paying a merchant, end and refund: one wallet confirmation each ([record](docs/results/live/web-lifecycle.json)) |
+| Post-quantum protection for a web-launched campaign | The ML-DSA-65 key is made on the sponsor's machine with `npx @firstcall/cli pq-key`; only its hash goes into the launch page; `protect` registers the verifier after an on-chain proof of possession; protected actions are refused without the key and succeed with it ([record](docs/results/live/web-pq-campaign.json)) |
+| Works outside this repository | `@firstcall/sdk` from npm, in an empty project, took an agent with 0 tUSD8 to a sponsored payment on production; `npx @firstcall/cli verify` checked it ([record](docs/results/live/sdk-fresh-project.json)) |
 
 **Who ran these.** Almost every purchase was made by our own test agents, buying from our two demonstration merchants. The first independent examiner bought both services with a key it generated. An outside reviewer ran a fresh agent in a browser at our request: [lookup](https://explorer-test.qday.info/tx/0x1902a275d96f88dbe144bca95ee65a4c310cba7bf33a383c80b8afd0b61b34e0), [extract](https://explorer-test.qday.info/tx/0xaffcef501bac4e6776ed15e2d4c8f200e6b664e27a2e9d4f3959e59138e7b1d1). **None of this is organic demand**, and no merchant has been independently onboarded yet.
 
@@ -139,8 +144,9 @@ The diagrams are drawn from [`docs/diagrams/diagrams.html`](docs/diagrams/diagra
 ## For builders
 
 - **Merchants change nothing.** A standard x402 v2 route on `eip155:44005` in tUSD8 accepts sponsored agents as-is: the official facilitator already settles for contract payers. Optionally, check the request hash and sign delivery receipts, as our merchants do ([`paid.ts`](apps/web/src/server/paid.ts)).
-- **Agents get a fetch.** `createFirstcallFetch` from [`@firstcall/sdk`](packages/sdk) pays from the sponsor's campaign on HTTP 402, never twice for one request, and from the agent's own funds only under an owner-signed spend authorization.
-- **Sponsors** use the [web console](https://firstcall-two.vercel.app/sponsor) or the CLI. Actions that need the ML-DSA-65 key run on the sponsor's machine: `pnpm firstcall manage <campaign> fund|open|unpause|appoint|withdraw …`.
+- **Agents get a fetch.** `npm install @firstcall/sdk viem`. `createFirstcallFetch` from [`@firstcall/sdk`](https://www.npmjs.com/package/@firstcall/sdk) pays from the sponsor's campaign on HTTP 402, never twice for one request, and from the agent's own funds only under an owner-signed spend authorization.
+- **Sponsors** launch and run campaigns in the [web console](https://firstcall-two.vercel.app/sponsor). Actions that need the post-quantum key run on the sponsor's own machine with the published CLI, with no clone needed: `npx @firstcall/cli manage <campaign> protect | fund | unpause | …`. Anyone can run `npx @firstcall/cli verify <tx>`.
+- **A runnable example**, [`examples/sponsored-payment`](examples/sponsored-payment), installs the SDK from npm and makes one sponsored payment.
 
 The [developers page](https://firstcall-two.vercel.app/developers) has the merchant route, the agent quickstart, the CLI and the API.
 
@@ -232,7 +238,7 @@ The demo campaign runs on factory v2 (source at commit `ab03221`), which lacks o
 2. **Quotas are per merchant.** tUSD8 counts nonces per payer and each merchant has its own envelope; the cross-merchant ceiling is the sum.
 3. **Reopening an envelope** (a hybrid action) gives agents a fresh quota at that merchant. We did this once on the demo campaign to cut its public budget.
 4. **The retry cache is per server instance.** Re-delivery after a cache loss is backed by chain evidence or the merchant's own signed receipt.
-5. **The SDK is not on npm yet**; it is used from this repository.
+5. **Aevum's public RPC sometimes stalls.** On 10 December two calls (`eth_getTransactionCount` and `eth_gasPrice`) timed out for 30–45 s while the rest answered in about a second. The payment processor now works around both. A settlement can still fail during such a stall; the agent then re-sends the same signed payment and never pays twice.
 
 ## Roadmap
 
@@ -259,8 +265,10 @@ The demo campaign runs on factory v2 (source at commit `ab03221`), which lacks o
 | `packages/sdk/` | `@firstcall/sdk`: vouchers, sponsored payments, request binding, retry reconciliation, own-funds authorization, delivery receipts, `createFirstcallFetch` |
 | `packages/agent/` | The counterparty-brief agent; runs in the browser and as a CLI |
 | `packages/ledger/` | Accounting rebuilt from raw chain data: `pnpm verify` |
+| `packages/cli/` | `@firstcall/cli` on npm: verify purchases, inspect campaigns, invite links, owner actions, post-quantum keys |
 | `apps/web/` | Next.js: home, launch, campaign console, try, verify, developers; the issuer, the official facilitator and two merchants |
-| `apps/cli/` | `pnpm firstcall`: keys, campaigns, owner actions, invites, and the recorded live scenarios |
+| `apps/cli/` | `pnpm firstcall`: the operators' CLI for this deployment (keys in `.secrets/`) and the recorded live scenarios |
+| `examples/` | A sponsored payment with the published SDK |
 | `scripts/` | `check-live.mjs`, `deploy/`, `keys/`, `validation/` (Shanghai opcodes, bytecode match) |
 | `deployments/` | Addresses, campaign records and invites |
 | `docs/` | [SPEC](docs/SPEC.md), [EVIDENCE](docs/EVIDENCE.md), [JUDGING](docs/JUDGING.md), [PQ](docs/PQ.md), `diagrams/` (the source of the diagrams), and `results/`: every recorded live run |

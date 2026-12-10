@@ -22,13 +22,16 @@ For each criterion in the QDay Aevum Builder Challenge #1 guide: what Firstcall 
 | **Async failures handled.** Aevum's block time lags wall-clock time by about 8 minutes, so payment windows use wall-clock time. Settlement RPC timeouts, and payment ids that collided across merchants, were found live and fixed | [EVIDENCE: incidents](EVIDENCE.md#incidents-found-while-building-and-fixed) | — |
 | **Shanghai-correct.** No MCOPY or TSTORE in Firstcall's bytecode. The ML-DSA-65 verifier's one MCOPY path is unreachable for the sponsor's key, which an examiner confirmed with an opcode trace (0 MCOPY executions) | [PQ.md](PQ.md), [examiner round 2](../examiner/round2/REPORT.md) | `make check-shanghai`; `check-live` scans the deployed code |
 | **Deployed = reviewed.** The factory, envelope implementation, both v3 treasuries and the adapter are byte-identical to the source tree | [`match-bytecode.mjs`](../scripts/validation/match-bytecode.mjs) | `make match-bytecode` |
+| **Accounting at a checkpoint.** The console's ledger is indexed incrementally and pinned to an Aevum block. A raw-chain rebuild at the same block gives identical numbers | [EVIDENCE: accounting at one block](EVIDENCE.md#accounting-at-one-block) | `pnpm verify demo --to-block <block shown on the console>` |
+| **Resilient to the chain's bad moments.** When Aevum's RPC stalled, the payment processor took the nonce from the explorer and reused the last gas price, and still settled. The console reports a transaction that may still confirm instead of calling it failed | [EVIDENCE: incident](EVIDENCE.md#the-sponsors-whole-lifecycle-in-the-browser) | — |
 
 ## Utility (15): does it solve a real problem for real users?
 
 | What | Proof | Check it |
 |---|---|---|
 | **For merchants:** a free trial for keyless x402 customers, paid at list price, with exposure capped by the envelope | [Developers: merchants](https://firstcall-two.vercel.app/developers#merchants) | An unpaid call returns a standard 402 (`check-live`) |
-| **For sponsors:** a complete campaign lifecycle. Launch with merchants, allocations, caps, quotas, a reserve, an end date and a home. Distribute invite links. Monitor, pause, revoke, close a merchant, and return unused funds | [Launch](https://firstcall-two.vercel.app/sponsor), [console](https://firstcall-two.vercel.app/campaign), CLI `pnpm firstcall manage` | The judges' campaign was created this way and is live |
+| **For sponsors:** the whole lifecycle in the browser, each step a real transaction on Aevum. Launch, invite agents, watch purchases, pause and resume, stop and restart agent approvals, add money, give a merchant more, stop paying a merchant, end and refund. Post-quantum protection is added with the published CLI, where the key stays on the sponsor's machine | [web-lifecycle.json](results/live/web-lifecycle.json), [web-pq-campaign.json](results/live/web-pq-campaign.json) | The judges' campaign was launched this way |
+| **For developers, outside this repository:** `@firstcall/sdk` and `@firstcall/cli` are on npm. From an empty project, the SDK took an agent holding nothing to a sponsored payment on production | [sdk-fresh-project.json](results/live/sdk-fresh-project.json), [examples/sponsored-payment](../examples/sponsored-payment) | `npm install @firstcall/sdk viem`, then run the example |
 | **For agents:** working paid tools on day one, then a clean handover to the owner's own budget, never silent spending | [conversion record](results/live/demo-conversion-agent-4-1.json) | EVIDENCE AC-14, AC-15 |
 | **Compared with the alternatives:** sending tokens to agents, merchant free tiers, charge-then-rebate, and sponsor hot keys | [Home: comparison table](https://firstcall-two.vercel.app/#compare), [README](../README.md#the-problem) | — |
 
@@ -52,7 +55,9 @@ For each criterion in the QDay Aevum Builder Challenge #1 guide: what Firstcall 
 | **Task-first agent page.** The user asks for a counterparty brief and sees progress by task (access approved, record checked, document read, brief ready), each with its time and a link to verify the purchase. Who paid what is shown up front. The technical log is folded away | [Try it](https://firstcall-two.vercel.app/try) | Run it once |
 | **A deliverable, not a log.** The brief has an assessment, sources, limitations and evidence, and exports to Markdown, or to JSON with the merchants' receipts | Same page | "Download evidence .json" |
 | **Sponsor flow in the browser**, with wallet authorization and no server-held keys. The console shows unallocated budget and merchant balances separately, and data freshness | [Launch](https://firstcall-two.vercel.app/sponsor), [console](https://firstcall-two.vercel.app/campaign) | — |
-| **Fast first paint.** The home page is static, with live stats loaded after; the ledger is cached with its age shown; merchants report their phase timings as Server-Timing | [EVIDENCE: performance](EVIDENCE.md#performance) | Open the home page cold |
+| **Fast, and honest about freshness.** The home page went from 42 s cold to 0.16 s median, and the campaign ledger from 28.6 s to 0.17 s. Each page says which Aevum block its numbers come from and how old they are. A campaign being read for the first time shows "indexing" instead of hanging | [EVIDENCE: performance](EVIDENCE.md#performance) | Open the home page and a campaign |
+| **Plain language for sponsors.** Budget, price limit, free calls, refund address, "who approves agents". The technical terms (ERC-1271, nonces, envelopes) live on the developers page | Launch page, campaign page | — |
+| **History that scales.** Purchases are paged with a stable cursor, and can be searched by agent or transaction, filtered by merchant and sorted. The totals cover every purchase, not just the current page. A campaigns list can be filtered to "my campaigns" | [campaign page](https://firstcall-two.vercel.app/campaign) | Use "Show more" and search on the demo campaign |
 | **Phones:** no horizontal scroll at 375 px on any page | — | — |
 
 ## Documentation (10)
@@ -62,6 +67,7 @@ For each criterion in the QDay Aevum Builder Challenge #1 guide: what Firstcall 
 - [EVIDENCE](EVIDENCE.md): 22 acceptance criteria, each with tests and transactions.
 - [PQ](PQ.md): the verifier's provenance, the MCOPY analysis and the scope of the PQ claim.
 - [Developers page](https://firstcall-two.vercel.app/developers): the merchant route, the agent quickstart, the CLI and the API.
+- [`@firstcall/sdk`](https://www.npmjs.com/package/@firstcall/sdk) and [`@firstcall/cli`](https://www.npmjs.com/package/@firstcall/cli) on npm, each with its own README, and a runnable example.
 - [examiner/](../examiner/README.md): both reports, and each finding with its fix and retest.
 
 ## Demo (10): on-chain activity, agent execution, failure handling

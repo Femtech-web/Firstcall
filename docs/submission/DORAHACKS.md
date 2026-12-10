@@ -10,7 +10,8 @@
 - Live app: https://firstcall-two.vercel.app
 - Try it as an agent: https://firstcall-two.vercel.app/try
 - Judges' own campaign (paste into the private notes for judges, not the public description): <the url in deployments/invites/judges.json, which is git-ignored>
-- Repository: https://github.com/Femtech-web/firstcall
+- Repository: https://github.com/Femtech-web/Firstcall
+- npm: https://www.npmjs.com/package/@firstcall/sdk and https://www.npmjs.com/package/@firstcall/cli
 - Demo video: <add link>
 - Check every claim in one command: `node scripts/check-live.mjs` (Node 20+, nothing to install, no key)
 - Proof against the judging criteria: docs/JUDGING.md
@@ -59,6 +60,20 @@ Almost all of this activity came from our own test agents and our two demonstrat
 - **ECDSA alone was not enough.** Unpause, appointIssuer and withdraw with ECDSA alone reverted; the same actions with ECDSA + ML-DSA-65 succeeded.
 - **A stranger** returned an ended campaign's unused funds to its home address.
 - **Retries were not charged again.** After a merchant cache reset, four paid requests were replayed and served under their original transactions.
+- **The sponsor's whole lifecycle was run in the browser**, one wallet confirmation per step, every step on Aevum:
+  - launch and invite;
+  - an invited agent buying;
+  - pause, with agents refused;
+  - resume;
+  - stop approving agents, with agents refused;
+  - approve again;
+  - add money, and give a merchant more;
+  - stop paying a merchant;
+  - end and refund.
+
+  Post-quantum protection was added to a browser-launched campaign with the published CLI; the key never left the sponsor's machine.
+- **It works outside our repository.** `@firstcall/sdk` from npm, in an empty project, took an agent holding nothing to a sponsored payment on production, and `npx @firstcall/cli verify` checked it.
+- **Fast and reconcilable.** The home page went from 42 s cold to 0.16 s, and the campaign ledger from 28.6 s to 0.17 s. Every page says which Aevum block its numbers come from, and `pnpm verify --to-block` rebuilds them from raw chain data, matching exactly.
 - **The public demo budget was cut on-chain** to 1.2 tUSD8: the envelopes were closed and reopened smaller with a hybrid signature. The rest is held behind ECDSA + ML-DSA-65.
 - **`node scripts/check-live.mjs`: 13/13 claims hold, read live.** `make match-bytecode`: the deployed v3 contracts are byte-identical to the source.
 - **Tests:**

@@ -132,7 +132,9 @@ export function paidRoute(key: MerchantKey, service: (req: NextRequest) => Promi
       return NextResponse.json({ error: e instanceof Error ? e.message : "service failed" }, { status });
     }
   };
-  const paid = withX402(handler, routeConfig(key), resourceServer(key));
+  // Built on the first request, so building the app needs no merchant keys.
+  let instance: ReturnType<typeof withX402> | undefined;
+  const paid = (req: NextRequest) => (instance ??= withX402(handler, routeConfig(key), resourceServer(key)))(req);
 
   const route = async (req: NextRequest): Promise<Response> => {
     const header = req.headers.get("payment-signature");
