@@ -111,13 +111,11 @@ await check("Demo campaign: public exposure is bounded, the rest sits in the tre
   return `${Number(exposed) / 1e6} tUSD8 redeemable across ${n} envelopes (open and closed), ${Number(held) / 1e6} tUSD8 held back`;
 });
 
-await check("Judges' campaign: active, issued by the hosted issuer, invite not expired", async () => {
+await check("Judges' campaign: active, and new agents are approved by the hosted issuer", async () => {
   const s = await call(judges.treasury, SEL.redemptionState);
   assert(BigInt("0x" + word(s, 0)) === 1n, "paused or ended");
   assert(addr(word(s, 1)) === HOSTED_ISSUER, `issuer ${addr(word(s, 1))}`);
-  const invite = json("deployments/invites/judges.json");
-  assert(invite.expiry * 1000 > Date.now(), "invite expired");
-  return `until ${new Date(invite.expiry * 1000).toISOString().slice(0, 16)}Z`;
+  return `campaign ${judges.treasury.slice(0, 10)}…, ends ${new Date(Number(BigInt("0x" + word(s, 3))) * 1000).toISOString().slice(0, 16)}Z`;
 });
 
 await check(`Every recorded authority transaction ended as claimed (${authority.rows.filter((r) => r.tx).length} transactions)`, async () => {
@@ -131,18 +129,36 @@ await check(`Every recorded authority transaction ended as claimed (${authority.
   return `${reverted} refused as designed (ECDSA alone, or direct to tUSD8), the rest succeeded`;
 });
 
+// The site answers 503 while it reads a campaign for the first time; it then serves the cached ledger.
+async function site(path) {
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const res = await fetch(`${SITE}${path}`, { signal: AbortSignal.timeout(60_000) });
+    if (res.status !== 503) {
+      assert(res.ok, `HTTP ${res.status} for ${path}`);
+      return res.json();
+    }
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  throw new Error(`${path} still indexing after 45 s`);
+}
+
 let ledger;
-await check("The live campaign ledger is served with its freshness", async () => {
-  const res = await fetch(`${SITE}/api/ledger`, { signal: AbortSignal.timeout(60_000) });
-  assert(res.ok, `HTTP ${res.status}`);
-  ledger = await res.json();
-  return `${ledger.totals.sponsoredPurchases} sponsored purchases, ${ledger.totals.activatedAgents} agents, computed ${ledger.computedAt}`;
+await check("The live campaign ledger is served, pinned to an Aevum block", async () => {
+  ledger = await site("/api/ledger");
+  return `${ledger.totals.sponsoredPurchases} sponsored purchases, ${ledger.totals.activatedAgents} agents, as of block ${ledger.atBlock}`;
 });
 
 await check("Every sponsored purchase in the ledger is an EIP-3009 settlement paid by a demo envelope, and its nonce is spent", async () => {
   assert(ledger, "no ledger");
   const envelopes = new Set(ledger.envelopes.map((e) => e.envelope.toLowerCase()));
-  for (const p of ledger.sponsored) {
+  const purchases = [];
+  for (let cursor = null, page = 0; page < 50; page++) {
+    const r = await site(`/api/ledger/purchases?limit=100${cursor ? `&cursor=${cursor}` : ""}`);
+    purchases.push(...r.items);
+    if (!(cursor = r.nextCursor)) break;
+  }
+  assert(purchases.length === ledger.totals.sponsoredPurchases, `paged ${purchases.length}, totals say ${ledger.totals.sponsoredPurchases}`);
+  for (const p of purchases) {
     const tx = await rpc("eth_getTransactionByHash", [p.tx]);
     assert(tx.to.toLowerCase() === TUSD8, `${p.tx} not sent to tUSD8`);
     assert(tx.input.startsWith("0xcf092995"), `${p.tx} is not transferWithAuthorization(…, bytes)`);
@@ -151,7 +167,7 @@ await check("Every sponsored purchase in the ledger is an EIP-3009 settlement pa
     const used = await call(TUSD8, SEL.authorizationState + pad(from) + word("0x" + tx.input.slice(10), 5));
     assert(BigInt(used) === 1n, `${p.tx} nonce not marked used`);
   }
-  return `${ledger.sponsored.length} of ${ledger.sponsored.length}`;
+  return `${purchases.length} of ${purchases.length}, read page by page`;
 });
 
 await check("Sponsored spend in the ledger equals what the envelopes paid on-chain", async () => {

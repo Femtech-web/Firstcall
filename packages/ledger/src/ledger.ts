@@ -78,16 +78,16 @@ export function decodeSettlement(input: Hex) {
 /** Rebuilds a campaign's accounting from chain data alone. */
 export async function buildLedger(client: PublicClient, treasury: Address, fromBlock: bigint, toBlock?: bigint): Promise<CampaignLedger> {
   const head = toBlock ?? (await client.getBlockNumber());
-  const envelopes = await client.readContract({ address: treasury, abi: treasuryAbi, functionName: "envelopes" });
+  const envelopes = await client.readContract({ address: treasury, abi: treasuryAbi, functionName: "envelopes", blockNumber: head });
   const envAbi = parseAbi(["function merchant() view returns (address)", "function closed() view returns (bool)"]);
 
   const sponsored: SponsoredPayment[] = [];
   const envRows: CampaignLedger["envelopes"] = [];
   for (const envelope of envelopes) {
     const [merchant, closed, balance] = await Promise.all([
-      client.readContract({ address: envelope, abi: envAbi, functionName: "merchant" }),
-      client.readContract({ address: envelope, abi: envAbi, functionName: "closed" }),
-      client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [envelope] }),
+      client.readContract({ address: envelope, abi: envAbi, functionName: "merchant", blockNumber: head }),
+      client.readContract({ address: envelope, abi: envAbi, functionName: "closed", blockNumber: head }),
+      client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [envelope], blockNumber: head }),
     ]);
     const [outLogs, inLogs] = await Promise.all([
       logsInChunks(client, fromBlock, head, { from: envelope }),
@@ -140,7 +140,7 @@ export async function buildLedger(client: PublicClient, treasury: Address, fromB
   }
 
   const [treasuryBalance, homeLogs] = await Promise.all([
-    client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [treasury] }),
+    client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [treasury], blockNumber: head }),
     client.getContractEvents({ address: treasury, abi: treasuryAbi, eventName: "ReturnedHome", fromBlock: head - CHUNK * 20n > fromBlock ? head - CHUNK * 20n : fromBlock, toBlock: head }).catch(() => []),
   ]);
   const verified = selfPaid.filter((p) => p.kind === "eip3009");

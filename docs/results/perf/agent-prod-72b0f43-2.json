@@ -1,0 +1,274 @@
+{
+  "at": "2026-12-10T21:18:27.420Z",
+  "base": "https://firstcall-two.vercel.app",
+  "agent": "0x48e1789E698928d4B40eeFa2bc23a659644ECFda",
+  "startingBalance": {
+    "tQDAY": "0"
+  },
+  "voucher": {
+    "chainId": 44005,
+    "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+    "beneficiary": "0x48e1789E698928d4B40eeFa2bc23a659644ECFda",
+    "expiry": 1796944686,
+    "issuerEpoch": 2,
+    "signature": "0x6817a6a794524983854a3a44ec3e9aebfc38763989212460fe60ca7f5af34a0a0b9a6be7317d8ee29eb3178c3d814cd077d8a9f7bd10de4aebb38637283cfddb1c"
+  },
+  "events": [
+    {
+      "type": "step",
+      "text": "buy Aevum Lookup",
+      "ms": 2
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "ms": 316
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0,
+      "ms": 1297
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+        "nonce": "0xe5e24150c01b9464f27ea67c1ce1169380c7b01a4f3527ae4baf25577c01b4eb",
+        "paymentId": "fc_226da68ebd07fa654a360dcc4c2061c48bce294ed87f4884bf8854c9a6c51e69",
+        "transaction": "0x9e06b84a28795f9704236bd24d4b8d17ec3664720e16932c38584962750e627f",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+          "beneficiary": "0x48e1789E698928d4B40eeFa2bc23a659644ECFda",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0xbb990a46507a7734ee6b0e2ba8992f9ae3d461b5ac6c4583707fdc16bc362278",
+          "transaction": "0x9e06b84a28795f9704236bd24d4b8d17ec3664720e16932c38584962750e627f",
+          "paymentId": "fc_226da68ebd07fa654a360dcc4c2061c48bce294ed87f4884bf8854c9a6c51e69",
+          "deliveredAt": 1796937498,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xec16b1218e06d9b9b7849a31717638a030d6efa9891684532a38d61167aa6b9b034eb095dde94d62afacda535a1a2c2a3e125c805a9cc7bbb3fe2e9e15db2e2e1c"
+        },
+        "serverTiming": "verify;dur=820, service;dur=800, settle;dur=4822, receipt;dur=3, total;dur=6810"
+      },
+      "ms": 8432
+    },
+    {
+      "type": "step",
+      "text": "buy Page Extract",
+      "ms": 8432
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "ms": 8733
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0,
+      "ms": 10129
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+        "amount": "20000",
+        "payer": "0xFBfed7Ed4ba876FBEB65A52a4fB5bcaB6F3fB026",
+        "nonce": "0xe5e24150c01b9464f27ea67c1ce1169380c7b01a4f3527ae4baf25577c01b4eb",
+        "paymentId": "fc_c696cc147d8ec27a2a83eefbee0699b6a53ed15d90081c229c16739f28b7bd6d",
+        "transaction": "0xe20a4d2b81c548b7000f328650bce87ae94173e6df4321640f60b97cdc88cf99",
+        "replay": null,
+        "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "20000",
+          "payer": "0xFBfed7Ed4ba876FBEB65A52a4fB5bcaB6F3fB026",
+          "beneficiary": "0x48e1789E698928d4B40eeFa2bc23a659644ECFda",
+          "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+          "responseHash": "0xc866d64c0889b4d286cf4cb64a05d86ac17d00feebf2095d4776985db2be784c",
+          "transaction": "0xe20a4d2b81c548b7000f328650bce87ae94173e6df4321640f60b97cdc88cf99",
+          "paymentId": "fc_c696cc147d8ec27a2a83eefbee0699b6a53ed15d90081c229c16739f28b7bd6d",
+          "deliveredAt": 1796937507,
+          "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+          "chainId": 44005,
+          "signature": "0xb8a7bc4b31561d6d35ec42a6d20d391b1b4d47d2421252a4a75a1ae867eeafbc31bfb764372ef0bedcb1e52d110babed5b3d96e7cd445ea46abc4ab59f5d24551b"
+        },
+        "serverTiming": "verify;dur=769, service;dur=537, settle;dur=4771, receipt;dur=2, total;dur=6326"
+      },
+      "ms": 16726
+    }
+  ],
+  "ok": true,
+  "brief": "# Counterparty brief\n\nCounterparty: `0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b`\nDocument: https://wiki.qday.info/\nPrepared: 2026-12-10T21:18:27.419Z\n\n**Assessment:** Review before transacting: see the notes below.\n\n## On Aevum\n\n- Type: contract\n- Source verified on the explorer: no\n- Balances: 10854.5657 tUSD8, 78.58 tQDAY\n- Activity: 184 transactions, 58 token transfers\n- Recent tUSD8 counterparties:\n  - `0x53777764Bf15A7b4091307a5Cfb1DeB05029b7A0`: 16 payments, sent 145.4343, received 0\n  - `0x6776d108cBA38c9DD627e14ec030A8bD5051097e`: 1 payments, sent 0, received 1000\n  - `0x693E322361bdBC101F4028596e89aAcE407Bb09f`: 1 payments, sent 0, received 10000\n\n## Document\n\n- Title: QDay Wiki\n- 70 words\n- Outline:\n  - I’m a user\n  - I’m migrating\n  - I’m a developer\n  - Why QDay\n  - Quantum-Secure\n  - EVM-Compatible\n  - High-Performance Layer 2\n  - Interoperability\n\n## Notes\n\n- Contract source is not verified: review before paying it.\n\n## Sources\n\n- Aevum explorer: https://explorer-test.qday.info/address/0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b\n- Document as fetched at 2026-12-10T21:18:27.419Z: https://wiki.qday.info/\n\n## Limitations\n\n- Two sources only: the address's on-chain record on QDay Aevum testnet and one public document. No identity, legal or off-chain reputation check.\n- The document is a snapshot of the page when it was fetched; it may have changed since.\n- Activity counts come from the explorer and can lag the chain.\n- This is an automated summary, not advice.\n\n## Evidence: what was bought\n\n- Aevum Lookup: HTTP 200, 0.01 tUSD8 paid by the sponsor, settlement https://explorer-test.qday.info/tx/0x9e06b84a28795f9704236bd24d4b8d17ec3664720e16932c38584962750e627f, merchant receipt signed by `0x4Dd39418B3481248E888137026C3f85E028b931b`\n- Page Extract: HTTP 200, 0.02 tUSD8 paid by the sponsor, settlement https://explorer-test.qday.info/tx/0xe20a4d2b81c548b7000f328650bce87ae94173e6df4321640f60b97cdc88cf99, merchant receipt signed by `0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb`",
+  "assessment": "review",
+  "generatedAt": "2026-12-10T21:18:27.419Z",
+  "input": {
+    "baseUrl": "https://firstcall-two.vercel.app",
+    "counterparty": "0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+    "documentUrl": "https://wiki.qday.info/"
+  },
+  "lookup": {
+    "address": "0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+    "kind": "contract",
+    "contractName": null,
+    "sourceVerified": false,
+    "createdBy": "0x4c88A4034e2509f97d75beC6a5F20A34A5f0D314",
+    "balances": {
+      "tQDAY": "78.58",
+      "tUSD8": "10854.5657"
+    },
+    "activity": {
+      "transactions": 184,
+      "tokenTransfers": 58,
+      "earliestRecentTUSD8Transfer": "2026-10-16T05:39:43.000000Z"
+    },
+    "recentTUSD8Counterparties": [
+      {
+        "address": "0x53777764Bf15A7b4091307a5Cfb1DeB05029b7A0",
+        "payments": 16,
+        "sent": "145.4343",
+        "received": "0"
+      },
+      {
+        "address": "0x6776d108cBA38c9DD627e14ec030A8bD5051097e",
+        "payments": 1,
+        "sent": "0",
+        "received": "1000"
+      },
+      {
+        "address": "0x693E322361bdBC101F4028596e89aAcE407Bb09f",
+        "payments": 1,
+        "sent": "0",
+        "received": "10000"
+      }
+    ],
+    "explorer": "https://explorer-test.qday.info/address/0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+    "checkedAt": "2026-12-10T21:18:14.174Z"
+  },
+  "document": {
+    "url": "https://wiki.qday.info/",
+    "title": "QDay Wiki",
+    "description": null,
+    "wordCount": 70,
+    "outline": [
+      "### I’m a user",
+      "### I’m migrating",
+      "### I’m a developer",
+      "## Why QDay",
+      "### Quantum-Secure",
+      "### EVM-Compatible",
+      "### High-Performance Layer 2",
+      "### Interoperability",
+      "### Decentralized",
+      "### Developer-Friendly",
+      "## Latest updates",
+      "## Explore the ecosystem"
+    ]
+  },
+  "purchases": [
+    {
+      "service": "Aevum Lookup",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+        "nonce": "0xe5e24150c01b9464f27ea67c1ce1169380c7b01a4f3527ae4baf25577c01b4eb",
+        "paymentId": "fc_226da68ebd07fa654a360dcc4c2061c48bce294ed87f4884bf8854c9a6c51e69",
+        "transaction": "0x9e06b84a28795f9704236bd24d4b8d17ec3664720e16932c38584962750e627f",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+          "beneficiary": "0x48e1789E698928d4B40eeFa2bc23a659644ECFda",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0xbb990a46507a7734ee6b0e2ba8992f9ae3d461b5ac6c4583707fdc16bc362278",
+          "transaction": "0x9e06b84a28795f9704236bd24d4b8d17ec3664720e16932c38584962750e627f",
+          "paymentId": "fc_226da68ebd07fa654a360dcc4c2061c48bce294ed87f4884bf8854c9a6c51e69",
+          "deliveredAt": 1796937498,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0xec16b1218e06d9b9b7849a31717638a030d6efa9891684532a38d61167aa6b9b034eb095dde94d62afacda535a1a2c2a3e125c805a9cc7bbb3fe2e9e15db2e2e1c"
+        },
+        "serverTiming": "verify;dur=820, service;dur=800, settle;dur=4822, receipt;dur=3, total;dur=6810"
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+          "payer": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D",
+          "issuedAt": 1796937498,
+          "transaction": ""
+        },
+        "signature": "0xda84e7fd6ecc5fed99346d988a13f7bce8233f1ede527c759afa938ae9f5403b6b413b4ea7b636983091791213e3bf358e73b465a287eb8a6701250982e626591b"
+      }
+    },
+    {
+      "service": "Page Extract",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+        "amount": "20000",
+        "payer": "0xFBfed7Ed4ba876FBEB65A52a4fB5bcaB6F3fB026",
+        "nonce": "0xe5e24150c01b9464f27ea67c1ce1169380c7b01a4f3527ae4baf25577c01b4eb",
+        "paymentId": "fc_c696cc147d8ec27a2a83eefbee0699b6a53ed15d90081c229c16739f28b7bd6d",
+        "transaction": "0xe20a4d2b81c548b7000f328650bce87ae94173e6df4321640f60b97cdc88cf99",
+        "replay": null,
+        "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "20000",
+          "payer": "0xFBfed7Ed4ba876FBEB65A52a4fB5bcaB6F3fB026",
+          "beneficiary": "0x48e1789E698928d4B40eeFa2bc23a659644ECFda",
+          "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+          "responseHash": "0xc866d64c0889b4d286cf4cb64a05d86ac17d00feebf2095d4776985db2be784c",
+          "transaction": "0xe20a4d2b81c548b7000f328650bce87ae94173e6df4321640f60b97cdc88cf99",
+          "paymentId": "fc_c696cc147d8ec27a2a83eefbee0699b6a53ed15d90081c229c16739f28b7bd6d",
+          "deliveredAt": 1796937507,
+          "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+          "chainId": 44005,
+          "signature": "0xb8a7bc4b31561d6d35ec42a6d20d391b1b4d47d2421252a4a75a1ae867eeafbc31bfb764372ef0bedcb1e52d110babed5b3d96e7cd445ea46abc4ab59f5d24551b"
+        },
+        "serverTiming": "verify;dur=769, service;dur=537, settle;dur=4771, receipt;dur=2, total;dur=6326"
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+          "payer": "0xFBfed7Ed4ba876FBEB65A52a4fB5bcaB6F3fB026",
+          "issuedAt": 1796937507,
+          "transaction": ""
+        },
+        "signature": "0xde669436ed1230c0a0fa20486cab590790d174c81890dd64af04bb3a6306f5f9257cfdabbcda0213b2a0a2ea9bc2cbe635556a89979520e5f959eac0513951b91c"
+      }
+    }
+  ],
+  "notes": [
+    "Contract source is not verified: review before paying it."
+  ]
+}

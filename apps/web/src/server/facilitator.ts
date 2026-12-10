@@ -18,8 +18,22 @@ export function facilitator(): x402Facilitator {
       pollingInterval: 500,
       transport: http(AEVUM_RPC, { retryCount: 0, timeout: 30_000 }),
     }).extend(publicActions);
+    // Settlements are serialized, so this instance can count its own nonces: it asks the chain once, then
+    // increments, and asks again after any failed send. Aevum's eth_getTransactionCount is sometimes the slowest call.
+    let nextNonce: number | undefined;
+    const writeContract = async (args: Parameters<typeof client.writeContract>[0]) => {
+      nextNonce ??= await client.getTransactionCount({ address: account.address, blockTag: "pending" });
+      try {
+        const hash = await client.writeContract({ ...args, nonce: nextNonce } as never);
+        nextNonce++;
+        return hash;
+      } catch (e) {
+        nextNonce = undefined;
+        throw e;
+      }
+    };
     // viem's generic simulateCalls signature is wider than x402's; the runtime object is the one x402 documents.
-    const signer = toFacilitatorEvmSigner({ ...client, address: account.address } as never);
+    const signer = toFacilitatorEvmSigner({ ...client, writeContract, address: account.address } as never);
     instance = new x402Facilitator().register(AEVUM_NETWORK, new ExactEvmScheme(signer));
   }
   return instance;

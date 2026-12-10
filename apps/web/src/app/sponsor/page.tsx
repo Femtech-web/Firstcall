@@ -64,14 +64,14 @@ export default function SponsorPage() {
     if (!enabled.length) p.push("Choose at least one merchant.");
     for (const r of enabled) {
       if (!isAddress(r.address)) p.push(`${r.name || "Merchant"}: not a valid address.`);
-      if (toUnits(r.allocation) <= 0n) p.push(`${r.name}: allocation must be above zero.`);
-      if (toUnits(r.cap) <= 0n) p.push(`${r.name}: price cap must be above zero.`);
-      if (!(Number(r.uses) >= 1 && Number(r.uses) <= 100)) p.push(`${r.name}: calls per agent between 1 and 100.`);
+      if (toUnits(r.allocation) <= 0n) p.push(`${r.name}: budget must be above zero.`);
+      if (toUnits(r.cap) <= 0n) p.push(`${r.name}: price limit must be above zero.`);
+      if (!(Number(r.uses) >= 1 && Number(r.uses) <= 100)) p.push(`${r.name}: free calls per agent must be between 1 and 100.`);
     }
-    if (toUnits(reserve) < 0n) p.push("Reserve is not a valid amount.");
+    if (toUnits(reserve) < 0n) p.push("Held back is not a valid amount.");
     if (!(Number(days) >= 1 && Number(days) <= 90)) p.push("Duration between 1 and 90 days.");
-    if (!isAddress(home)) p.push("Enter the home address that will receive unused funds.");
-    else if (wallet && getAddress(home) === wallet.account) p.push("The home address must differ from your wallet: it is where funds go if this wallet is ever compromised.");
+    if (!isAddress(home)) p.push("Enter the refund address for unused money.");
+    else if (wallet && getAddress(home) === wallet.account) p.push("The refund address must differ from this wallet: it is where your money goes if this wallet is ever compromised.");
     if (issuer === "custom" && !isAddress(customIssuer)) p.push("Enter the issuer address.");
     if (balances && budget > balances.tUSD8) p.push(`Your wallet holds ${formatUnits(balances.tUSD8, 6)} tUSD8, less than the ${formatUnits(budget, 6)} budget.`);
     return p;
@@ -82,7 +82,7 @@ export default function SponsorPage() {
     setBusy(true);
     setError(null);
     const s: Step[] = [
-      { label: `Allow the campaign factory to take ${formatUnits(budget, 6)} tUSD8`, state: "todo" },
+      { label: `Allow Firstcall to move ${formatUnits(budget, 6)} tUSD8 into the new campaign`, state: "todo" },
       { label: "Create and fund the campaign", state: "todo" },
     ];
     setSteps([...s]);
@@ -180,7 +180,7 @@ export default function SponsorPage() {
 
       <section className="card mt-4 p-5">
         <div className="label">2 · Merchants and what you pay them</div>
-        <p className="mt-1 text-sm text-muted">Each merchant gets its own allocation. That is the most it can ever receive from this campaign.</p>
+        <p className="mt-1 text-sm text-muted">Each merchant gets its own budget: the most it can ever receive from this campaign. An agent gets a set number of free calls at each, at no more than the price limit.</p>
         <div className="mt-4 space-y-3">
           {rows.map((r, i) => (
             <div key={i} className={`rounded-lg border p-3 ${r.enabled ? "border-line" : "border-line/50 opacity-60"}`}>
@@ -197,15 +197,15 @@ export default function SponsorPage() {
                   <input value={r.address} disabled={!r.custom} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, address: e.target.value.trim() } : x)))} className={`hash ${field} disabled:opacity-60`} />
                 </label>
                 <label>
-                  <span className="label">Allocation (tUSD8)</span>
+                  <span className="label">Budget (tUSD8)</span>
                   <input inputMode="decimal" value={r.allocation} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, allocation: e.target.value } : x)))} className={field} />
                 </label>
                 <label>
-                  <span className="label">Max per call</span>
+                  <span className="label">Price limit per call</span>
                   <input inputMode="decimal" value={r.cap} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, cap: e.target.value } : x)))} className={field} />
                 </label>
                 <label>
-                  <span className="label">Calls per agent</span>
+                  <span className="label">Free calls per agent</span>
                   <input inputMode="numeric" value={r.uses} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, uses: e.target.value } : x)))} className={field} />
                 </label>
               </div>
@@ -215,33 +215,33 @@ export default function SponsorPage() {
             onClick={() => setRows([...rows, { name: "", address: "", enabled: true, allocation: "0.10", cap: "0.01", uses: "3", custom: true }])}
             className="text-sm text-amber hover:underline"
           >
-            + Add another x402 merchant
+            + Add another merchant (any x402 service paid in tUSD8)
           </button>
         </div>
       </section>
 
       <section className="card mt-4 grid gap-4 p-5 sm:grid-cols-2">
-        <div className="label sm:col-span-2">3 · Safety and duration</div>
+        <div className="label sm:col-span-2">3 · Safety and timing</div>
         <label>
-          <span className="label">Unallocated reserve (tUSD8)</span>
+          <span className="label">Held back (tUSD8)</span>
           <input inputMode="decimal" value={reserve} onChange={(e) => setReserve(e.target.value)} className={field} />
-          <span className="mt-1 block text-xs text-faint">Stays in the treasury. Moving it to a merchant later is a deliberate action.</span>
+          <span className="mt-1 block text-xs text-faint">Not given to any merchant yet. You can assign it later from the campaign page.</span>
         </label>
         <label>
           <span className="label">Runs for (days)</span>
           <input inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} className={field} />
-          <span className="mt-1 block text-xs text-faint">After it ends (plus 1 hour), anyone can send the unused funds home.</span>
+          <span className="mt-1 block text-xs text-faint">You can end it early at any time. One hour after it ends, anyone can trigger the refund, so money is never stuck.</span>
         </label>
         <label className="sm:col-span-2">
-          <span className="label">Home address for unused funds</span>
+          <span className="label">Refund address</span>
           <input placeholder="0x… a cold wallet or your organisation's treasury, not this wallet" value={home} onChange={(e) => setHome(e.target.value.trim())} className={`hash ${field}`} />
-          <span className="mt-1 block text-xs text-faint">Fixed at creation. If your wallet key is ever stolen, the thief can only pause the campaign or send the money here.</span>
+          <span className="mt-1 block text-xs text-faint">Unused money can only ever go here. It is fixed at launch and must differ from this wallet, so a stolen wallet key can only pause the campaign or refund you.</span>
         </label>
         <div className="sm:col-span-2">
           <span className="label">Who approves new agents</span>
           <div className="mt-2 flex flex-wrap gap-4 text-sm">
-            <label className="flex items-center gap-2"><input type="radio" checked={issuer === "hosted"} onChange={() => setIssuer("hosted")} /> Firstcall hosted issuer (you share invite links; revoke it any time)</label>
-            <label className="flex items-center gap-2"><input type="radio" checked={issuer === "custom"} onChange={() => setIssuer("custom")} /> My own issuer key</label>
+            <label className="flex items-center gap-2"><input type="radio" checked={issuer === "hosted"} onChange={() => setIssuer("hosted")} /> Firstcall, by invite link (you create the links; stop it any time)</label>
+            <label className="flex items-center gap-2"><input type="radio" checked={issuer === "custom"} onChange={() => setIssuer("custom")} /> My own approval service (advanced)</label>
           </div>
           {issuer === "custom" && <input placeholder="Issuer address" value={customIssuer} onChange={(e) => setCustomIssuer(e.target.value.trim())} className={`hash ${field}`} />}
         </div>
@@ -251,7 +251,7 @@ export default function SponsorPage() {
         <div className="label">4 · Review and launch</div>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div><div className="text-xs text-faint">Total budget</div><div className="text-xl font-semibold tabular-nums">{formatUnits(budget > 0n ? budget : 0n, 6)} tUSD8</div></div>
-          <div><div className="text-xs text-faint">First calls it can pay for</div><div className="text-xl font-semibold tabular-nums">{firstCalls}</div></div>
+          <div><div className="text-xs text-faint">Free calls it can pay for</div><div className="text-xl font-semibold tabular-nums">{firstCalls}</div></div>
           <div><div className="text-xs text-faint">Merchants</div><div className="text-xl font-semibold tabular-nums">{enabled.length}</div></div>
           <div><div className="text-xs text-faint">Ends</div><div className="text-xl font-semibold">{Number(days) > 0 ? `in ${days} days` : "—"}</div></div>
         </div>
@@ -280,9 +280,17 @@ export default function SponsorPage() {
               {busy ? "Launching…" : `Launch with ${formatUnits(budget > 0n ? budget : 0n, 6)} tUSD8`}
             </button>
           )}
-          <Link href="/campaign" className="text-sm text-muted hover:text-text">Or explore the live demo campaign →</Link>
+          <Link href="/campaign" className="text-sm text-muted hover:text-text">Or look at existing campaigns →</Link>
         </div>
-        <p className="mt-3 text-xs text-faint">Two transactions from your wallet: an allowance for the budget, then the campaign itself. Nothing touches our servers.</p>
+        <p className="mt-3 text-xs text-faint">
+          Two confirmations in your wallet: permission to move the budget, then the campaign itself. Your keys never touch our servers. Next, you
+          create an invite link on the campaign page and share it with the agent developers you want to reach.
+        </p>
+        <p className="mt-2 text-xs text-faint">
+          A campaign launched here is controlled by your wallet key. For post-quantum protection, where adding money or restoring power also needs
+          an ML-DSA-65 key that stays on your machine, launch from the command line instead:{" "}
+          <Link href="/developers#sponsors" className="text-amber hover:underline">how</Link>.
+        </p>
       </section>
     </main>
   );

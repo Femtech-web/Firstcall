@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
-import { bytesToHex, hexToBytes, keccak256, type Hex } from "viem";
+import { bytesToHex, type Hex } from "viem";
+import { pqFromSeed } from "@firstcall/cli";
 import { ROOT } from "./env.ts";
 
 const dir = resolve(ROOT, ".secrets/pq");
@@ -15,10 +15,5 @@ export function pqKey(name = "sponsor") {
     writeFileSync(file, JSON.stringify({ seed: bytesToHex(randomBytes(32)) }) + "\n", { mode: 0o600 });
   }
   const { seed } = JSON.parse(readFileSync(file, "utf8")) as { seed: Hex };
-  const { publicKey, secretKey } = ml_dsa65.keygen(hexToBytes(seed));
-  return {
-    publicKey: bytesToHex(publicKey),
-    keyHash: keccak256(publicKey),
-    sign: (message: Hex): Hex => bytesToHex(ml_dsa65.sign(hexToBytes(message), secretKey)),
-  };
+  return pqFromSeed(seed);
 }

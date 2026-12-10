@@ -1,29 +1,29 @@
 {
   "name": "judges",
+  "createdWith": "web launch page (sponsor wallet through the QA browser wallet)",
   "mode": "classical",
-  "factory": "0xBd56F583383582c115bF7859fEaf4004C6eD7F1C",
-  "pqKeyHash": "0x0c9b973c18bd4cff2a12873edcfd6e16439b719f5951ed42e139c012789e9712",
-  "treasury": "0xB7233f3915A9aA759684acCC985939a6EF91aF66",
-  "tx": "0xaabce9137bbbd3308650beecffe4ed520653ee72895369b531c53cecff382efc",
-  "block": "5359830",
-  "gasUsed": "3195581",
+  "factory": "0xbd56f583383582c115bf7859feaf4004c6ed7f1c",
+  "treasury": "0x8623039dEC21A2D970BAcF0326355d9A2cb99f50",
+  "tx": "0x8193898b7e9c8ba7ce6138a55f62b0c438e663c8cfc27a55dc441a0634b45b97",
+  "approveTx": "0xcca2917b53824615c589f2fe52fe6b76f1da0770621f8f520c5f942cb3e2715c",
+  "block": "5363703",
+  "gasUsed": "3175297",
   "owner": "0x81458016A44d84dC5732e97c18AD21b8FCB3496c",
   "home": "0xC46F95BaD41e01c62b2cC110D0eC8213749dA6ca",
-  "issuer": "0x1b34940c57427a576Efe48540Bfd26728D3337FA",
-  "end": "1797431607",
-  "budget": "1000000",
+  "end": "1797453974",
+  "budget": "500000",
   "envelopes": [
     {
       "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
       "maxPerCall": "20000",
       "usesPerAgent": 3,
-      "amount": "500000"
+      "amount": "250000"
     },
     {
       "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
       "maxPerCall": "10000",
       "usesPerAgent": 3,
-      "amount": "300000"
+      "amount": "150000"
     }
   ]
 }

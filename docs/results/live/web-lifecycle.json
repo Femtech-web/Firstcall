@@ -1,0 +1,112 @@
+{
+  "what": "The full sponsor lifecycle run through the web app (launch page and campaign console) on Aevum, one wallet confirmation per step. A local QA signing bridge (apps/cli/src/scenarios/browser-wallet.ts) stood in for MetaMask; the key never entered the page.",
+  "campaign": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+  "budget": "0.20 tUSD8 (Page Extract 0.10, Aevum Lookup 0.05, held back 0.05)",
+  "agentChecks": [
+    {
+      "step": "invited agent, campaign active",
+      "result": "voucher issued; bought Aevum Lookup and Page Extract, paid by the campaign"
+    },
+    {
+      "step": "after pause",
+      "result": "refused: This campaign is paused or has ended."
+    },
+    {
+      "step": "after stop approving agents",
+      "result": "refused: This campaign has not appointed the hosted Firstcall issuer (or revoked it)."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-10T20:51:18.134Z",
+      "action": "approve the budget (tUSD8)",
+      "to": "0x456569838f1d43009A91ebA4263147Afd7233483",
+      "tx": "0xebea144ecc2cab2e341fc8cc83c7ec8d3695dbf98350f519518b1fb64d8bf473",
+      "status": "success",
+      "gasUsed": "55580"
+    },
+    {
+      "at": "2026-12-10T20:51:25.779Z",
+      "action": "createCampaign",
+      "to": "0xBd56F583383582c115bF7859fEaf4004C6eD7F1C",
+      "tx": "0x7f7b8c99eb1e100c39d5abb815547c64990ab4fa5563e3a6068700a1f852be1e",
+      "status": "success",
+      "gasUsed": "3175285"
+    },
+    {
+      "at": "2026-12-10T20:53:48.188Z",
+      "action": "pause",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0x86078d2a1caae8790b8d8eebbf9944484c889aaa2bf5eba2d7ebb4c36b8a29ee",
+      "status": "success",
+      "gasUsed": "29777"
+    },
+    {
+      "at": "2026-12-10T20:54:25.911Z",
+      "action": "unpause (classical)",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0x45b23a410b12e20b0c4fa9d84f79cecc343261384bf5490c4fe80d28467c9b75",
+      "status": "success",
+      "gasUsed": "55222"
+    },
+    {
+      "at": "2026-12-10T20:54:48.418Z",
+      "action": "revokeIssuer",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0x169fed08013a71a2ed5d6334f9b209ed2f90923cccb5d0bec9d730accea5a1f5",
+      "status": "success",
+      "gasUsed": "30167"
+    },
+    {
+      "at": "2026-12-10T20:55:33.079Z",
+      "action": "appointIssuer (classical)",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0xfd72075d03382416de38840221206af1bcd9fec59f94826fae3c0df22da6af4c",
+      "status": "success",
+      "gasUsed": "41648"
+    },
+    {
+      "at": "2026-12-10T20:55:56.005Z",
+      "action": "add money (tUSD8 transfer to the treasury)",
+      "to": "0x456569838f1d43009A91ebA4263147Afd7233483",
+      "tx": "0xcfc03919f564153b138933f91fafe2cc85703f65886b533f5cf64b8d5898864a",
+      "status": "success",
+      "gasUsed": "45271"
+    },
+    {
+      "at": "2026-12-10T20:56:31.974Z",
+      "action": "fundEnvelope (give Aevum Lookup more)",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0x5569bc64e325fb1aca6ce545012bd19884ff05bab4c8d99997cbe35cb6e051dc",
+      "status": "success",
+      "gasUsed": "73876"
+    },
+    {
+      "at": "2026-12-10T20:59:25.305Z",
+      "action": "closeEnvelope (stop paying Page Extract)",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0x0c67768b73aedf5551d2a1bfcf27dace4963393413e8f20f4c8a0add6f951125",
+      "status": "success",
+      "gasUsed": "67221",
+      "note": "The RPC's transaction-count call was timing out at this moment; the console reported a timeout and the step was retried. This transaction was in fact mined."
+    },
+    {
+      "at": "2026-12-10T21:08:57.397Z",
+      "action": "closeEnvelope (stop paying Page Extract)",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0x92e8c05b2ab1ceff58c2c338443120869fb9f6d0be12f6a00f19c3f0e7cc49fa",
+      "status": "success",
+      "gasUsed": "53541",
+      "note": "The retry. Closing an already-closed envelope is harmless (nothing left to move); it cost gas only. The console now says a timed-out transaction may still confirm, with its explorer link, instead of reporting failure."
+    },
+    {
+      "at": "2026-12-10T21:09:47.786Z",
+      "action": "returnHome (end and refund)",
+      "to": "0x0A15aFFf25BdeCA4f6AAc6cfA768c5a60Ac66A92",
+      "tx": "0xbfa04b652399e0d76ed497af5d552d2c27422b51fdbbd690bc278466b2c3ec7d",
+      "status": "success",
+      "gasUsed": "106528"
+    }
+  ],
+  "incident": "Around 21:00 UTC Aevum's RPC answered eth_blockNumber in under 1 s but eth_getTransactionCount timed out after 30-40 s for every address."
+}

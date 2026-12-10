@@ -1,0 +1,29 @@
+{
+  "name": "@firstcall/cli",
+  "version": "0.1.0",
+  "description": "Verify Firstcall purchases and manage your sponsored-agent campaigns on QDay Aevum from a terminal.",
+  "keywords": ["x402", "agents", "qday", "aevum", "firstcall", "cli"],
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/Femtech-web/Firstcall.git", "directory": "packages/cli" },
+  "homepage": "https://firstcall-two.vercel.app/developers",
+  "bin": { "firstcall": "./dist/cli.js" },
+  "exports": { ".": "./src/lib.ts" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public", "exports": { ".": { "types": "./dist/lib.d.ts", "import": "./dist/lib.js" } } },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@firstcall/sdk": "workspace:^",
+    "@noble/post-quantum": "^0.8.0",
+    "viem": "^2.48.11"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.9.3"
+  }
+}

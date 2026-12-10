@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usd8 } from "@/lib/format";
+import { DEMO_TREASURY } from "@/lib/campaign";
 
 type Totals = { sponsoredPurchases: number; activatedAgents: number; verifiedSelfPaidPurchases: number; unusedBudget: string; sponsoredSpend: string };
 
@@ -12,10 +13,12 @@ export function LiveStats() {
   const [failed, setFailed] = useState(false);
   const [, tick] = useState(0);
 
-  async function load() {
+  async function load(attempt = 0): Promise<void> {
     setFailed(false);
     try {
       const res = await fetch("/api/ledger");
+      // 503: the server is reading the campaign from Aevum for the first time.
+      if (res.status === 503 && attempt < 10) return void setTimeout(() => load(attempt + 1), 3000);
       if (!res.ok) throw new Error();
       const l = await res.json();
       setT(l.totals);
@@ -58,11 +61,11 @@ export function LiveStats() {
           {failed && (
             <>
               {" "}· could not load.{" "}
-              <button onClick={load} className="text-amber hover:underline">Retry</button>
+              <button onClick={() => load()} className="text-amber hover:underline">Retry</button>
             </>
           )}
         </span>
-        <Link href="/campaign" className="text-amber hover:underline">Open the campaign console →</Link>
+        <Link href={`/campaign/${DEMO_TREASURY}`} className="text-amber hover:underline">Open the demo campaign →</Link>
       </div>
     </div>
   );

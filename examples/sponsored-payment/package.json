@@ -1,0 +1,8 @@
+{
+  "name": "firstcall-sponsored-payment-example",
+  "private": true,
+  "type": "module",
+  "description": "A sponsored x402 payment on QDay Aevum from an agent that holds nothing",
+  "scripts": { "start": "node index.mjs" },
+  "dependencies": { "@firstcall/sdk": "^0.1.0", "viem": "^2.48.11" }
+}

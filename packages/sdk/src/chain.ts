@@ -7,6 +7,8 @@ export const AEVUM_EXPLORER = "https://explorer-test.qday.info";
 export const TUSD8: Address = "0x456569838f1d43009A91ebA4263147Afd7233483";
 export const TUSD8_DECIMALS = 6;
 export const TUSD8_DOMAIN = { name: "tUSD8", version: "2" } as const;
+/** The ML-DSA-65 verifier adapter a campaign registers to require post-quantum signatures for power-granting actions. */
+export const PQ_VERIFIER: Address = "0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415";
 
 export const aevum = defineChain({
   id: AEVUM_CHAIN_ID,

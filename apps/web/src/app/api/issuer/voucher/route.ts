@@ -3,7 +3,7 @@ import { createPublicClient, getAddress, http, isAddress, recoverTypedDataAddres
 import { AEVUM_RPC, aevum, encodeVoucher, signVoucher, treasuryAbi } from "@firstcall/sdk";
 import { demoTreasury, inviteCodes, issuerAccount } from "@/server/config";
 import { codeHash, inviteDomain, inviteTypes } from "@/lib/campaign";
-import { ledger } from "@/server/ledger";
+import { BLOCKS_PER_HOUR, ledgerWithin } from "@/server/ledger";
 
 export const runtime = "nodejs";
 
@@ -69,10 +69,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "This campaign has reached its hourly limit for new agents. Try again later." }, { status: 429 });
   }
 
-  // Waits at most 2.5 s for the ledger; a cold ledger keeps warming in the background and the on-chain bounds still apply.
-  const recentLedger = await Promise.race([ledger(treasury).catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), 2_500))]);
+  // Waits at most 2.5 s for the ledger; a campaign not yet indexed keeps indexing, and the on-chain bounds still apply.
+  const { value: recentLedger } = await ledgerWithin(treasury, 2_500).catch(() => ({ value: null }));
   if (recentLedger) {
-    const spent = recentLedger.sponsored.filter((x) => nowMs - Date.parse(x.at) < 3_600_000).reduce((sum, x) => sum + BigInt(x.amount), 0n);
+    const since = recentLedger.atBlock - BLOCKS_PER_HOUR;
+    const spent = recentLedger.sponsored.filter((x) => x.block > since).reduce((sum, x) => sum + BigInt(x.amount), 0n);
     if (spent >= SPEND_PER_HOUR) {
       return NextResponse.json({ error: "This campaign has reached its hourly spending limit for new agents. Try again later." }, { status: 429 });
     }

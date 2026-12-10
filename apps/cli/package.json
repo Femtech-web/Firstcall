@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@firstcall/cli": "workspace:*",
     "@firstcall/sdk": "workspace:*",
     "@noble/post-quantum": "0.8.0",
     "@x402/core": "2.33.0",

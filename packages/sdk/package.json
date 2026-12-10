@@ -1,19 +1,60 @@
 {
   "name": "@firstcall/sdk",
   "version": "0.1.0",
-  "private": true,
-  "type": "module",
+  "description": "Sponsored x402 payments for AI agents on QDay Aevum: pay from a sponsor's campaign, never twice for one request, never silently from the agent's own funds.",
+  "keywords": [
+    "x402",
+    "agents",
+    "payments",
+    "sponsored",
+    "qday",
+    "aevum",
+    "tusd8",
+    "erc-1271",
+    "eip-3009"
+  ],
   "license": "MIT",
-  "exports": { ".": "./src/index.ts" },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Femtech-web/Firstcall.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://firstcall-two.vercel.app/developers",
+  "bugs": "https://github.com/Femtech-web/Firstcall/issues",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build",
     "test": "node --import tsx --test test/*.test.ts"
   },
   "dependencies": {
-    "@x402/core": "2.33.0",
-    "@x402/evm": "2.33.0",
-    "@x402/extensions": "2.33.0",
-    "viem": "2.48.11"
+    "@x402/core": "^2.33.0",
+    "@x402/evm": "^2.33.0",
+    "viem": "^2.48.11"
   },
   "devDependencies": {
     "@types/node": "22.15.30",

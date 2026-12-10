@@ -10,6 +10,9 @@ importers:
 
   apps/cli:
     dependencies:
+      '@firstcall/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@firstcall/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
@@ -116,6 +119,25 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/cli:
+    dependencies:
+      '@firstcall/sdk':
+        specifier: workspace:^
+        version: link:../sdk
+      '@noble/post-quantum':
+        specifier: ^0.8.0
+        version: 0.8.0
+      viem:
+        specifier: ^2.48.11
+        version: 2.48.11(typescript@5.9.3)(zod@4.6.7)
+    devDependencies:
+      '@types/node':
+        specifier: 22.15.30
+        version: 22.15.30
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/ledger:
     dependencies:
       '@firstcall/sdk':
@@ -141,16 +163,13 @@ importers:
   packages/sdk:
     dependencies:
       '@x402/core':
-        specifier: 2.33.0
+        specifier: ^2.33.0
         version: 2.33.0
       '@x402/evm':
-        specifier: 2.33.0
-        version: 2.33.0(typescript@5.9.3)
-      '@x402/extensions':
-        specifier: 2.33.0
+        specifier: ^2.33.0
         version: 2.33.0(typescript@5.9.3)
       viem:
-        specifier: 2.48.11
+        specifier: ^2.48.11
         version: 2.48.11(typescript@5.9.3)(zod@4.6.7)
     devDependencies:
       '@types/node':

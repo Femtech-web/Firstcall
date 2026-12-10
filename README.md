@@ -92,7 +92,7 @@ It reads Aevum and the live site and prints one `PASS` line per claim:
 - the merchants answer unpaid calls with a standard x402 402.
 
 **Five minutes, no wallet:**
-1. **[Try it as an agent](https://firstcall-two.vercel.app/try?c=0xB7233f3915A9aA759684acCC985939a6EF91aF66&code=qday-judges&l=7200&e=1797422400&s=0x7d4c941bec2e7496e88f3e510dbbc2151fb3c3b271a44e490ee3621e609a868925d72e744e2908db5b338edb595c498903ff3e527e9929656c1bbe2b1ee3edea1b).** This link is the judges' own campaign, so a busy public demo can't use up its budget. Your browser creates an agent holding **0 tUSD8 and 0 tQDAY**, which vets a counterparty by buying two paid services. You get the brief, with sources, limitations and receipts, and its balance is still 0 and 0.
+1. **[Try it as an agent](https://firstcall-two.vercel.app/try).** Your browser creates an agent holding **0 tUSD8 and 0 tQDAY**, which vets a counterparty by buying two paid services. You get the brief, with sources, limitations and receipts, and its balance is still 0 and 0. The submission also gives judges a private link to their own campaign, so a busy public demo can't use up their budget.
 2. **[Verify](https://firstcall-two.vercel.app/verify).** Follow any "verify this purchase" link. Your browser decodes the settlement from Aevum: the campaign, merchant, agent, the request the agent signed for, and its quota slot.
 3. **[The campaign console](https://firstcall-two.vercel.app/campaign).** What the sponsor bought, each merchant's exposure, the authority state, and the owner controls.
 

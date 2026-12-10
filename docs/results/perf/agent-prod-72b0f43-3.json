@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-10T21:22:53.250Z",
+  "base": "https://firstcall-two.vercel.app",
+  "agent": "0x9e3536CccE1B02235Ec13791C4D618cC45627F06",
+  "startingBalance": {
+    "tQDAY": "0"
+  },
+  "voucher": {
+    "chainId": 44005,
+    "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+    "beneficiary": "0x9e3536CccE1B02235Ec13791C4D618cC45627F06",
+    "expiry": 1796944821,
+    "issuerEpoch": 2,
+    "signature": "0x6b7f0ff08102125e1cdf79167a30d339c498ed4a34027d894fc69a0e0bc9f0df000dfdcb225b987e4f032c1a33e5d067dbc3fd909aae0c308e01b4d1fb873d911b"
+  },
+  "events": [
+    {
+      "type": "step",
+      "text": "buy Aevum Lookup",
+      "ms": 0
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "ms": 349
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0,
+      "ms": 1618
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "ms": 35086
+    },
+    {
+      "type": "plan",
+      "plan": "resend",
+      "ms": 36377
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "ms": 69667
+    },
+    {
+      "type": "plan",
+      "plan": "resend",
+      "ms": 71045
+    },
+    {
+      "type": "step",
+      "text": "buy Page Extract",
+      "ms": 103672
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "ms": 104263
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0,
+      "ms": 105990
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "ms": 139008
+    },
+    {
+      "type": "plan",
+      "plan": "resend",
+      "ms": 140378
+    },
+    {
+      "type": "402",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "ms": 143969
+    },
+    {
+      "type": "plan",
+      "plan": "resend",
+      "ms": 144919
+    }
+  ],
+  "ok": false,
+  "brief": "# Counterparty brief\n\nCounterparty: `0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b`\nDocument: https://wiki.qday.info/\nPrepared: 2026-12-10T21:22:53.247Z\n\n**Assessment:** Incomplete: at least one source could not be bought.\n\n## Notes\n\n- Could not buy the Aevum lookup; the brief is incomplete.\n- Could not buy the page extract; the brief is incomplete.\n\n## Sources\n\n- Aevum explorer: https://explorer-test.qday.info/address/0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b\n- Document as fetched at 2026-12-10T21:22:53.247Z: https://wiki.qday.info/\n\n## Limitations\n\n- Two sources only: the address's on-chain record on QDay Aevum testnet and one public document. No identity, legal or off-chain reputation check.\n- The document is a snapshot of the page when it was fetched; it may have changed since.\n- Activity counts come from the explorer and can lag the chain.\n- This is an automated summary, not advice.\n\n## Evidence: what was bought\n\n- Aevum Lookup: HTTP 402\n- Page Extract: HTTP 402",
+  "assessment": "incomplete",
+  "generatedAt": "2026-12-10T21:22:53.247Z",
+  "input": {
+    "baseUrl": "https://firstcall-two.vercel.app",
+    "counterparty": "0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+    "documentUrl": "https://wiki.qday.info/"
+  },
+  "lookup": null,
+  "document": null,
+  "purchases": [
+    {
+      "service": "Aevum Lookup",
+      "url": "https://firstcall-two.vercel.app/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "status": 402,
+      "payment": null,
+      "attempts": 3
+    },
+    {
+      "service": "Page Extract",
+      "url": "https://firstcall-two.vercel.app/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "status": 402,
+      "payment": null,
+      "attempts": 3
+    }
+  ],
+  "notes": [
+    "Could not buy the Aevum lookup; the brief is incomplete.",
+    "Could not buy the page extract; the brief is incomplete."
+  ]
+}

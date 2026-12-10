@@ -9,7 +9,7 @@ const campaign = (name) => JSON.parse(readFileSync(new URL(`deployments/campaign
 const targets = [
   ["CampaignFactory", dep.factory.address],
   ["MerchantEnvelope", dep.factory.envelopeImplementation],
-  ["CampaignTreasury", campaign("judges")],
+  ["CampaignTreasury", campaign("judges-1")],
   ["CampaignTreasury", campaign("fixcheck-v3")],
   ["MlDsa65BytecodeVerifier", dep.pqVerifier.adapter],
 ];

@@ -1,25 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getAddress, isAddress } from "viem";
-import { ledger } from "@/server/ledger";
+import { demoTreasury } from "@/server/config";
+import { summary } from "@/server/ledger";
+import { CACHE, campaignLedger } from "@/server/ledger-route";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
-// GET /api/ledger?treasury=0x… (defaults to the demo campaign). Served from the CDN for 15 s, then stale for up to
-// 5 minutes while it revalidates; the body carries its own age so pages can show how fresh it is.
+// GET /api/ledger?treasury=0x… (defaults to the demo campaign): totals, merchants and authority, pinned to the
+// explorer block `atBlock`. Histories are paged by /api/ledger/purchases. The body carries its own age.
 export async function GET(req: NextRequest) {
-  const t = req.nextUrl.searchParams.get("treasury");
-  if (t && !isAddress(t)) return NextResponse.json({ error: "treasury must be an address" }, { status: 400 });
-  try {
-    const l = await ledger(t ? getAddress(t) : undefined);
-    return NextResponse.json(l, { headers: { "cache-control": "public, s-maxage=15, stale-while-revalidate=300" } });
-  } catch (e) {
-    const msg = (e as Error).message;
-    const notCampaign = /returned no data|execution reverted|function selector/i.test(msg);
-    return NextResponse.json(
-      { error: notCampaign ? "not a Firstcall campaign treasury" : msg },
-      { status: notCampaign ? 404 : 502, headers: { "cache-control": "no-store" } },
-    );
-  }
+  const r = await campaignLedger(req, demoTreasury);
+  if (r.response) return r.response;
+  return NextResponse.json(summary(r.ledger), { headers: CACHE });
 }
