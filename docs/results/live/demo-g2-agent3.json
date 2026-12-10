@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-10T15:23:24.855Z",
+  "base": "http://localhost:3000",
+  "agent": "0x4c9C04B0A64689479bC921a58771EfC21DAb97a3",
+  "startingBalance": {
+    "tQDAY": "0"
+  },
+  "voucher": {
+    "chainId": 44005,
+    "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+    "beneficiary": "0x4c9C04B0A64689479bC921a58771EfC21DAb97a3",
+    "expiry": 1796923273,
+    "issuerEpoch": 1,
+    "signature": "0x4de389ab7a40b3f757847900ace4d0aae4f0181097b4d8158fbfa4ef5fe1001c4e358c9e07a2d46bb0bfa615f463959011b77a8e7f545aedb5ed6a253d153b3e1b"
+  },
+  "events": [
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x693E322361bdBC101F4028596e89aAcE407Bb09f",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xd3504b097e36bdba3fa8125b3820a9776800ed3b3bc4c8180f0d370d11398335",
+        "paymentId": "fc_9ac05f03b6b7a835d8bedbb21329867110c4e762a59e6c81d6e2080d5017c801",
+        "transaction": "0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c",
+        "replay": null,
+        "requestHash": "0x28e10f1484a8d99a2e866b8d2dba010eb3e6e89cbc208d87cab4102acc569246",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0x4c9C04B0A64689479bC921a58771EfC21DAb97a3",
+          "requestHash": "0x28e10f1484a8d99a2e866b8d2dba010eb3e6e89cbc208d87cab4102acc569246",
+          "responseHash": "0xb73287d608c5fd4c98c8d8d51dc6f0d43cb2a9f2bb062f5b4dc2bc136708ac0c",
+          "transaction": "0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c",
+          "paymentId": "fc_9ac05f03b6b7a835d8bedbb21329867110c4e762a59e6c81d6e2080d5017c801",
+          "deliveredAt": 1796916134,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x244d125512b22c812d1f106871a7f05450261af926511d8b7213841c9f0574b50db48929c544f0851d5460d64197d0aca5c642b191bcf985f068590fa2d8be321b"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fqday.io%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fqday.io%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+    },
+    {
+      "type": "plan",
+      "plan": "resend"
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fqday.io%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+    },
+    {
+      "type": "plan",
+      "plan": "resend"
+    }
+  ],
+  "ok": false,
+  "brief": "# Counterparty brief\n\nCounterparty: `0x693E322361bdBC101F4028596e89aAcE407Bb09f`\nDocument: https://qday.io/\n\n## On Aevum\n\n- Type: account\n- Balances: 969990 tUSD8, 1994.999642137 tQDAY\n- Activity: 0 transactions, 0 token transfers\n- Explorer: https://explorer-test.qday.info/address/0x693E322361bdBC101F4028596e89aAcE407Bb09f\n\n## Notes\n\n- New counterparty: only 0 transactions on Aevum.\n- No recent tUSD8 history.\n- Could not buy the page extract; the brief is incomplete.\n\n## Purchases\n\n- Aevum Lookup: HTTP 200, 0.01 tUSD8 paid by the sponsor (tx 0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c)\n- Page Extract: HTTP 502",
+  "purchases": [
+    {
+      "service": "Aevum Lookup",
+      "url": "http://localhost:3000/api/m/aevum?address=0x693E322361bdBC101F4028596e89aAcE407Bb09f",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xd3504b097e36bdba3fa8125b3820a9776800ed3b3bc4c8180f0d370d11398335",
+        "paymentId": "fc_9ac05f03b6b7a835d8bedbb21329867110c4e762a59e6c81d6e2080d5017c801",
+        "transaction": "0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c",
+        "replay": null,
+        "requestHash": "0x28e10f1484a8d99a2e866b8d2dba010eb3e6e89cbc208d87cab4102acc569246",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0x4c9C04B0A64689479bC921a58771EfC21DAb97a3",
+          "requestHash": "0x28e10f1484a8d99a2e866b8d2dba010eb3e6e89cbc208d87cab4102acc569246",
+          "responseHash": "0xb73287d608c5fd4c98c8d8d51dc6f0d43cb2a9f2bb062f5b4dc2bc136708ac0c",
+          "transaction": "0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c",
+          "paymentId": "fc_9ac05f03b6b7a835d8bedbb21329867110c4e762a59e6c81d6e2080d5017c801",
+          "deliveredAt": 1796916134,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x244d125512b22c812d1f106871a7f05450261af926511d8b7213841c9f0574b50db48929c544f0851d5460d64197d0aca5c642b191bcf985f068590fa2d8be321b"
+        }
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "http://localhost:3000/api/m/aevum?address=0x693E322361bdBC101F4028596e89aAcE407Bb09f",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "issuedAt": 1796916134,
+          "transaction": ""
+        },
+        "signature": "0xea5d5bb80af247ac49e8632d65cb586e6cfdb5b69f7b9de26605705e2557cc3a304722f4b901ed3d324d35868089c8e57411ee8cf19318b370fbae7d60761b021c"
+      }
+    },
+    {
+      "service": "Page Extract",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fqday.io%2F",
+      "status": 502,
+      "payment": null,
+      "attempts": 3
+    }
+  ],
+  "notes": [
+    "New counterparty: only 0 transactions on Aevum.",
+    "No recent tUSD8 history.",
+    "Could not buy the page extract; the brief is incomplete."
+  ]
+}

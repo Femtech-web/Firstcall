@@ -1,0 +1,44 @@
+{
+  "gate": "G1",
+  "at": "2026-12-10T13:53:55.569Z",
+  "facilitator": "@x402/evm 2.33.0 ExactEvmScheme (unmodified)",
+  "treasury": "0x78EE36444C0858d76EEA90E587160ce423f10996",
+  "envelope": "0x73fE9395f5f117be61C1969124fFDb20627091C3",
+  "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+  "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+  "amount": "10000",
+  "nonce": "0x1e0fbfa16f378a520df11125cd0a5f5691520c5d5f930c478f0163c536b7d042",
+  "paymentId": "fc_1e0fbfa16f378a520df11125cd0a5f5691520c5d5f930c478f0163c536b7d042",
+  "requestHash": "0x67460dcc1873f4af45e8e5d0d71a51cc00db9c1a4af2647f6577ce083d1856c1",
+  "tx": "0x684bdcd3a617458328f6eb5d0e06bb48ad671b24a02b32093ea0f749176cfe08",
+  "block": "5352996",
+  "gasUsed": "143335",
+  "before": {
+    "agent": {
+      "tQDAY": "0",
+      "tUSD8": "0"
+    },
+    "merchant": {
+      "tQDAY": "0",
+      "tUSD8": "0"
+    },
+    "envelope": {
+      "tQDAY": "0",
+      "tUSD8": "0.2"
+    }
+  },
+  "after": {
+    "agent": {
+      "tQDAY": "0",
+      "tUSD8": "0"
+    },
+    "merchant": {
+      "tQDAY": "0",
+      "tUSD8": "0.01"
+    },
+    "envelope": {
+      "tQDAY": "0",
+      "tUSD8": "0.19"
+    }
+  }
+}

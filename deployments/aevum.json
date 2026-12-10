@@ -1,0 +1,16 @@
+{
+  "chainId": 44005,
+  "rpc": "https://rpc-test.qday.info",
+  "explorer": "https://explorer-test.qday.info",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "factory": {
+    "address": "0x27b2a9c9e85982D52aecE201DD82C71496651de1",
+    "tx": "0xe45841dd026aa9b822f7fb2a3104f8ce9ff534e7fc5bd777bf51c5203bf5bad3",
+    "envelopeImplementation": "0x192a281fb942Cb8bD11c21b9093F313799b7e877"
+  },
+  "factoryV1": {
+    "address": "0x2773d464C7A5b06c82fB51B2709ef762eF8B403B",
+    "tx": "0xcc317b8d77b6e14b35a9064a7031d0ce4d12d083277dc2a07b5db0f5c8dc251c",
+    "note": "superseded: allowed home == owner; used only by the smoke campaign"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@firstcall/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@firstcall/sdk": "workspace:*",
+    "@x402/core": "2.33.0",
+    "@x402/evm": "2.33.0",
+    "@x402/extensions": "2.33.0",
+    "@x402/next": "2.33.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.48.11",
+    "@firstcall/agent": "workspace:*",
+    "@firstcall/ledger": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.15.30",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

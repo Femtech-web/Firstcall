@@ -1,0 +1,189 @@
+{
+  "at": "2026-12-10T15:28:24.036Z",
+  "base": "http://localhost:3000",
+  "agent": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+  "startingBalance": {
+    "tQDAY": "0"
+  },
+  "voucher": {
+    "chainId": 44005,
+    "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+    "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+    "expiry": 1796923602,
+    "issuerEpoch": 1,
+    "signature": "0x6a994fad7792a8032f65b516bf4db26a8c09a909ff465c14bf0d43a0d03d23f507351f20fb5ed90d80b60a6829355acfd027a2851515b13c5b3e7f36c9551a521c"
+  },
+  "events": [
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "amount": "10000",
+      "payTo": "0x4Dd39418B3481248E888137026C3f85E028b931b"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xab47a889344771afce35c1c8682fa9c17afc5d0ccf60c70f44053e2ec3948f6a",
+        "paymentId": "fc_a4c6209b91470e099fd86e044a2ea1ab8ce0049fb03500ff8f1b475cb121be12",
+        "transaction": "0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0xf13c0ffea8cb034c301efd00315274aac1262ae3915b6a6b5f1eb57433428bc5",
+          "transaction": "0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb",
+          "paymentId": "fc_a4c6209b91470e099fd86e044a2ea1ab8ce0049fb03500ff8f1b475cb121be12",
+          "deliveredAt": 1796916468,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x85c80959b05bf9c50df3e20f15d3ef0194721d326fa7c4eb8f1c87c6fba5c67227f0257540d464f5f0c70559b2788e8e21d5358a17ca5e542f8dbe16610ed2401c"
+        }
+      }
+    },
+    {
+      "type": "402",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "amount": "20000",
+      "payTo": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb"
+    },
+    {
+      "type": "plan",
+      "plan": "fresh",
+      "index": 0
+    },
+    {
+      "type": "paid",
+      "record": {
+        "mode": "sponsored",
+        "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+        "amount": "20000",
+        "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+        "nonce": "0xab47a889344771afce35c1c8682fa9c17afc5d0ccf60c70f44053e2ec3948f6a",
+        "paymentId": "fc_50a410be6d4f1681b064e29e19b59ff1d72dadb537e5370899124160b2ee5883",
+        "transaction": "0x291a017f0b4dd5115244a82ebd9473bd21bce83ecc7566f0bfe5f8bc942c2f45",
+        "replay": null,
+        "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "20000",
+          "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+          "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+          "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+          "responseHash": "0xa7a4a6f42e8473a49dba646aa8c3c63ee809ea7581043c58213f83e006c5d331",
+          "transaction": "0x291a017f0b4dd5115244a82ebd9473bd21bce83ecc7566f0bfe5f8bc942c2f45",
+          "paymentId": "fc_50a410be6d4f1681b064e29e19b59ff1d72dadb537e5370899124160b2ee5883",
+          "deliveredAt": 1796916504,
+          "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+          "chainId": 44005,
+          "signature": "0x123c87b81411483478551b4b1fe9a609f2591f21f8a89c1a8ccd8c107cfe72955b6727276a1f7a08de7edc9813c2399ebd6617d6c40a839406d8050efac82a981c"
+        }
+      }
+    }
+  ],
+  "ok": true,
+  "brief": "# Counterparty brief\n\nCounterparty: `0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b`\nDocument: https://wiki.qday.info/\n\n## On Aevum\n\n- Type: contract\n- Source verified on the explorer: no\n- Balances: 10854.5657 tUSD8, 78.58 tQDAY\n- Activity: 184 transactions, 58 token transfers\n- Recent tUSD8 counterparties:\n  - `0x53777764Bf15A7b4091307a5Cfb1DeB05029b7A0`: 16 payments, sent 145.4343, received 0\n  - `0x6776d108cBA38c9DD627e14ec030A8bD5051097e`: 1 payments, sent 0, received 1000\n  - `0x693E322361bdBC101F4028596e89aAcE407Bb09f`: 1 payments, sent 0, received 10000\n- Explorer: https://explorer-test.qday.info/address/0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b\n\n## Document\n\n- Title: QDay Wiki\n- 70 words\n- Outline:\n  - I’m a user\n  - I’m migrating\n  - I’m a developer\n  - Why QDay\n  - Quantum-Secure\n  - EVM-Compatible\n  - High-Performance Layer 2\n  - Interoperability\n\n## Notes\n\n- Contract source is not verified: review before paying it.\n\n## Purchases\n\n- Aevum Lookup: HTTP 200, 0.01 tUSD8 paid by the sponsor (tx 0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb)\n- Page Extract: HTTP 200, 0.02 tUSD8 paid by the sponsor (tx 0x291a017f0b4dd5115244a82ebd9473bd21bce83ecc7566f0bfe5f8bc942c2f45)",
+  "purchases": [
+    {
+      "service": "Aevum Lookup",
+      "url": "http://localhost:3000/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+        "amount": "10000",
+        "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+        "nonce": "0xab47a889344771afce35c1c8682fa9c17afc5d0ccf60c70f44053e2ec3948f6a",
+        "paymentId": "fc_a4c6209b91470e099fd86e044a2ea1ab8ce0049fb03500ff8f1b475cb121be12",
+        "transaction": "0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb",
+        "replay": null,
+        "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "10000",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+          "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+          "responseHash": "0xf13c0ffea8cb034c301efd00315274aac1262ae3915b6a6b5f1eb57433428bc5",
+          "transaction": "0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb",
+          "paymentId": "fc_a4c6209b91470e099fd86e044a2ea1ab8ce0049fb03500ff8f1b475cb121be12",
+          "deliveredAt": 1796916468,
+          "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+          "chainId": 44005,
+          "signature": "0x85c80959b05bf9c50df3e20f15d3ef0194721d326fa7c4eb8f1c87c6fba5c67227f0257540d464f5f0c70559b2788e8e21d5358a17ca5e542f8dbe16610ed2401c"
+        }
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "http://localhost:3000/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+          "payer": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+          "issuedAt": 1796916468,
+          "transaction": ""
+        },
+        "signature": "0x2c2e71616d5cdafe2a02a92755600eb1222660bf79728258f9e6bb86fef902f231e9371635c4bf96f623d8fd086ca1407ab42ab7fcd04a7cf253549eab3c025f1b"
+      }
+    },
+    {
+      "service": "Page Extract",
+      "url": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+      "status": 200,
+      "payment": {
+        "mode": "sponsored",
+        "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+        "amount": "20000",
+        "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+        "nonce": "0xab47a889344771afce35c1c8682fa9c17afc5d0ccf60c70f44053e2ec3948f6a",
+        "paymentId": "fc_50a410be6d4f1681b064e29e19b59ff1d72dadb537e5370899124160b2ee5883",
+        "transaction": "0x291a017f0b4dd5115244a82ebd9473bd21bce83ecc7566f0bfe5f8bc942c2f45",
+        "replay": null,
+        "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+        "receipt": {
+          "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+          "amount": "20000",
+          "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+          "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+          "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+          "responseHash": "0xa7a4a6f42e8473a49dba646aa8c3c63ee809ea7581043c58213f83e006c5d331",
+          "transaction": "0x291a017f0b4dd5115244a82ebd9473bd21bce83ecc7566f0bfe5f8bc942c2f45",
+          "paymentId": "fc_50a410be6d4f1681b064e29e19b59ff1d72dadb537e5370899124160b2ee5883",
+          "deliveredAt": 1796916504,
+          "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+          "chainId": 44005,
+          "signature": "0x123c87b81411483478551b4b1fe9a609f2591f21f8a89c1a8ccd8c107cfe72955b6727276a1f7a08de7edc9813c2399ebd6617d6c40a839406d8050efac82a981c"
+        }
+      },
+      "attempts": 1,
+      "receipt": {
+        "format": "eip712",
+        "payload": {
+          "version": 1,
+          "network": "eip155:44005",
+          "resourceUrl": "http://localhost:3000/api/m/extract?url=https%3A%2F%2Fwiki.qday.info%2F",
+          "payer": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+          "issuedAt": 1796916504,
+          "transaction": ""
+        },
+        "signature": "0xc0a402d47621d473e80903104e4518c010fedcd25aa23deb24f881d691941d711c7ae8f5000c58ba79e419512d02f13551100d1c6aaa999d0ef02b5392c5c0741c"
+      }
+    }
+  ],
+  "notes": [
+    "Contract source is not verified: review before paying it."
+  ]
+}

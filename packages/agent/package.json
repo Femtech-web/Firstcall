@@ -1,0 +1,15 @@
+{
+  "name": "@firstcall/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/brief.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "start": "tsx src/cli.ts" },
+  "dependencies": {
+    "@firstcall/sdk": "workspace:*",
+    "@x402/extensions": "2.33.0",
+    "viem": "2.48.11"
+  },
+  "devDependencies": { "@types/node": "22.15.30", "tsx": "4.20.6", "typescript": "5.9.3" }
+}
