@@ -1,0 +1,184 @@
+<!doctype html>
+<!--
+  Source of the hand-drawn diagrams in docs/media/. Open with ?d=<name> to show one, then
+  capture it at its width and height with a device scale of 2 in any headless browser.
+  rough.js adds the sketched look, so every render differs slightly.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Firstcall diagrams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+      svg {
+        display: block;
+        font-family: 'Kalam', cursive;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const INK = '#1b1b1b';
+      const MUTED = '#5c5c5c';
+      const AMBER = '#f6b24e';
+      const NS = 'http://www.w3.org/2000/svg';
+
+      const diagrams = {
+        'how-it-works': { width: 1300, height: 700, draw: howItWorks },
+        'system-design': { width: 1400, height: 1015, draw: systemDesign },
+      };
+
+      function canvas(width, height) {
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        const background = document.createElementNS(NS, 'rect');
+        Object.entries({ width, height, fill: '#ffffff' }).forEach(([k, v]) => background.setAttribute(k, v));
+        svg.appendChild(background);
+        document.body.appendChild(svg);
+        return { svg, rc: rough.svg(svg) };
+      }
+
+      function text(svg, x, y, value, { size = 22, weight = 400, color = INK, anchor = 'middle' } = {}) {
+        const node = document.createElementNS(NS, 'text');
+        Object.entries({ x, y, 'font-size': size, 'font-weight': weight, fill: color, 'text-anchor': anchor }).forEach(
+          ([k, v]) => node.setAttribute(k, v),
+        );
+        node.textContent = value;
+        svg.appendChild(node);
+      }
+
+      /** A sketched box with a bold title and lighter lines, centred. */
+      function box({ svg, rc }, x, y, w, h, title, lines = [], { fill, dashed = false, titleSize = 28 } = {}) {
+        svg.appendChild(
+          rc.rectangle(x, y, w, h, {
+            stroke: INK,
+            strokeWidth: dashed ? 1.6 : 2.2,
+            roughness: 1.3,
+            fill,
+            fillStyle: 'hachure',
+            hachureGap: 7,
+            fillWeight: 1.6,
+            strokeLineDash: dashed ? [10, 8] : undefined,
+          }),
+        );
+        if (!title) return;
+        const total = titleSize + lines.length * 30;
+        let line = y + h / 2 - total / 2 + titleSize * 0.85;
+        text(svg, x + w / 2, line, title, { size: titleSize, weight: 700 });
+        for (const value of lines) {
+          line += 30;
+          text(svg, x + w / 2, line, value, { size: 20 });
+        }
+      }
+
+      /** A sketched arrow from (x1, y1) to (x2, y2) with an optional label at its middle. */
+      function arrow({ svg, rc }, x1, y1, x2, y2, label, { dx = 0, dy = -12, dashed = false, anchor = 'middle' } = {}) {
+        const options = { stroke: INK, strokeWidth: 2, roughness: 1.1, strokeLineDash: dashed ? [8, 7] : undefined };
+        svg.appendChild(rc.line(x1, y1, x2, y2, options));
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        for (const turn of [-0.45, 0.45]) {
+          svg.appendChild(
+            rc.line(x2, y2, x2 - 18 * Math.cos(angle + turn), y2 - 18 * Math.sin(angle + turn), {
+              ...options,
+              strokeLineDash: undefined,
+            }),
+          );
+        }
+        if (label) text(svg, (x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, label, { size: 21, color: INK, anchor });
+      }
+
+      function title(svg, value, subtitle) {
+        text(svg, 50, 62, value, { size: 38, weight: 700, anchor: 'start' });
+        if (subtitle) text(svg, 50, 98, subtitle, { size: 22, color: MUTED, anchor: 'start' });
+      }
+
+      function howItWorks(c) {
+        title(c.svg, 'How Firstcall works', "A sponsor's campaign pays for an agent's first call, and the token asks the campaign first.");
+        box(c, 50, 150, 300, 150, "Sponsor's issuer", ['signs a voucher per agent', 'off-chain, free']);
+        box(c, 520, 150, 280, 150, 'Agent', ['holds 0 tUSD8, 0 gas', 'signs this exact request'], { fill: AMBER });
+        box(c, 970, 150, 290, 150, 'x402 merchant', ['standard exact payment', 'changes nothing']);
+        box(c, 970, 410, 290, 150, 'Official facilitator', ['@x402/evm, unmodified', 'pays the gas'], { titleSize: 26 });
+        box(c, 520, 410, 280, 150, 'tUSD8', ['EIP-3009 transfer', 'asks the payer first'], { fill: AMBER });
+        box(c, 50, 410, 300, 150, 'Campaign envelope', ["one merchant's budget", 'payer, via ERC-1271'], { fill: AMBER, titleSize: 26 });
+        arrow(c, 352, 225, 516, 225, '1  voucher');
+        arrow(c, 802, 225, 966, 225, '2  payment', { dy: -14 });
+        text(c.svg, 884, 262, 'payer = envelope', { size: 19, color: MUTED });
+        arrow(c, 1115, 302, 1115, 406, '3  settle', { dx: 14, dy: 6, anchor: 'start' });
+        arrow(c, 968, 485, 804, 485, '4  transfer');
+        arrow(c, 518, 485, 354, 485, '5  allowed?');
+        text(c.svg, 436, 522, 'within the rules', { size: 19, color: MUTED });
+        text(c.svg, 50, 628, "The envelope approves only its own merchant, under the price cap, within the agent's quota,", {
+          size: 21,
+          color: MUTED,
+          anchor: 'start',
+        });
+        text(c.svg, 50, 660, 'for a voucher from the current issuer, signed for this exact request, before it expires.', {
+          size: 21,
+          color: MUTED,
+          anchor: 'start',
+        });
+      }
+
+      function systemDesign(c) {
+        title(c.svg, 'Firstcall system design', "The sponsor's keys stay with the sponsor; anyone can re-check every purchase from the chain.");
+        box(c, 40, 130, 560, 790, null, [], { dashed: true });
+        text(c.svg, 60, 168, 'Off-chain', { size: 24, weight: 700, anchor: 'start', color: MUTED });
+        box(c, 760, 130, 600, 790, null, [], { dashed: true });
+        text(c.svg, 780, 168, 'On-chain · QDay Aevum', { size: 24, weight: 700, anchor: 'start', color: MUTED });
+
+        box(c, 70, 190, 500, 140, 'Sponsor', ['web console or CLI', 'ECDSA + ML-DSA-65 keys, on its own machine', 'signs invite links'], { fill: AMBER });
+        box(c, 70, 390, 500, 160, 'Firstcall service (Next.js)', ['issuer: vouchers within the invite policy', 'official x402 facilitator · two demo merchants', 'ledger · console · verify page'], { titleSize: 26 });
+        box(c, 70, 610, 500, 120, 'Agent + @firstcall/sdk', ['0 tUSD8, 0 gas · createFirstcallFetch', 'journal: never pays twice'], { fill: AMBER, titleSize: 26 });
+        box(c, 70, 790, 500, 110, 'Anyone', ['Verify page · pnpm verify · check-live', 'reads the chain; holds no keys'], { dashed: true });
+
+        box(c, 790, 190, 250, 200, 'CampaignTreasury', ['owner · fixed home', 'ECDSA: pause, revoke', '+ ML-DSA-65: fund,', 'unpause, withdraw'], { fill: AMBER, titleSize: 24 });
+        box(c, 1105, 190, 235, 200, 'ML-DSA-65 verifier', ['eth-act bytecode,', 'Lean-proved,', 'unmodified'], { titleSize: 24 });
+        box(c, 790, 460, 250, 160, 'MerchantEnvelope', ['one per merchant', 'ERC-1271 payer', 'cap · quota · expiry'], { fill: AMBER, titleSize: 24 });
+        box(c, 1105, 460, 235, 160, 'Home address', ['unused funds only', 'never the owner'], { titleSize: 24 });
+        box(c, 790, 700, 250, 160, 'tUSD8', ['EIP-3009 transfer', 'asks the payer', 'through ERC-1271'], { fill: AMBER, titleSize: 26 });
+        box(c, 1105, 700, 235, 160, 'Merchants', ['paid only by', 'their own envelope'], { titleSize: 26 });
+
+        arrow(c, 572, 260, 786, 260, 'create · manage');
+        arrow(c, 320, 332, 320, 386, 'invite link', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 320, 608, 320, 554, 'voucher · x402 call', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 572, 500, 786, 760, null);
+        text(c.svg, 712, 588, 'settle', { size: 21 });
+        arrow(c, 1044, 300, 1101, 300, null);
+        text(c.svg, 1073, 280, 'verify', { size: 19 });
+        arrow(c, 915, 392, 915, 456, 'funds', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 1044, 372, 1170, 456, null);
+        text(c.svg, 1128, 420, 'returnHome', { size: 19, anchor: 'start' });
+        arrow(c, 915, 698, 915, 624, 'allowed?', { dx: 12, dy: 6, anchor: 'start' });
+        arrow(c, 1044, 790, 1101, 790, null);
+        text(c.svg, 1073, 770, 'pays', { size: 19 });
+        arrow(c, 572, 845, 786, 820, null, { dashed: true });
+        text(c.svg, 680, 870, 're-checks', { size: 21 });
+
+        text(c.svg, 50, 960, 'The server holds only the issuer, facilitator and demo-merchant keys. A stolen issuer key can buy only capped services from', {
+          size: 20,
+          color: MUTED,
+          anchor: 'start',
+        });
+        text(c.svg, 50, 988, "the campaign's merchants, and the sponsor revokes it with one cheap transaction.", { size: 20, color: MUTED, anchor: 'start' });
+      }
+
+      const wanted = new URLSearchParams(location.search).get('d');
+      document.fonts.load('700 28px Kalam').then(() => {
+        for (const [name, diagram] of Object.entries(diagrams)) {
+          if (wanted && wanted !== name) continue;
+          diagram.draw(canvas(diagram.width, diagram.height));
+        }
+        document.body.dataset.ready = 'true';
+      });
+    </script>
+  </body>
+</html>

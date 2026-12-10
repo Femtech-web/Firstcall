@@ -1,34 +1,35 @@
 # Firstcall demo film: brief
 
-**Length:** 3:00–3:30. **Style:** clean, cinematic, professional, simple, straightforward. Dark UI, slow cursor, one idea per shot, no music under the narration's key sentences.
+**Length:** 3:00–3:30. **Style:** clean, cinematic, professional, simple, straightforward, clear. Dark UI, slow cursor, one idea per shot, no music under the narration's key sentences. Record against production after the redeploy, in a fresh browser profile, at 1440×900.
 
-**Tone:** build on what QDay has made: Aevum, tUSD8 with ERC-1271 authorizations, x402, the coming Signet and Trellis. Never frame QDay as missing something.
+**Tone:** build on what QDay has made: Aevum, tUSD8 with ERC-1271 authorizations, x402, and the coming Signet and Trellis. Never frame QDay as missing something.
 
-**Honesty rule:** every number on screen comes from the live app or the explorer. Say "our test agents" and "demonstration merchants". Never imply customers or traction.
+**Honesty rule:** every number on screen comes from the live app, the explorer or `check-live`. Say "our test agents" and "demonstration merchants". Never imply customers or traction.
 
 ## Shots
 
 | # | Time | On screen | Narration |
 |---|---|---|---|
-| 1 | 0:00–0:15 | Home page hero, "The first call is on us." | "Pay-per-call APIs remove sign-ups, and with them the free trial. Firstcall brings the free trial back for AI agents on QDay." |
-| 2 | 0:15–0:35 | Scroll to "How it works", four cards | "A sponsor funds a campaign. A new agent gets a voucher. It buys from a standard x402 merchant, and the campaign contract pays, but only within the sponsor's rules. Then the sponsor sees exactly what its money bought." |
-| 3 | 0:35–1:20 | /try: highlight the agent balance "0 tUSD8 · 0 tQDAY", press **Run the agent**, timeline fills: 402 → sign → "sponsor paid … receipt verified" twice | "This agent was created in my browser a second ago. It holds nothing, not even gas. It asks for a voucher, gets HTTP 402 from two merchants, and pays with the sponsor's campaign. The official x402 facilitator settles each payment on Aevum." |
-| 4 | 1:20–1:35 | The final balance line, still 0 and 0; scroll to the brief | "Afterwards the agent still holds nothing. The merchants were paid by the sponsor, and the agent has its counterparty brief." |
-| 5 | 1:35–1:55 | Click a settlement hash → Aevum explorer tx: `transferWithAuthorization` from the envelope to the merchant | "On Aevum, tUSD8 asked the campaign's contract, through ERC-1271, whether this payment was allowed. It said yes because the merchant, the price, the agent and the quota all matched." |
-| 6 | 1:55–2:25 | Home page "Removing power is cheap. Granting it is not." list; open one reverted tx | "The rules are enforced by the token itself. A payment redirected elsewhere, an amount over the cap, a forged voucher, an exhausted quota: all reverted on-chain. Pausing costs thirty thousand gas with the sponsor's normal key. Unpausing, appointing an issuer or withdrawing also needs an ML-DSA-65 signature, verified on Aevum by a formally verified verifier, ready for QDay's post-quantum roadmap." |
-| 7 | 2:25–2:50 | /campaign: metrics, envelopes, purchases table, self-paid section | "The sponsor's ledger: purchases decoded from each settlement, activated agents, and, kept separate, agents that later paid with their own funds, only after their owner authorized it." |
-| 8 | 2:50–3:05 | Terminal: `pnpm verify demo` → "all checks passed" and the same totals | "Anyone can rebuild these numbers from Aevum, with no keys." |
-| 9 | 3:05–3:20 | Home page stats + URL | "Firstcall: customer acquisition for agent commerce on QDay. The first call is on us." |
+| 1 | 0:00–0:15 | Home hero, "The first call is on us." | "Pay-per-call APIs removed the sign-up, and with it the free trial. Firstcall brings the free trial back for AI agents on QDay: a sponsor pays for their first calls." |
+| 2 | 0:15–0:35 | The three value cards, then the comparison table | "A sponsor funds access, controls the spending, and measures the result. Agents start with nothing, merchants change nothing, and the money can only go to the merchants the sponsor chose." |
+| 3 | 0:35–0:55 | /sponsor: the merchant rows, allocation, price cap, calls per agent, reserve, end date, home address; the review panel | "Launching a campaign is one form and two wallet confirmations. The budget is split into one envelope per merchant, and each envelope is the most that merchant can ever receive." |
+| 4 | 0:55–1:45 | /try from the judges' invite link: the agent holds 0 and 0. Press Run; the four steps tick: access approved, record checked, document read, brief ready. Then "You paid 0 · Sponsor paid 0.03" | "This agent was created in my browser a moment ago. It holds no tokens and no gas. It is vetting a counterparty: it buys an on-chain lookup and a document extract from two x402 merchants. The sponsor's campaign pays both, on Aevum. I paid nothing." |
+| 5 | 1:45–2:00 | Scroll the brief: the assessment, sources, limitations, evidence; click "Download evidence .json" | "What I get is a brief I can use, with its sources, its limits, and the merchants' signed receipts." |
+| 6 | 2:00–2:20 | Click "verify this purchase" → /verify: six green checks | "Anyone can check any purchase. My browser reads it straight from Aevum: paid by the campaign's envelope, to that envelope's own merchant, for this agent, for this exact request, in its first quota slot. tUSD8 checked all of it through ERC-1271 before paying." |
+| 7 | 2:20–2:45 | /campaign: metrics, merchants, authority panel; hover Pause and Return funds home | "The sponsor sees what it bought. Removing power is cheap: pause, revoke, close or send everything home with the normal key. Granting power, funding or withdrawing also needs an ML-DSA-65 signature, verified on Aevum by a formally verified verifier." |
+| 8 | 2:45–3:05 | Terminal: `node scripts/check-live.mjs` scrolling to "13/13 claims hold" | "Every claim on this page can be checked from a clone, with no key: thirteen of thirteen hold, read live. Two independent examiners attacked it; both passed it." |
+| 9 | 3:05–3:20 | Home hero + URL | "Firstcall. Customer acquisition for agent commerce on QDay. The first call is on us." |
 
 ## Facts to use (all checkable)
 
 | Fact | Source |
 |---|---|
-| Agents start with 0 tUSD8 and 0 tQDAY | /try balance line; EVIDENCE AC-1 |
-| Settled by unmodified `@x402/evm` 2.33.0 | EVIDENCE AC-2 |
-| Rule violations reverted by tUSD8 | Home page list; EVIDENCE AC-4..7 |
+| Agents start with 0 tUSD8 and 0 tQDAY | /try; EVIDENCE AC-1 |
+| Settled by the unmodified official `@x402/evm` 2.33.0 | EVIDENCE AC-2 |
+| Rule violations reverted by tUSD8 itself | `check-live`; EVIDENCE AC-4 to AC-7 |
 | Pause about 30k gas; hybrid actions about 3.83M gas | EVIDENCE "Measured costs" |
-| ML-DSA-65 verifier: eth-act, formally verified, 57/57 vectors | docs/PQ.md |
-| Numbers in the ledger = `pnpm verify demo` | EVIDENCE AC-17 |
+| ML-DSA-65 verifier: eth-act, formally verified, unmodified, 57/57 vectors | docs/PQ.md; `check-live` |
+| Two independent examinations, both PASS (strong) | examiner/README.md |
+| `check-live` 13/13 | `node scripts/check-live.mjs` |
 
 Do not say: "users", "customers", "traction", "quantum-proof", "secure against quantum computers".

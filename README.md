@@ -51,6 +51,8 @@ On QDay a new agent also starts with no tUSD8 and no gas, and a new merchant sta
    - purchases those agents later paid for themselves, kept apart from sponsored ones.
 6. **When the sponsorship runs out, the agent stops** unless its owner signed a spend authorization. There is no silent spending.
 
+![How Firstcall works: the sponsor's issuer gives an agent a voucher, the agent pays a standard x402 merchant with the campaign envelope as payer, the official facilitator settles, and tUSD8 asks the envelope through ERC-1271 before moving any money](docs/media/how-it-works.png)
+
 The envelope approves a payment only if every rule holds ([`MerchantEnvelope.sol`](contracts/evm/src/MerchantEnvelope.sol)):
 
 ```solidity
@@ -115,27 +117,9 @@ Every row has its transactions in [docs/EVIDENCE.md](docs/EVIDENCE.md), mapped t
 
 ## How it works
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as Agent (0 balance)
-    participant I as Sponsor's issuer
-    participant M as x402 merchant
-    participant F as Official facilitator
-    participant T as tUSD8
-    participant E as Campaign envelope
-    A->>I: invite + agent address
-    I-->>A: voucher (EIP-712, off-chain, free)
-    A->>M: GET /service
-    M-->>A: 402 Payment Required (tUSD8 on Aevum)
-    A->>M: exact payment, payer = envelope, signed for this request
-    M->>F: verify + settle
-    F->>T: transferWithAuthorization(from = envelope, …, bytes)
-    T->>E: isValidSignature? (ERC-1271)
-    E-->>T: yes, only within the sponsor's rules
-    T-->>M: paid
-    M-->>A: result + signed delivery receipt
-```
+![Firstcall system design: off-chain, the sponsor keeps its ECDSA and ML-DSA-65 keys and uses the console or CLI, the Firstcall service runs the issuer, facilitator and two demo merchants, the agent uses the SDK, and anyone can re-check; on-chain, the campaign treasury funds one envelope per merchant, verifies ML-DSA-65 for power-granting actions, returns unused funds only to the home address, and tUSD8 asks the envelope before paying a merchant](docs/media/system-design.png)
+
+The diagrams are drawn from [`docs/diagrams/diagrams.html`](docs/diagrams/diagrams.html).
 
 - **One envelope per merchant.** Each is a small clone holding that merchant's allocation. Its balance is the most that merchant can ever receive, so a colluding merchant can take at most its own envelope.
 - **Quotas live in the token.** The payment nonce is `keccak(treasury, agent, index)` with `index < usesPerAgent`. tUSD8's own nonce registry stops reuse, so no per-agent state is needed.
@@ -279,7 +263,7 @@ The demo campaign runs on factory v2 (source at commit `ab03221`), which lacks o
 | `apps/cli/` | `pnpm firstcall`: keys, campaigns, owner actions, invites, and the recorded live scenarios |
 | `scripts/` | `check-live.mjs`, `deploy/`, `keys/`, `validation/` (Shanghai opcodes, bytecode match) |
 | `deployments/` | Addresses, campaign records and invites |
-| `docs/` | [SPEC](docs/SPEC.md), [EVIDENCE](docs/EVIDENCE.md), [JUDGING](docs/JUDGING.md), [PQ](docs/PQ.md), and `results/`: every recorded live run |
+| `docs/` | [SPEC](docs/SPEC.md), [EVIDENCE](docs/EVIDENCE.md), [JUDGING](docs/JUDGING.md), [PQ](docs/PQ.md), `diagrams/` (the source of the diagrams), and `results/`: every recorded live run |
 | `examiner/` | Two independent examinations, with their own tools and reports |
 
 ## License
