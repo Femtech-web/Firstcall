@@ -9,3 +9,8 @@ broadcast/
 .next/
 .vercel/
 .firstcall/
+contracts/out/
+contracts/cache/
+examiner/data/*-pk.txt
+examiner/data/*private*
+examiner/data/mldsafv/

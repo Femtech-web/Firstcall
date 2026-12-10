@@ -1,0 +1,356 @@
+{
+  "at": "2026-12-10T17:45:27.923Z",
+  "rpc": "https://rpc-test.qday.info",
+  "treasury": "0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+  "fromBlock": "5355019",
+  "toBlock": "5358662",
+  "envelopes": [
+    {
+      "envelope": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "closed": false,
+      "funded": "1800000",
+      "paidToMerchant": "100000",
+      "returnedToTreasury": "0",
+      "balance": "1700000"
+    },
+    {
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "closed": false,
+      "funded": "900000",
+      "paidToMerchant": "120000",
+      "returnedToTreasury": "0",
+      "balance": "780000"
+    }
+  ],
+  "sponsored": [
+    {
+      "tx": "0x736b9eec1e695449f52a42cbd4db6dcbabce239b552742d4b1c7e767dc2cda69",
+      "block": "5355201",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xd0fcA439095c8Ed73b0DE8a57C32D1e7868c0B9e",
+      "index": 0,
+      "requestHash": "0x28e10f1484a8d99a2e866b8d2dba010eb3e6e89cbc208d87cab4102acc569246",
+      "nonce": "0x5417b980ca3daa8e509ce1c4b34da3f3a3d4881cdac9b7b9fde667de62786b4e",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c",
+      "block": "5355336",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0x4c9C04B0A64689479bC921a58771EfC21DAb97a3",
+      "index": 0,
+      "requestHash": "0x28e10f1484a8d99a2e866b8d2dba010eb3e6e89cbc208d87cab4102acc569246",
+      "nonce": "0xd3504b097e36bdba3fa8125b3820a9776800ed3b3bc4c8180f0d370d11398335",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb",
+      "block": "5355521",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+      "index": 0,
+      "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+      "nonce": "0xab47a889344771afce35c1c8682fa9c17afc5d0ccf60c70f44053e2ec3948f6a",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x291a017f0b4dd5115244a82ebd9473bd21bce83ecc7566f0bfe5f8bc942c2f45",
+      "block": "5355537",
+      "envelope": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "amount": "20000",
+      "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+      "index": 0,
+      "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+      "nonce": "0xab47a889344771afce35c1c8682fa9c17afc5d0ccf60c70f44053e2ec3948f6a",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0xafd219105ff9a4fd98baef99bc1c236581d589bd6c8afe1e555c8e1b8751b20d",
+      "block": "5355671",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+      "index": 1,
+      "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+      "nonce": "0xe71c377ddeca988991ab8f1a2955688f6ce293c0cac858a3c88e20f9380e1247",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0xb7bd33c82c1339227e965fe267f8c1ef41a77c4e2ff957f68008d2ac1be386f9",
+      "block": "5355680",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+      "index": 2,
+      "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+      "nonce": "0xf52fe984ec70d34e412ae8f5d42e214a42c26f6d8001084390fabc24336e4fee",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+      "block": "5355897",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+      "index": 0,
+      "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+      "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x533c2b1f5566ea5f9ea023e03278a2367f218276d59e3b2e56ca4f5bacd5977a",
+      "block": "5355914",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+      "index": 1,
+      "requestHash": "0xb7801165d7b680c53118cdf07b7886a00dd57e209206d8aaf6a14dcfd24c3ba4",
+      "nonce": "0xe624239008f05a0c574ac9812887baee1dd585ab53521bcd483b4dbad90c81c7",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x69f20fdac7afdd95d4d4763756df42e57b6fa2cf52d980615dbc2a002e866ec7",
+      "block": "5355934",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+      "index": 2,
+      "requestHash": "0xe62faec9cd7143efefcd1cfe916f02906e6e0e4b9ff23a0109fc029233d63796",
+      "nonce": "0xdda5d94fa5b5cb8327a6f5b69b7d9c72a73e03c349968e1a3e90f1474c23df20",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x84d15815706d35e6ae41135e3b4ea7a3fc69c039c7657552a1874bfcb9797321",
+      "block": "5355989",
+      "envelope": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "amount": "20000",
+      "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+      "index": 0,
+      "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+      "nonce": "0x76b7aa86bbcf460371e8c962bdcbe373c257dd7d6a12b6fe4faa071faa6f541a",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0xb00ee29b5bc855c688557f7b77cc84e8432f01ee0116e6de9e19fe2b4598b7df",
+      "block": "5356373",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xc11134B4580F444D52D7f0080E0B726a0afbf999",
+      "index": 0,
+      "requestHash": "0x926cdb1c94c930bf3a6403b24c5b103c745f54a155e12643676d538e12032e7b",
+      "nonce": "0xcd7dfc4238f6594d90f462eb081f21526f4b9d5016a2e94d382f272d4b692bda",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x0daaf7f7334a027dbc7ae1a2197c3b3dbe04daba45daa2ba213001f4cd26e243",
+      "block": "5356388",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0x6D80d526Ed075FB99DC242B5C515dfFD3165EDE3",
+      "index": 0,
+      "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+      "nonce": "0xa5d0ad9bbede9b29b541aea8cba614b424ea3ac985ff9f8507c6bfe5ce64239b",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x24df4fd9e6a9d95aacd643771fb6e0f44e833ca5b257fd9635c57df608bdb3eb",
+      "block": "5358408",
+      "envelope": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "amount": "20000",
+      "beneficiary": "0x62Bf033347675726023b395C26A1a2b4dB4c9492",
+      "index": 0,
+      "requestHash": "0xc62b9e7e2f7e68d7a23f97969b0238f782273d46636ab6df494ed50d6d1c679e",
+      "nonce": "0x58f5cbec6e61273e444e7cf8a8d6735405037d675646cbcd075f7ff29cdf5fe1",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x68b1746c8f523452e1ff03219ed3f274cc918cddb27ba078574e649141b51ef5",
+      "block": "5358624",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xefbc7DE5DE8F6E3968F8019d7f6BEc9935CA3E29",
+      "index": 0,
+      "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+      "nonce": "0xa6917e54293514fdec97789237d60c8e3d9d0aec594c85c777789a7f464685ed",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x1a9ef507172e1dda458bdcc3472de799d7565880c1f8f49b4c03236080c47dd5",
+      "block": "5358632",
+      "envelope": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "amount": "20000",
+      "beneficiary": "0xefbc7DE5DE8F6E3968F8019d7f6BEc9935CA3E29",
+      "index": 0,
+      "requestHash": "0xc62b9e7e2f7e68d7a23f97969b0238f782273d46636ab6df494ed50d6d1c679e",
+      "nonce": "0xa6917e54293514fdec97789237d60c8e3d9d0aec594c85c777789a7f464685ed",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0xaf9c6a3bd6d9c9bac6fe10fa662a933d854920368eeae4587d2536b668c5a9b8",
+      "block": "5358647",
+      "envelope": "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "beneficiary": "0xaD6AcC2e5BA4F2208E8346285E515eDdDc345bb7",
+      "index": 0,
+      "requestHash": "0x00c0bd33e206eace6f76194776e19124ef8f393f236af85f577cfbec18642ca1",
+      "nonce": "0xd73521c6e4e170295019129a93e21e577d5dacf016ead5d45d03abcc3fa13d65",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    },
+    {
+      "tx": "0x3d370682ebcae7178496ce0e6392b3549e6c5be8a6456ef4fd42af9cc6aa77b0",
+      "block": "5358653",
+      "envelope": "0xcfB4BEE6194430888E4A44AD54727e7b90A7D442",
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "amount": "20000",
+      "beneficiary": "0xaD6AcC2e5BA4F2208E8346285E515eDdDc345bb7",
+      "index": 0,
+      "requestHash": "0x392ddb145b77d3af82223066b34790ae8d97a844328024f100bd6c4a8b5f7306",
+      "nonce": "0xd73521c6e4e170295019129a93e21e577d5dacf016ead5d45d03abcc3fa13d65",
+      "callKind": "eip3009-1271",
+      "topLevelToToken": true,
+      "nonceMatchesBeneficiary": true
+    }
+  ],
+  "activations": [
+    {
+      "beneficiary": "0xd0fcA439095c8Ed73b0DE8a57C32D1e7868c0B9e",
+      "firstTx": "0x736b9eec1e695449f52a42cbd4db6dcbabce239b552742d4b1c7e767dc2cda69",
+      "firstBlock": "5355201"
+    },
+    {
+      "beneficiary": "0x4c9C04B0A64689479bC921a58771EfC21DAb97a3",
+      "firstTx": "0x6ce31e4f22646d9447a65aca26e62a2f079467ae3d9f81c0d4e3df130c68c04c",
+      "firstBlock": "5355336"
+    },
+    {
+      "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+      "firstTx": "0xa2bd5a91563124aeb4ab77197725a8b9dc54b2d8e8b5f1751651685ae8c147fb",
+      "firstBlock": "5355521"
+    },
+    {
+      "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+      "firstTx": "0xf3baf07b567473ca1acd8f45a846c273eee929e3d2f8e8c2075651f238c018e6",
+      "firstBlock": "5355897"
+    },
+    {
+      "beneficiary": "0xc11134B4580F444D52D7f0080E0B726a0afbf999",
+      "firstTx": "0xb00ee29b5bc855c688557f7b77cc84e8432f01ee0116e6de9e19fe2b4598b7df",
+      "firstBlock": "5356373"
+    },
+    {
+      "beneficiary": "0x6D80d526Ed075FB99DC242B5C515dfFD3165EDE3",
+      "firstTx": "0x0daaf7f7334a027dbc7ae1a2197c3b3dbe04daba45daa2ba213001f4cd26e243",
+      "firstBlock": "5356388"
+    },
+    {
+      "beneficiary": "0x62Bf033347675726023b395C26A1a2b4dB4c9492",
+      "firstTx": "0x24df4fd9e6a9d95aacd643771fb6e0f44e833ca5b257fd9635c57df608bdb3eb",
+      "firstBlock": "5358408"
+    },
+    {
+      "beneficiary": "0xefbc7DE5DE8F6E3968F8019d7f6BEc9935CA3E29",
+      "firstTx": "0x68b1746c8f523452e1ff03219ed3f274cc918cddb27ba078574e649141b51ef5",
+      "firstBlock": "5358624"
+    },
+    {
+      "beneficiary": "0xaD6AcC2e5BA4F2208E8346285E515eDdDc345bb7",
+      "firstTx": "0xaf9c6a3bd6d9c9bac6fe10fa662a933d854920368eeae4587d2536b668c5a9b8",
+      "firstBlock": "5358647"
+    }
+  ],
+  "selfPaid": [
+    {
+      "tx": "0x5a3ae849438cbaffaa04a4600b5a2c4a5ad350eef250f4c7809d94dbc3560132",
+      "block": "5355769",
+      "beneficiary": "0x20CFA8495696B8728Fb6A955532d1674A3f604E2",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "kind": "eip3009"
+    },
+    {
+      "tx": "0xd9d41ab4cf0cd5e1b086b9007d59ba1960172c7992808101dea2ffba1d19993c",
+      "block": "5355953",
+      "beneficiary": "0xf280D0b40F8a8EF690a8A2e715374145665B2877",
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "amount": "10000",
+      "kind": "eip3009"
+    }
+  ],
+  "totals": {
+    "sponsoredPurchases": 17,
+    "sponsoredSpend": "220000",
+    "activatedAgents": 9,
+    "verifiedSelfPaidPurchases": 2,
+    "verifiedSelfPaidSpend": "20000",
+    "agentsWithSelfPaid": 2,
+    "unverifiedTransfers": 0,
+    "treasuryBalance": "300000",
+    "envelopeBalances": "2480000",
+    "unusedBudget": "2780000"
+  },
+  "perMerchant": [
+    {
+      "merchant": "0xa3EED1e615F13715223F8ec83405AB7D5b51a2Bb",
+      "sponsored": "100000",
+      "selfPaidVerified": "0"
+    },
+    {
+      "merchant": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+      "sponsored": "120000",
+      "selfPaidVerified": "20000"
+    }
+  ]
+}

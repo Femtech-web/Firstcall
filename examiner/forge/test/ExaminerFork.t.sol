@@ -280,8 +280,9 @@ contract ExaminerFork is Test {
         t.tightenLimits(MX, 20_001, 3);
         vm.expectRevert(CampaignTreasury.NotATightening.selector);
         t.tightenLimits(MX, 20_000, 4);
+        uint64 e0 = t.end();
         vm.expectRevert(CampaignTreasury.BadEnd.selector);
-        t.shortenEnd(t.end() + 1);
+        t.shortenEnd(e0 + 1);
         vm.expectRevert(CampaignTreasury.NotFactory.selector);
         t.bootstrap(new CampaignTreasury.EnvelopeSpec[](0));
         vm.expectRevert(MerchantEnvelope.NotTreasury.selector);

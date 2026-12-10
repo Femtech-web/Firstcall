@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-10T17:42:24.883Z",
+  "treasury": "0xbEEAe6990700a74897071BaD20413b71FfCE514F",
+  "caller": "0x618a84e3f3Fe58D2397a2E9e92612F6950a49533",
+  "callerIsOwner": false,
+  "home": "0xC46F95BaD41e01c62b2cC110D0eC8213749dA6ca",
+  "homeEqualsOwner": false,
+  "chainTime": "1796924517",
+  "endPlusGrace": "1796918839",
+  "tx": "0xf7e7c9b8797b710d14677cf62832955e7b5bb33a7d612a7a8b68a2da4da6e84c",
+  "status": "success",
+  "gasUsed": "137495",
+  "before": {
+    "campaign": "50000",
+    "home": "0",
+    "caller": "0"
+  },
+  "after": {
+    "campaign": "0",
+    "home": "50000",
+    "caller": "0"
+  },
+  "ok": true
+}

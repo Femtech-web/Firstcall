@@ -1,0 +1,40 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 5.78s
+Compiler run successful!
+Ran 24 tests for test/ExaminerFork.t.sol:ExaminerFork
+[PASS] test_A01_ownerAlone_withdrawToSelf_junkPQ() (gas: 3887691)
+[PASS] test_A02_ownerAlone_withdraw_emptyPQ_and_wrongKey() (gas: 1624885)
+[PASS] test_A03_ownerAlone_everyHybridActionRefused() (gas: 38988617)
+[PASS] test_A04_ownerAlone_replayLiveHybridSignatures() (gas: 22742907)
+[PASS] test_A05_ownerAlone_returnHomeOnlyToHome() (gas: 313002)
+Logs:
+  returnHome by owner moved to HOME: 2880000
+[PASS] test_A06_ownerAlone_closeEnvelopeOnlyBackToTreasury() (gas: 60794)
+[PASS] test_A07_envelopeCannotPayAnyoneElse_anySignatureShape() (gas: 127255)
+[PASS] test_B01_stranger_everythingRefused_returnHomeOnlyAfterGrace() (gas: 418156)
+[PASS] test_B02_envelopeImplementationIsUninitialized() (gas: 106917)
+[PASS] test_C01_demo_validRedemptionSettles_thenBindingAttacks() (gas: 504257)
+Logs:
+  gas for a sponsored settlement (fork, incl. call overhead): 98185
+[PASS] test_C02_demo_voucherAndSignerBinding() (gas: 541132)
+[PASS] test_C03_demo_expiryAndState() (gas: 230703)
+[PASS] test_C04_demo_revokeKillsVoucher_cheap() (gas: 85422)
+Logs:
+  revokeIssuer gas (call, warm-ish): 4848
+[PASS] test_C05_demo_closedEnvelopeRefuses() (gas: 96344)
+[PASS] test_C06_demo_otherTokenEntryPoints() (gas: 288379)
+[PASS] test_C07_demo_frontRunStillPaysMerchant() (gas: 137126)
+[PASS] test_C08_demo_settleViaWrapper() (gas: 243130)
+[PASS] test_D01_myCampaign_hybridPositivePaths_andReplayBinding() (gas: 37851454)
+Logs:
+  hybrid unpause gas (fork): 3760925
+[PASS] test_D02_myCampaign_revokeThenReappointSameIssuer_oldVoucherDead() (gas: 12329470)
+[PASS] test_D03_myCampaign_voucherAcrossCampaigns() (gas: 15549269)
+[PASS] test_D04_myCampaign_reopenResetsQuota() (gas: 12639042)
+[PASS] test_D05_myCampaign_fundClosedEnvelope_returnHomeMissesIt() (gas: 12216923)
+Logs:
+  left in closed envelope after permissionless returnHome: 250000
+[PASS] test_D06_myCampaign_brokenVerifier_returnHomeStillWorks() (gas: 16440922)
+[PASS] test_D07_factory_homeIndependenceIsOnlyAddressInequality() (gas: 8306148)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 7.29s (47.81s CPU time)
+Ran 1 test suite in 7.30s (7.29s CPU time): 24 tests passed, 0 failed, 0 skipped (24 total tests)

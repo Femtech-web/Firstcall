@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.30.2",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm --filter @firstcall/ledger verify"
+    "verify": "pnpm --filter @firstcall/ledger exec tsx src/verify.ts"
   }
 }

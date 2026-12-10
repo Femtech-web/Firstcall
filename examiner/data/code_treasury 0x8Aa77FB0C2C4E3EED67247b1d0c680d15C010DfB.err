@@ -1,0 +1,6 @@
+error: the following required arguments were not provided:
+  <WHO>
+
+Usage: cast code --rpc-url <URL> <WHO>
+
+For more information, try '--help'.

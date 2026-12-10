@@ -256,3 +256,15 @@ Cut order if late: LLM → third merchant → analytics polish → explorer veri
   - ZKNox ETHDILITHIUM (MIT; our Shanghai patch listed line by line) or eth-act `ml-dsa-fv` (Apache-2.0, unmodified bytecode)
   - Aevum Starter Kit patterns (MIT, PQA Labs)
 - None of the authors' earlier pq-verify code is used. All of this goes in NOTICE.md.
+
+## 15. Revisions during the build (v1.1, 2026-12-10)
+
+Recorded here so the examiner can check the implementation against what was actually decided:
+
+1. **Home independence (owner requirement).** `returnHome` needs only the operational key, so the home must differ from the owner. The treasury enforces this at creation, in `setHome` and in `rotateOwner`. Factory v1 lacked it and is superseded; the smoke campaign shows why.
+2. **Delivery receipts (x402 #3006).** The official privacy-minimal receipt does not bind amount, asset, payee or request. Merchants also issue a Firstcall EIP-712 delivery receipt binding merchant, asset, amount, payer, beneficiary, request hash, response hash, transaction and payment id. The SDK rejects any delivery whose receipt does not match what it paid for.
+3. **Payment id.** `fc_` + keccak(payer, nonce). The nonce alone repeats across envelopes, because tUSD8 scopes nonces per payer.
+4. **AC-13 wording.** One settlement per request under retries. A merchant replays its cached response. After a cache loss it re-runs the service without a new charge, but only against chain evidence (sponsored: the signed request hash in calldata) or its own signed receipt (self-paid).
+5. **Time.** Payment windows use wall-clock time. Aevum's latest block timestamp was observed up to 496 s behind real time, and facilitators judge windows by their own clocks.
+6. **Own-funds budget.** Spending is derived from the journal, counting only nonces tUSD8 shows as used, so it survives restarts.
+7. **Verifier gate V outcome.** V-b was chosen: eth-act opt-v3, unmodified, with the key-exclusivity argument and tests in [PQ.md](PQ.md). V-a (patched ZKNox) was not needed.
