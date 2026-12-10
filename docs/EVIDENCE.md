@@ -2,7 +2,7 @@
 
 Every acceptance criterion in [SPEC.md](SPEC.md) §10, with how it is checked, the live evidence on Aevum testnet (chain 44005), the measured result, and what it does not prove. All transactions are on <https://explorer-test.qday.info>. Recorded runs are in [`docs/results/`](results/); `pnpm verify demo` rebuilds the accounting from chain data with no keys.
 
-Scope: every live run used our own wallets: test agents, a test owner and our two demonstration merchants. This is evidence that the mechanism works, not that anyone wants it.
+Scope: almost every live run used our own wallets: test agents, a test owner and our two demonstration merchants. The rest came from two independent examiner agents and one invited reviewer ([who made which purchases](#who-made-these-purchases)). This is evidence that the mechanism works, not that anyone wants it.
 
 ## Contracts (source-verified on the explorer)
 
@@ -14,6 +14,7 @@ Scope: every live run used our own wallets: test agents, a test owner and our tw
 | Demo campaign treasury | [0x8Aa77FB0…0DfB](https://explorer-test.qday.info/address/0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB) | Created in [0x1241…ac0b](https://explorer-test.qday.info/tx/0x1241196b684bcfa2c73cf79545a2e9cd0fbe275fa9b6e2c5af86d34bfca7ac0b) |
 | ML-DSA-65 verifier (eth-act bytecode, unmodified) | [0x481f0779…6530](https://explorer-test.qday.info/address/0x481f077908e9f3a12b0d86272baf892194f06530) | keccak of code `0x4ee1e67b…aa01`, equal to upstream `MlDsaOpt/65/opt.hex` |
 | IPQVerifier adapter | [0xbbc2b6e9…8415](https://explorer-test.qday.info/address/0xbbc2b6e9cd9f9e557a6d9bcb4ac6aaf70d8b8415) | Fails closed; 8M gas cap per verification |
+| Judges' campaign treasury (v3) | [0xB7233f39…aF66](https://explorer-test.qday.info/address/0xB7233f3915A9aA759684acCC985939a6EF91aF66) | Created in [0xaabc…2efc](https://explorer-test.qday.info/tx/0xaabce9137bbbd3308650beecffe4ed520653ee72895369b531c53cecff382efc) (3,195,581 gas); 1.0 tUSD8, 0.2 in reserve; reached by an owner-signed invite link |
 | CampaignFactory v1 (superseded) | [0x2773d464…403B](https://explorer-test.qday.info/address/0x2773d464C7A5b06c82fB51B2709ef762eF8B403B) | Allowed home == owner; used only by the smoke campaign |
 
 ## Acceptance criteria
@@ -45,6 +46,10 @@ Scope: every live run used our own wallets: test agents, a test owner and our tw
 
 ## Independent examination findings and what we did
 
+Both reports, with the examiners' own tools, are in [`examiner/`](../examiner/README.md).
+
+### Round 1: specification conformance
+
 | Severity | Finding | Response |
 |---|---|---|
 | Medium | `fundEnvelope` accepted a closed envelope, and a stranger's `returnHome` skipped closed envelopes, so funds there needed the owner to recover them | Fixed in v3: funding a closed envelope reverts (`EnvelopeIsClosed`), and `returnHome` sweeps every envelope. Forge `test_fundingAClosedEnvelopeIsRefused`, `test_permissionlessReturnHomeSweepsClosedEnvelopes`. Live in `fixcheck-v3`: funding a closed envelope reverted [0xb25d…053e](https://explorer-test.qday.info/tx/0xb25d34ccfd24612f4bf2feb9042560355b43bf4796ae0334b76474c69999053e); stray tokens were sent to the closed envelope [0xad68…df2f](https://explorer-test.qday.info/tx/0xad68bce3fe823b63a21acc73bbbddf7d4442f947bbfe2bb1952c642f6a91df2f); a stranger's returnHome swept it, so home received the full 0.031 tUSD8 [0xe7dd…b0e4](https://explorer-test.qday.info/tx/0xe7ddc28f05c2b244df73ba212f89d33d4b3b57bf7889cb2b0408734365b3b0e4) |
@@ -56,6 +61,69 @@ Scope: every live run used our own wallets: test agents, a test owner and our tw
 | Info | Reopening an envelope starts agents' quotas again at that merchant | Documented (SPEC §15.9, README limits) |
 | Info | "Home" independence is home ≠ owner, not proof that home belongs to the funder | SPEC wording corrected |
 
+### Round 2: security
+
+| Severity | Finding | Response |
+|---|---|---|
+| Medium (disclosed in SPEC §7) | The public demo invite lets anyone mint vouchers with fresh keys; the only throttle was in memory per server instance, so the demo budget could be drained within an hour | The demo envelopes were closed (ECDSA, [0xab42…29b3](https://explorer-test.qday.info/tx/0xab424ea3b005c6d64e3e4633587f55eb0ba1cdee47cb6b28d47942559c4029b3), [0x086a…bc91](https://explorer-test.qday.info/tx/0x086a7c75e9be2b2960c22d4c95d7f6556d9fdb2b61e8568eabcc9869453abc91), 67,221 gas each). They were reopened smaller through hybrid `openEnvelope`: Page Extract 0.80 ([0x0ddf…1dde](https://explorer-test.qday.info/tx/0x0ddf457528a3e899d6fdc631b6bce9a9e962e38792db2fc645cda666d5021dde)) and Aevum Lookup 0.40 ([0x6710…8837](https://explorer-test.qday.info/tx/0x6710d7c5df4894f7d6901562f7c30063c9584b96536160f8f8ea44393a7f8837)), about 4.05M gas each. 1.49 tUSD8 stays in the treasury. The issuer now stops admitting agents once the campaign's sponsored spend in the last hour, read from Aevum, reaches 0.6 tUSD8, a limit that holds across server instances. Judges get their own campaign and invite. Record: [demo-manage.json](results/live/demo-manage.json) |
+| Low | Page Extract: IPv4-mapped IPv6 and NAT64 forms passed the private-address check, and DNS could answer differently between the check and the fetch | The check covers mapped, compatible, NAT64, 6to4 and Teredo forms. The connection resolves and checks in one lookup, so it can't be rebound. The 2 MB cap is enforced while streaming. [`extract.test.ts`](../apps/web/test/extract.test.ts), 3/3 |
+| Low | The facilitator answered 500 to a non-JSON body | It now answers 400; payee checks no longer throw on malformed addresses |
+| Confirmed | MCOPY unreachable for the sponsor's key | On a Shanghai node the live verifier returned valid with 0 MCOPY executions (3,798,956 gas); none of the key's 30 ExpandA instances needs the sixth SHAKE128 block |
+
+## Invite links
+
+A campaign owner signs an EIP-712 `InvitePolicy` (campaign, invite-code hash, voucher lifetime, expiry) in the console, or with `pnpm firstcall invite`. The hosted issuer honours a link only if the signer is the campaign's on-chain owner and the hosted issuer is the campaign's current issuer. The judges' invite ([deployments/invites/judges.json](../deployments/invites/judges.json)) was run end to end through the web app: a fresh agent holding 0 tUSD8 and 0 tQDAY got a voucher, then bought Aevum Lookup ([0x55dd…30e9](https://explorer-test.qday.info/tx/0x55dd8375a5130bab1ae8a89e7e242293ee38b3039266b42fc203d4937df730e9)) and Page Extract ([0xa8f0…0b71](https://explorer-test.qday.info/tx/0xa8f05c97af0c78b82f50be59b5e1608cc695f3388935afbc5cd003619b750b71)) from the judges' campaign.
+
+## Who made these purchases
+
+| Source | What it is | Purchases |
+|---|---|---|
+| Our test agents | Keys we generated, run by the CLI, scenario scripts, the hosted app and our browser tests | Nearly all of them |
+| Examiner, round 1 | A separate agent, independent of the implementation, with a key it generated | 2 sponsored ([lookup 0xe3ad…](https://explorer-test.qday.info/tx/0xe3ad90), on the demo campaign) |
+| Examiner, round 2 | A separate agent; it requested 3 vouchers only to measure the rate limit | 0 |
+| Invited reviewer | An outside reviewer we asked to try the live app in a fresh browser | 2 sponsored: [0x1902…34e0](https://explorer-test.qday.info/tx/0x1902a275d96f88dbe144bca95ee65a4c310cba7bf33a383c80b8afd0b61b34e0), [0xaffc…b1d1](https://explorer-test.qday.info/tx/0xaffcef501bac4e6776ed15e2d4c8f200e6b664e27a2e9d4f3959e59138e7b1d1) |
+| Organic users or merchants | — | None yet |
+
+## Alternatives, measured where we could
+
+| | Send tUSD8 to each agent | Merchant free tier (API keys) | Charge, then rebate | Firstcall campaign |
+|---|---|---|---|---|
+| Sponsor setup | One transfer per agent, up front | Not possible for a third party | The merchant's own rebate system | Two transactions (approve, create: about 3.2M gas) for any number of agents; invite links are off-chain signatures |
+| Merchant changes | None | Sign-up, keys, quotas | Rebate accounting | None: standard x402 |
+| Agent needs | A wallet | An account | Funds before the first call | A key; 0 tUSD8, 0 gas |
+| Cost per first call | Transfer gas + the price | The merchant's serving cost | The price, refunded later | The price; settlement gas of 110–143k, paid by the merchant's facilitator |
+| Most a sponsor can lose | Everything sent, spendable anywhere | — | — | Each merchant's envelope balance, payable only to that merchant |
+| Unused funds | Stay with the agents | — | — | Return to the sponsor's fixed home, by anyone after the end |
+| Settlement time | One block | Instant (no settlement) | Two settlements | One settlement; see [Performance](#performance) |
+
+## Performance
+
+The figures are wall-clock times on the production deployment, measured from Europe.
+
+**Before** ([baseline](results/perf/)):
+
+| Measurement | Result |
+|---|---|
+| Home page, cold | 42.0 s, because the page waited for the ledger to be rebuilt |
+| `/api/ledger`, cold | 28.6 s |
+| Warm pages | 0.4–0.7 s |
+| Agent run, end to end | 80 s |
+| Lookup, from plan to paid | 39.5 s |
+| Extract, from plan to paid | 31.7 s |
+
+**Changes:**
+- The home page is static; its live stats load afterwards and show their age.
+- The ledger is cached for 15 s and served stale while it refreshes. It is read through the explorer's index with bounded parallelism, and each settlement's calldata is decoded once.
+- The CDN caches `/api/ledger`.
+- Merchants call the facilitator in-process rather than over HTTP. Transaction receipts are polled every 0.5 s, and reads are batched through Multicall3.
+- Merchants return `Server-Timing`, broken down into verify, service, settle and receipt.
+
+None of the changes skip a check. Verification, authorization and retry reconciliation are unchanged.
+
+**After:**
+- Local development server: voucher 3.5 s; Lookup 9.9 s; Extract 13.4 s; agent run 29.7 s.
+- Production figures will be recorded in [results/perf/](results/perf/) after the next deployment.
+
 ## Measured costs (Aevum, about 1 gwei)
 
 | Operation | Gas |
@@ -63,7 +131,9 @@ Scope: every live run used our own wallets: test agents, a test owner and our tw
 | Sponsored settlement (tUSD8 transfer checked through the envelope's ERC-1271) | 109,460 – 143,335 |
 | Campaign creation (treasury + 2 envelopes, funded) | ~3.13–3.19M |
 | Pause / revoke issuer (ECDSA only) | ~30k |
+| Close an envelope (ECDSA only) | 67,221 |
 | Hybrid action (ECDSA + ML-DSA-65 verified on-chain) | ~3.83–3.86M |
+| Open an envelope (hybrid, includes the clone) | ~4.05M |
 | ML-DSA-65 verification alone (estimate, Shanghai) | ~3.8M |
 
 ## Incidents found while building (and fixed)

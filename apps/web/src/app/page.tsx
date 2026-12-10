@@ -130,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mt-20">
+      <section id="compare" className="mt-20 scroll-mt-24">
         <h2 className="text-2xl font-semibold tracking-tight">Compared with the usual ways to get agents started</h2>
         <div className="mt-6 overflow-x-auto rounded-xl border border-line">
           <table className="w-full min-w-[640px] text-left text-sm">
