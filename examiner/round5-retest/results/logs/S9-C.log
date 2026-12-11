@@ -1,0 +1,6 @@
+[S9-C 07:05:36.275] listening 9103 rpc http://127.0.0.1:9102
+[S9-C 07:05:36.314] answered 402 ?q=s9  supported;dur=1, total;dur=30
+[S9-C 07:05:36.682] service ran for ?q=s9 run 1
+settle failed invalid_exact_evm_transaction_failed rpc timeout 8011 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S9-C 07:05:44.696] answered 402 ?q=s9  verify;dur=356, service;dur=0, settle;dur=8011, total;dur=8372

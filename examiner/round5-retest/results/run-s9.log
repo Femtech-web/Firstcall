@@ -1,0 +1,16 @@
+[orch    0.0s] setting up fork campaign
+[orch   12.1s] treasury 0xc50b7a10FBab9aac431Cc8055d914ac969f76FC3 envelope 0x35fA32f9378430eE47269788648AA03aa89400d6 merchant 0x2a8EF2866E6D7a0966Cf253F2BdF9Eb05E854F9E facilitator 0x6B4E0BC7144C566a45f0A88487cBd5E36968F702
+[orch   12.1s] ===== S9 =====
+[orch   12.1s] S9 duplicate charge: settlement stuck behind a nonce gap outlives the authorization by the agent's clock, then mines
+   [S9-A 07:05:34.620] listening 9101 rpc http://127.0.0.1:9100
+   [S9-A 07:05:34.666] answered 402 ?q=s9-warm  supported;dur=1, total;dur=31
+   [S9-A 07:05:35.587] service ran for ?q=s9-warm run 1
+   [S9-A 07:05:35.639] answered 200 ?q=s9-warm  verify;dur=564, service;dur=0, settle;dur=46, receipt;dur=2, total;dur=636
+[orch   14.1s] agent0-sponsored pay s9-warm -> 200  0xeb0893675fc2accf8bc0ee4c8ce23c4c73702739e8f7ec43d33c6c1249442d24  1017 ms verify;dur=564, service;dur=0, settle;dur=46, receipt;dur=2, total;dur=636
+   [S9-C 07:05:36.275] listening 9103 rpc http://127.0.0.1:9102
+   [S9-C 07:05:36.314] answered 402 ?q=s9  supported;dur=1, total;dur=30
+   [S9-C 07:05:36.682] service ran for ?q=s9 run 1
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8011 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   23.2s] agent2-own pay s9 -> 402    8419 ms verify;dur=356, service;dur=0, settle;dur=8011, total;dur=8372
+   [S9-C 07:05:44.696] answered 402 ?q=s9  verify;dur=356, service;dur=0, settle;dur=8011, total;dur=8372

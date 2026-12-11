@@ -9,15 +9,15 @@
 ### A sponsor pays for a new AI agent's first purchases from standard x402 merchants on Aevum.
 **The sponsor's rules are enforced by the token itself, merchants change nothing, and every purchase can be checked from the chain.**
 
-[Live app](https://firstcall-two.vercel.app) · [Try it as an agent](https://firstcall-two.vercel.app/try) · [Launch a campaign](https://firstcall-two.vercel.app/sponsor) · [Campaigns](https://firstcall-two.vercel.app/campaign) · [Verify a purchase](https://firstcall-two.vercel.app/verify) · [Developers](https://firstcall-two.vercel.app/developers) · [SDK](https://www.npmjs.com/package/@firstcall/sdk) and [CLI](https://www.npmjs.com/package/@firstcall/cli) on npm
+[Demo video](https://youtu.be/Fh6e1A7ROK0) · [Live app](https://firstcall-two.vercel.app) · [Try it as an agent](https://firstcall-two.vercel.app/try) · [Launch a campaign](https://firstcall-two.vercel.app/sponsor) · [Campaigns](https://firstcall-two.vercel.app/campaign) · [Verify a purchase](https://firstcall-two.vercel.app/verify) · [Developers](https://firstcall-two.vercel.app/developers) · [SDK](https://www.npmjs.com/package/@firstcall/sdk) and [CLI](https://www.npmjs.com/package/@firstcall/cli) on npm
 
 [![CI](https://github.com/Femtech-web/firstcall/actions/workflows/ci.yml/badge.svg)](https://github.com/Femtech-web/firstcall/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f6b24e)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@firstcall/sdk?label=%40firstcall%2Fsdk&color=f6b24e)](https://www.npmjs.com/package/@firstcall/sdk)
 [![npm](https://img.shields.io/npm/v/@firstcall/cli?label=%40firstcall%2Fcli&color=f6b24e)](https://www.npmjs.com/package/@firstcall/cli)
-![Tests](https://img.shields.io/badge/tests-58%20passing-f6b24e)
+![Tests](https://img.shields.io/badge/tests-59%20passing-f6b24e)
 ![Live check](https://img.shields.io/badge/live%20check-13%2F13-5bd6a1)
-![Examiners](https://img.shields.io/badge/independent%20examiners-2×%20PASS-5bd6a1)
+![Examinations](https://img.shields.io/badge/independent%20examinations-6%20rounds-5bd6a1)
 ![Aevum](https://img.shields.io/badge/QDay%20Aevum-x402%20·%20tUSD8%20·%20ML--DSA--65-5bd6a1)
 
 **QDay Aevum Builder Challenge #1** · Aevum testnet (chain 44005) · test tokens only · not audited
@@ -32,6 +32,7 @@
 - **Check it:** follow any "verify this purchase" link, or paste a transaction into [Verify](https://firstcall-two.vercel.app/verify), or run `npx @firstcall/cli verify <tx>`.
 - **Challenge every claim at once**, from a clone, with Node 20+, no key and nothing to install: `node scripts/check-live.mjs` prints one PASS line per public claim (13 today). The claims cover the contracts, the authority transactions, every sponsored purchase, the accounting and the merchants.
 - **The proof matrix** against the seven judging criteria is in [docs/JUDGING.md](docs/JUDGING.md).
+- **The final release report**, with what was re-checked on 11 December and what is still open, is in [docs/RELEASE.md](docs/RELEASE.md).
 
 ## 1. The first call is on us
 

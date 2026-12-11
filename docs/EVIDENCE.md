@@ -114,7 +114,7 @@ The browser never saw the post-quantum key.
 The packed `@firstcall/sdk` and `@firstcall/cli` 0.1.0 were installed with npm into empty projects ([sdk-fresh-project.json](results/live/sdk-fresh-project.json)):
 - **A sponsored payment.** The example script took an agent from 0 tUSD8 to a sponsored Aevum Lookup on production ([0x2bcc…1126](https://explorer-test.qday.info/tx/0x2bccccc15792a9740fb22cc3de41be616b2ab7584b9721072d1e7260bbde1126)), with the merchant's signed receipt. The paid call took 10.0 s, the whole script 16.6 s.
 - **An independent check.** `npx firstcall verify` checked that payment.
-- **A protected action.** The same CLI ran a hybrid `fund` on the demo campaign ([0x14e0…4c66](https://explorer-test.qday.info/tx/0x14e0c81679b83322e40bc4c3840e5ca5493d168fbc443fbabb6bd853f38e4c66)).
+- **A protected action.** The same CLI ran a hybrid `fund` on the demo campaign ([0x14e0…4c66](https://explorer-test.qday.info/tx/0x14e0c81679b83322e40bc4c3840e5ca5493d168fbc443fbabb6bd853f38e4c66)). On 11 December the published 0.1.1 packages were installed from npm into an empty project and made a sponsored payment on production for an agent holding nothing, confirmed by `npx @firstcall/cli@0.1.1 verify` ([sdk-0.1.1-fresh-project.json](results/live/sdk-0.1.1-fresh-project.json)).
 
 ## Accounting at one block
 

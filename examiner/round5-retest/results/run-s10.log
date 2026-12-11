@@ -1,0 +1,22 @@
+[orch    0.0s] setting up fork campaign
+[orch    5.0s] treasury 0x28E726629c7f25E1b12D9941e3e2F598119FbCA3 envelope 0x1b091aB2D7a9C69fFb81667F532bF835168fe0F0 merchant 0x2c1F35Fb65dB936bbC7c7fCdf8DA8F1Be7EAE93B facilitator 0x868f5565a87b479a89695CF9c4F8e920A70b8cCE
+[orch    5.0s] ===== S10 =====
+[orch    5.0s] S10 eth_gasPrice stalled (nonce fine): four simultaneous payments on one instance
+   [S10-A 07:08:51.395] listening 9101 rpc http://127.0.0.1:9100
+   [S10-A 07:08:51.531] answered 402 ?q=s10-0  supported;dur=2, total;dur=60
+   [S10-A 07:08:51.539] answered 402 ?q=s10-1  total;dur=2
+   [S10-A 07:08:51.542] answered 402 ?q=s10-2  total;dur=2
+   [S10-A 07:08:51.545] answered 402 ?q=s10-3  total;dur=2
+   [S10-A 07:08:51.933] service ran for ?q=s10-0 run 1
+   [S10-A 07:08:51.935] service ran for ?q=s10-1 run 2
+   [S10-A 07:08:52.273] service ran for ?q=s10-3 run 3
+   [S10-A 07:08:52.276] service ran for ?q=s10-2 run 4
+   [S10-A 07:08:52.335] answered 200 ?q=s10-0  verify;dur=64, service;dur=0, settle;dur=393, receipt;dur=2, total;dur=473
+[orch    7.0s] agent0-sponsored pay s10-0 -> 200  0xa7076b8b7d0556c9521e0d4515bba4cb7fa17c6e271fb2d772bb648561304473  887 ms verify;dur=64, service;dur=0, settle;dur=393, receipt;dur=2, total;dur=473
+   [S10-A 07:08:52.378] answered 200 ?q=s10-1  verify;dur=28, service;dur=0, settle;dur=439, receipt;dur=1, total;dur=478
+[orch    7.0s] agent1-sponsored pay s10-1 -> 200  0x620db555d948870d8c768cb74f3a46ea4dcd764c6bd0cfabc17d2c6b978dba99  926 ms verify;dur=28, service;dur=0, settle;dur=439, receipt;dur=1, total;dur=478
+   [S10-A 07:08:52.405] answered 200 ?q=s10-3  verify;dur=685, service;dur=0, settle;dur=129, receipt;dur=1, total;dur=822
+[orch    7.0s] agent3-own pay s10-3 -> 200  0xb6a9c95c5b3f304edac867d4852a8e54e58ff8120b706d5e1a07e859b8335e2d  953 ms verify;dur=685, service;dur=0, settle;dur=129, receipt;dur=1, total;dur=822
+   [S10-A 07:08:52.434] answered 200 ?q=s10-2  verify;dur=699, service;dur=1, settle;dur=155, receipt;dur=1, total;dur=861
+[orch    7.0s] agent2-own pay s10-2 -> 200  0xe0235ca042db4c1cd405265dc0a6ee022f15795c6109ee31af6b4e710729cd66  981 ms verify;dur=699, service;dur=1, settle;dur=155, receipt;dur=1, total;dur=861
+[orch    7.1s] done

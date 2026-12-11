@@ -1,0 +1,24 @@
+{
+  "what": "@firstcall/sdk@0.1.1 and @firstcall/cli@0.1.1 installed from npm into an empty project (npm init; npm install @firstcall/sdk@0.1.1 viem), the docs quickstart run against production, then checked with the published CLI",
+  "when": "2026-12-11T07:08Z",
+  "site": "https://firstcall-two.vercel.app (commit c6afdec)",
+  "sdkHasChainTimeExpiry": true,
+  "agent": "0x69C22cb30cDF3Cb988FFe9f40951542726266a66",
+  "agentBalanceBefore": { "tUSD8": "0", "tQDAY": "0" },
+  "agentBalanceAfter": { "tUSD8": "0", "tQDAY": "0" },
+  "invite": "firstcall-demo (public demo invite)",
+  "request": "GET /api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+  "status": 200,
+  "mode": "sponsored",
+  "amount": "10000",
+  "transaction": "0x110ca20c90f3a6184253263764f5994b9c2c8cd1fbb529f4b83f8b6e45f45b62",
+  "clientMs": 8447,
+  "serverTiming": "verify;dur=757, service;dur=898, settle;dur=3775, receipt;dur=3, total;dur=5816",
+  "cliVerify": {
+    "command": "npx @firstcall/cli@0.1.1 verify 0x110ca20c90f3a6184253263764f5994b9c2c8cd1fbb529f4b83f8b6e45f45b62",
+    "paidTo": "0x4Dd39418B3481248E888137026C3f85E028b931b",
+    "paidBy": "0x01B4DB4b5AfFa1Ce276FC49f690ef3864B7A516D (envelope of campaign 0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB)",
+    "freeCall": 1,
+    "checks": ["succeeded on Aevum", "tUSD8 marks the authorization used", "paid to the envelope's own merchant", "the nonce is this agent's free-call slot in this campaign"]
+  }
+}

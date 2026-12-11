@@ -13,7 +13,7 @@
 - Judges' own campaign (paste into the private notes for judges, not the public description): <the url in deployments/invites/judges.json, which is git-ignored>
 - Repository: https://github.com/Femtech-web/firstcall
 - npm: https://www.npmjs.com/package/@firstcall/sdk and https://www.npmjs.com/package/@firstcall/cli
-- Demo video: <add link>
+- Demo video: https://youtu.be/Fh6e1A7ROK0
 - Check every claim in one command: `node scripts/check-live.mjs` (Node 20+, nothing to install, no key)
 - Proof against the judging criteria: docs/JUDGING.md
 
