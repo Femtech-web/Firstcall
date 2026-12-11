@@ -1,0 +1,6 @@
+[S3-B 00:03:41.801] listening 9113 rpc http://127.0.0.1:9112
+[S3-B 00:03:42.366] answered 402 ?q=S3-b  supported;dur=2, total;dur=36
+[S3-B 00:03:42.408] service ran for ?q=S3-b run 1
+settle failed invalid_exact_evm_transaction_failed rpc timeout 8012 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S3-B 00:03:50.422] answered 402 ?q=S3-b  verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8046

@@ -1,0 +1,107 @@
+{
+  "w": {
+    "q": "s4-warm",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xe417c2adaa418c9301d89e89bc1a313d1be3b4efdbaca9b1c9ed772aa7db8c7d",
+    "receiptTx": "0xe417c2adaa418c9301d89e89bc1a313d1be3b4efdbaca9b1c9ed772aa7db8c7d",
+    "serverTiming": "verify;dur=17, service;dur=0, settle;dur=40, receipt;dur=1, total;dur=77",
+    "body": "{\"q\":\"s4-warm\",\"instance\":\"S4-A\",\"run\":1}",
+    "nonce": "0x174375cfc5855c05a8f786d80c8181818419f7f9ef731a161bdcdf68b7c47ff2",
+    "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+    "ms": 436
+  },
+  "b": {
+    "q": "s4-b",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0x28fd72c7b4197514058a0179092acbf129ff63e10cdf1b26d132415bcbb79290",
+    "receiptTx": "0x28fd72c7b4197514058a0179092acbf129ff63e10cdf1b26d132415bcbb79290",
+    "serverTiming": "verify;dur=18, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=78",
+    "body": "{\"q\":\"s4-b\",\"instance\":\"S4-B\",\"run\":1}",
+    "nonce": "0xfcc0d2824d1f59725196deda052f8b646d4226c2121e25a87c21ee36afb7af27",
+    "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+    "ms": 130
+  },
+  "r1": {
+    "q": "s4-a",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=12, service;dur=0, settle;dur=23, total;dur=42",
+    "body": "{}",
+    "ms": 382
+  },
+  "journalAfterFail": [
+    {
+      "index": 6,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x174375cfc5855c05a8f786d80c8181818419f7f9ef731a161bdcdf68b7c47ff2",
+      "validBefore": "1796947732",
+      "usedOnChain": true
+    },
+    {
+      "index": 7,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0xf23ef060f489cb752ca60c3a685964fd6e0a62edd6efd13d116023d7f70cd5cf",
+      "validBefore": "1796947733",
+      "usedOnChain": false
+    }
+  ],
+  "r2": {
+    "q": "s4-a",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0x147eed6a29e5d110e9c8593baf4a0e27257d7f816f794fd74ff572fac5bdfc6d",
+    "receiptTx": "0x147eed6a29e5d110e9c8593baf4a0e27257d7f816f794fd74ff572fac5bdfc6d",
+    "serverTiming": "verify;dur=11, service;dur=0, settle;dur=29, receipt;dur=1, total;dur=49",
+    "body": "{\"q\":\"s4-a\",\"instance\":\"S4-A\",\"run\":3}",
+    "nonce": "0xf23ef060f489cb752ca60c3a685964fd6e0a62edd6efd13d116023d7f70cd5cf",
+    "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+    "ms": 64
+  },
+  "journal": [
+    {
+      "index": 6,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x174375cfc5855c05a8f786d80c8181818419f7f9ef731a161bdcdf68b7c47ff2",
+      "validBefore": "1796947732",
+      "usedOnChain": true
+    },
+    {
+      "index": 7,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0xf23ef060f489cb752ca60c3a685964fd6e0a62edd6efd13d116023d7f70cd5cf",
+      "validBefore": "1796947733",
+      "usedOnChain": true
+    }
+  ],
+  "merchantDelta": "60000",
+  "facTxs": [
+    {
+      "block": 5367113,
+      "nonce": 7,
+      "hash": "0xe417c2adaa418c9301d89e89bc1a313d1be3b4efdbaca9b1c9ed772aa7db8c7d",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367114,
+      "nonce": 8,
+      "hash": "0x28fd72c7b4197514058a0179092acbf129ff63e10cdf1b26d132415bcbb79290",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367115,
+      "nonce": 9,
+      "hash": "0x147eed6a29e5d110e9c8593baf4a0e27257d7f816f794fd74ff572fac5bdfc6d",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRunsA": 3
+}

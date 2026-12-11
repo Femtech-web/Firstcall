@@ -1,0 +1,281 @@
+[orch    0.0s] setting up fork campaign
+[orch    4.9s] treasury 0xc50b7a10FBab9aac431Cc8055d914ac969f76FC3 envelope 0xF6D372daf6176b6C433C4e7F33Ae813620f74f56 merchant 0x0AaD38De3E22d981B21C83FEFc870B586bf80B8A facilitator 0x1A3a1F1fDB38f3cb851CbbA6c4B5B884aB4ECa82
+[orch    4.9s] ===== S0 =====
+[orch    4.9s] S0 baseline: healthy RPC, one instance, one sponsored and one own-funds payment
+   [S0-A 00:03:01.998] listening 9101 rpc http://127.0.0.1:9100
+   [S0-A 00:03:02.561] answered 402 ?q=s0-sponsored  supported;dur=2, total;dur=34
+   [S0-A 00:03:02.928] service ran for ?q=s0-sponsored run 1
+   [S0-A 00:03:02.977] answered 200 ?q=s0-sponsored  verify;dur=24, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=92
+[orch    7.4s] agent0-sponsored pay s0-sponsored -> 200  0xa88f79703104c9f3036f2b422cc1020b9b629e6b805138cbe44f03098a84198f  462 ms verify;dur=24, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=92
+   [S0-A 00:03:02.985] answered 402 ?q=s0-own  total;dur=1
+   [S0-A 00:03:03.316] service ran for ?q=s0-own run 2
+   [S0-A 00:03:03.340] answered 200 ?q=s0-own  verify;dur=321, service;dur=0, settle;dur=22, receipt;dur=1, total;dur=347
+[orch    7.8s] agent2-own pay s0-own -> 200  0xdd2b03ec6f48e543b43a06f06ea09b320fcd2e82f2be5a00a83a0079075d752e  361 ms verify;dur=321, service;dur=0, settle;dur=22, receipt;dur=1, total;dur=347
+[orch    7.8s] ===== S1 =====
+[orch    7.8s] S1 stale explorer: eth_getTransactionCount + eth_gasPrice stall on a cold instance, explorer one tx behind
+   [S1-W 00:03:03.968] listening 9103 rpc http://127.0.0.1:9102
+   [S1-W 00:03:04.011] answered 402 ?q=s1-warm  supported;dur=2, total;dur=32
+   [S1-W 00:03:04.366] service ran for ?q=s1-warm run 1
+   [S1-W 00:03:04.414] answered 200 ?q=s1-warm  verify;dur=21, service;dur=0, settle;dur=43, receipt;dur=2, total;dur=89
+[orch    8.9s] agent0-sponsored pay s1-warm -> 200  0x6ee13055c8c78dcabe64e9d59a88422bb6dbbdd74770d394ebeee4e52453e8f3  444 ms verify;dur=21, service;dur=0, settle;dur=43, receipt;dur=2, total;dur=89
+   [S1-B 00:03:04.897] listening 9105 rpc http://127.0.0.1:9104
+   [S1-B 00:03:04.946] answered 402 ?q=s1  supported;dur=2, total;dur=31
+   [S1-B 00:03:05.302] service ran for ?q=s1 run 1
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8010 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   17.8s] agent1-sponsored pay s1 -> 402    8410 ms verify;dur=22, service;dur=0, settle;dur=8011, total;dur=8055
+   [S1-B 00:03:13.316] answered 402 ?q=s1  verify;dur=22, service;dur=0, settle;dur=8011, total;dur=8055
+   [S1-B 00:03:13.334] answered 402 ?q=s1  total;dur=3
+   [S1-B 00:03:13.369] service ran for ?q=s1 run 2
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8010 ms
+   paid route extract: payment not accepted (HTTP 402) 
+   [S1-B 00:03:21.381] answered 402 ?q=s1  verify;dur=15, service;dur=0, settle;dur=8010, total;dur=8035
+[orch   25.8s] agent1-sponsored pay s1 -> 402    8054 ms verify;dur=15, service;dur=0, settle;dur=8010, total;dur=8035
+   [S1-B 00:03:21.385] answered 402 ?q=s1  total;dur=2
+   [S1-B 00:03:21.428] service ran for ?q=s1 run 3
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8011 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   33.9s] agent1-sponsored pay s1 -> 402    8063 ms verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8047
+   [S1-B 00:03:29.444] answered 402 ?q=s1  verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8047
+[orch   33.9s] ===== S2 =====
+[orch   33.9s] S2 cross-instance: cold B in an RPC stall takes the explorer nonce (pending tx not indexed) and 1.1 gwei
+   [S2-A 00:03:30.049] listening 9107 rpc http://127.0.0.1:9106
+   [S2-A 00:03:30.094] answered 402 ?q=S2-warm  supported;dur=2, total;dur=31
+   [S2-A 00:03:30.464] service ran for ?q=S2-warm run 1
+   [S2-A 00:03:30.509] answered 200 ?q=S2-warm  verify;dur=20, service;dur=0, settle;dur=40, receipt;dur=2, total;dur=91
+[orch   34.9s] agent0-sponsored pay S2-warm -> 200  0xdcefb918d11ad5e5b9bc1cd6218e7945a05e5499a7d00e7921c0b7a2a37c8323  456 ms verify;dur=20, service;dur=0, settle;dur=40, receipt;dur=2, total;dur=91
+   [S2-B 00:03:30.989] listening 9109 rpc http://127.0.0.1:9108
+   [S2-A 00:03:31.002] answered 402 ?q=S2-a  total;dur=1
+   [S2-A 00:03:31.353] service ran for ?q=S2-a run 2
+[orch   35.9s] pool after A {"pending":[{"nonce":4,"hash":"0xe912d10357860450401eec66a4eb78a2ed8ae6c058c6daa4faf03cde597cefa6","gasPrice":"1 gwei"}],"queued":[]}
+   [S2-B 00:03:31.554] answered 402 ?q=S2-b  supported;dur=2, total;dur=37
+   [S2-B 00:03:31.597] service ran for ?q=S2-b run 1
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8012 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   44.0s] agent1-sponsored pay S2-b -> 402    8104 ms verify;dur=18, service;dur=0, settle;dur=8013, total;dur=8048
+   [S2-B 00:03:39.613] answered 402 ?q=S2-b  verify;dur=18, service;dur=0, settle;dur=8013, total;dur=8048
+[orch   44.7s] pool after B {"pending":[{"nonce":4,"hash":"0xe912d10357860450401eec66a4eb78a2ed8ae6c058c6daa4faf03cde597cefa6","gasPrice":"1 gwei"}],"queued":[]}
+   [S2-A 00:03:40.334] answered 200 ?q=S2-a  verify;dur=14, service;dur=0, settle;dur=8976, receipt;dur=2, total;dur=9004
+[orch   44.8s] agent0-sponsored pay S2-a -> 200  0xe912d10357860450401eec66a4eb78a2ed8ae6c058c6daa4faf03cde597cefa6  9340 ms verify;dur=14, service;dur=0, settle;dur=8976, receipt;dur=2, total;dur=9004
+[orch   44.8s] facts {"aTxReceipt":{"status":"success","block":5367110},"bTxReceipt":null,"merchantDelta":"20000","envelopeDelta":"20000","facTxs":[{"block":5367110,"nonce":4,"hash":"0xe912d10357860450401eec66a4eb78a2ed8ae6c058c6daa4faf03cde597cefa6","gasPrice":"1 gwei","status":"success"}],"serviceRunsA":2,"serviceRunsB":1}
+   [S2-A 00:03:40.361] answered 402 ?q=S2-a  total;dur=2
+   [S2-A 00:03:40.369] answered 200 ?q=S2-a cache total;dur=1
+[orch   44.8s] agent0-sponsored pay S2-a -> 200 cache 0xe912d10357860450401eec66a4eb78a2ed8ae6c058c6daa4faf03cde597cefa6  15 ms total;dur=1
+[orch   44.8s] ===== S3 =====
+[orch   44.8s] S3 control: same race but B's eth_gasPrice answers 1 gwei (no price bump)
+   [S3-A 00:03:40.855] listening 9111 rpc http://127.0.0.1:9110
+   [S3-A 00:03:40.900] answered 402 ?q=S3-warm  supported;dur=2, total;dur=31
+   [S3-A 00:03:41.245] service ran for ?q=S3-warm run 1
+   [S3-A 00:03:41.291] answered 200 ?q=S3-warm  verify;dur=18, service;dur=0, settle;dur=40, receipt;dur=2, total;dur=81
+[orch   45.7s] agent0-sponsored pay S3-warm -> 200  0x570f7e1cf90852db7d3bf47d025c279869e0bdd9babec70035bf47b1840a57e0  431 ms verify;dur=18, service;dur=0, settle;dur=40, receipt;dur=2, total;dur=81
+   [S3-B 00:03:41.801] listening 9113 rpc http://127.0.0.1:9112
+   [S3-A 00:03:41.813] answered 402 ?q=S3-a  total;dur=2
+   [S3-A 00:03:42.170] service ran for ?q=S3-a run 2
+[orch   46.8s] pool after A {"pending":[{"nonce":6,"hash":"0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f","gasPrice":"1 gwei"}],"queued":[]}
+   [S3-B 00:03:42.366] answered 402 ?q=S3-b  supported;dur=2, total;dur=36
+   [S3-B 00:03:42.408] service ran for ?q=S3-b run 1
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8012 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   54.9s] agent1-sponsored pay S3-b -> 402    8101 ms verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8046
+   [S3-B 00:03:50.422] answered 402 ?q=S3-b  verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8046
+[orch   55.5s] pool after B {"pending":[{"nonce":6,"hash":"0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f","gasPrice":"1 gwei"}],"queued":[]}
+   [S3-A 00:03:51.588] answered 200 ?q=S3-a  verify;dur=18, service;dur=0, settle;dur=9413, receipt;dur=2, total;dur=9446
+[orch   56.0s] agent0-sponsored pay S3-a -> 200  0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f  9783 ms verify;dur=18, service;dur=0, settle;dur=9413, receipt;dur=2, total;dur=9446
+[orch   56.0s] facts {"aTxReceipt":{"status":"success","block":5367112},"bTxReceipt":null,"merchantDelta":"20000","envelopeDelta":"20000","facTxs":[{"block":5367112,"nonce":6,"hash":"0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f","gasPrice":"1 gwei","status":"success"}],"serviceRunsA":2,"serviceRunsB":1}
+   [S3-A 00:03:51.614] answered 402 ?q=S3-a  total;dur=2
+   [S3-A 00:03:51.623] answered 200 ?q=S3-a cache total;dur=0
+[orch   56.1s] agent0-sponsored pay S3-a -> 200 cache 0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f  16 ms total;dur=0
+[orch   56.1s] ===== S4 =====
+[orch   56.1s] S4 cross-instance: warm A's cached nonce goes stale after B settles
+   [S4-A 00:03:52.109] listening 9115 rpc http://127.0.0.1:9114
+   [S4-B 00:03:52.596] listening 9117 rpc http://127.0.0.1:9116
+   [S4-A 00:03:52.645] answered 402 ?q=s4-warm  supported;dur=2, total;dur=31
+   [S4-A 00:03:52.996] service ran for ?q=s4-warm run 1
+   [S4-A 00:03:53.041] answered 200 ?q=s4-warm  verify;dur=17, service;dur=0, settle;dur=40, receipt;dur=1, total;dur=77
+[orch   57.5s] agent0-sponsored pay s4-warm -> 200  0xe417c2adaa418c9301d89e89bc1a313d1be3b4efdbaca9b1c9ed772aa7db8c7d  436 ms verify;dur=17, service;dur=0, settle;dur=40, receipt;dur=1, total;dur=77
+   [S4-B 00:03:53.081] answered 402 ?q=s4-b  supported;dur=2, total;dur=31
+   [S4-B 00:03:53.126] service ran for ?q=s4-b run 1
+   [S4-B 00:03:53.170] answered 200 ?q=s4-b  verify;dur=18, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=78
+[orch   57.6s] agent1-sponsored pay s4-b -> 200  0x28fd72c7b4197514058a0179092acbf129ff63e10cdf1b26d132415bcbb79290  130 ms verify;dur=18, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=78
+   [S4-A 00:03:53.178] answered 402 ?q=s4-a  total;dur=1
+   [S4-A 00:03:53.531] service ran for ?q=s4-a run 2
+   settlement send failed  Nonce provided for the transaction (8) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (8) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   Request Arguments:
+     from:      0x1A3a1F1fDB38f3cb851CbbA6c4B5B884aB4ECa82
+     to:        0x456569838f1d43009A91ebA4263147Afd7233483
+     d 23 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   58.0s] agent0-sponsored pay s4-a -> 402    382 ms verify;dur=12, service;dur=0, settle;dur=23, total;dur=42
+   [S4-A 00:03:53.556] answered 402 ?q=s4-a  verify;dur=12, service;dur=0, settle;dur=23, total;dur=42
+   [S4-A 00:03:53.562] answered 402 ?q=s4-a  total;dur=1
+   [S4-A 00:03:53.587] service ran for ?q=s4-a run 3
+   [S4-A 00:03:53.619] answered 200 ?q=s4-a  verify;dur=11, service;dur=0, settle;dur=29, receipt;dur=1, total;dur=49
+[orch   58.1s] agent0-sponsored pay s4-a -> 200  0x147eed6a29e5d110e9c8593baf4a0e27257d7f816f794fd74ff572fac5bdfc6d  64 ms verify;dur=11, service;dur=0, settle;dur=29, receipt;dur=1, total;dur=49
+[orch   58.1s] ===== S5 =====
+[orch   58.1s] S5 one instance, four simultaneous payments (2 sponsored, 2 own-funds)
+   [S5-A 00:03:54.141] listening 9119 rpc http://127.0.0.1:9118
+   [S5-A 00:03:54.192] answered 402 ?q=s5-0  supported;dur=2, total;dur=32
+   [S5-A 00:03:54.196] answered 402 ?q=s5-1  total;dur=2
+   [S5-A 00:03:54.198] answered 402 ?q=s5-2  total;dur=2
+   [S5-A 00:03:54.200] answered 402 ?q=s5-3  total;dur=2
+   [S5-A 00:03:54.531] service ran for ?q=s5-1 run 1
+   [S5-A 00:03:54.538] service ran for ?q=s5-0 run 2
+   [S5-A 00:03:54.540] service ran for ?q=s5-2 run 3
+   [S5-A 00:03:54.555] service ran for ?q=s5-3 run 4
+   [S5-A 00:03:54.573] answered 200 ?q=s5-1  verify;dur=15, service;dur=0, settle;dur=37, receipt;dur=1, total;dur=65
+[orch   59.0s] agent1-sponsored pay s5-1 -> 200  0xadb3989a6e2754dbd3ebe15cb79c17e4bf5be9e0d654a8ecdd93a43258eec47d  422 ms verify;dur=15, service;dur=0, settle;dur=37, receipt;dur=1, total;dur=65
+   [S5-A 00:03:54.600] answered 200 ?q=s5-0  verify;dur=14, service;dur=0, settle;dur=59, receipt;dur=1, total;dur=82
+[orch   59.0s] agent0-sponsored pay s5-0 -> 200  0x65bb827c98569a501da7ee622f9c0ebc54314e72cba9e23f66befc96d72ebba1  449 ms verify;dur=14, service;dur=0, settle;dur=59, receipt;dur=1, total;dur=82
+   [S5-A 00:03:54.623] answered 200 ?q=s5-2  verify;dur=332, service;dur=0, settle;dur=81, receipt;dur=1, total;dur=418
+[orch   59.1s] agent2-own pay s5-2 -> 200  0x8c260349d610145ecb0473a1abc81f4152c5ed8e8e7a6eda4d780dec3f43635b  473 ms verify;dur=332, service;dur=0, settle;dur=81, receipt;dur=1, total;dur=418
+   [S5-A 00:03:54.646] answered 200 ?q=s5-3  verify;dur=339, service;dur=0, settle;dur=88, receipt;dur=1, total;dur=431
+[orch   59.1s] agent3-own pay s5-3 -> 200  0x869d5d9b05334bd2f5c3423757d973d7d04f7dea8313cb515e6139b31af1b39b  495 ms verify;dur=339, service;dur=0, settle;dur=88, receipt;dur=1, total;dur=431
+[orch   59.1s] ===== S6 =====
+[orch   59.1s] S6 eth_sendRawTransaction accepted by the node but answered with an error (-32602)
+   [S6-A 00:03:55.150] listening 9121 rpc http://127.0.0.1:9120
+   [S6-B 00:03:55.627] listening 9123 rpc http://127.0.0.1:9122
+   [S6-A 00:03:55.675] answered 402 ?q=s6-s  supported;dur=2, total;dur=31
+   [S6-A 00:03:56.063] service ran for ?q=s6-s run 1
+   settlement send failed  Invalid parameters were provided to the RPC method.
+   Double check you have provided the correct parameters.
+   settle failed invalid_exact_evm_transaction_failed Invalid parameters were provided to the RPC method.
+   Double check you have provided the correct parameters.
+   URL: http://127.0.0.1:9120
+   Request body: {"method":"eth_sendRawTransaction","params":["0xf903ad0e843b9aca008301f2bf94456569838f1d43009a91eba4263147afd723348380b90344cf0929950000000000000000000 35 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   60.5s] agent0-sponsored pay s6-s -> 402    464 ms verify;dur=18, service;dur=0, settle;dur=35, total;dur=80
+   [S6-A 00:03:56.100] answered 402 ?q=s6-s  verify;dur=18, service;dur=0, settle;dur=35, total;dur=80
+   [S6-A 00:03:56.105] answered 402 ?q=s6-s  total;dur=2
+   [S6-A 00:03:56.427] service ran for ?q=s6-s run 2
+   [S6-A 00:03:56.429] answered 200 ?q=s6-s redelivered service;dur=0, receipt;dur=1, total;dur=316
+[orch   60.9s] agent0-sponsored pay s6-s -> 200 redelivered 0xaa3fec81878e47fd370f458c14696fd7ae6fd0e60c7e4eb180b513881b6d2c92  330 ms service;dur=0, receipt;dur=1, total;dur=316
+   [S6-A 00:03:56.436] answered 402 ?q=s6-o  total;dur=2
+   [S6-A 00:03:56.755] service ran for ?q=s6-o run 3
+   settlement send failed  Invalid parameters were provided to the RPC method.
+   Double check you have provided the correct parameters.
+   settle failed invalid_exact_evm_transaction_failed Invalid parameters were provided to the RPC method.
+   Double check you have provided the correct parameters.
+   URL: http://127.0.0.1:9120
+   Request body: {"method":"eth_sendRawTransaction","params":["0xf9018d0f843b9aca008301539b94456569838f1d43009a91eba4263147afd723348380b90124e3ee160e0000000000000000000 23 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   61.2s] agent2-own pay s6-o -> 402    347 ms verify;dur=313, service;dur=0, settle;dur=23, total;dur=337
+   [S6-A 00:03:56.779] answered 402 ?q=s6-o  verify;dur=313, service;dur=0, settle;dur=23, total;dur=337
+   [S6-A 00:03:56.785] answered 402 ?q=s6-o  total;dur=2
+   paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czYtbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHgwQWFEMzhEZTNFMjJkOTgxQjIxQzgzRkVGYzg3MEI1ODZiZjgwQjhBIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[orch   61.2s] agent2-own pay s6-o -> 402    24 ms verify;dur=13, total;dur=15
+   [S6-A 00:03:56.805] answered 402 ?q=s6-o  verify;dur=13, total;dur=15
+   [S6-B 00:03:56.846] answered 402 ?q=s6-o  supported;dur=2, total;dur=34
+   paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czYtbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHgwQWFEMzhEZTNFMjJkOTgxQjIxQzgzRkVGYzg3MEI1ODZiZjgwQjhBIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[orch   61.3s] agent2-own pay s6-o -> 402    73 ms verify;dur=22, total;dur=27
+   [S6-B 00:03:56.878] answered 402 ?q=s6-o  verify;dur=22, total;dur=27
+[orch   61.3s] ===== S7 =====
+[orch   61.3s] S7 restart mid-settlement: whole RPC unreachable right after the send, instance killed at maxDuration (12 s stand-in for 60 s)
+   [S7-B 00:03:57.385] listening 9125 rpc http://127.0.0.1:9124
+   [S7-A-own 00:03:57.869] listening 9127 rpc http://127.0.0.1:9126
+   [S7-A-own 00:03:57.906] answered 402 ?q=s7-o  supported;dur=2, total;dur=30
+   [S7-A-own 00:03:58.255] service ran for ?q=s7-o run 1
+   [S7-A-own 00:04:09.913] maxDuration 12000 ms reached: 504 and process killed
+[orch   74.4s] agent2-own pay s7-o -> 504    12045 ms 
+   [S7-B 00:04:10.018] answered 402 ?q=s7-o  supported;dur=2, total;dur=37
+   paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czctbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHgwQWFEMzhEZTNFMjJkOTgxQjIxQzgzRkVGYzg3MEI1ODZiZjgwQjhBIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[orch   74.5s] agent2-own pay s7-o -> 402    82 ms verify;dur=25, total;dur=31
+   [S7-B 00:04:10.054] answered 402 ?q=s7-o  verify;dur=25, total;dur=31
+   [S7-B 00:04:10.057] answered 402 ?q=s7-o  total;dur=2
+   paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czctbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHgwQWFEMzhEZTNFMjJkOTgxQjIxQzgzRkVGYzg3MEI1ODZiZjgwQjhBIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[orch   74.5s] agent2-own pay s7-o -> 402    26 ms verify;dur=14, total;dur=17
+   [S7-B 00:04:10.079] answered 402 ?q=s7-o  verify;dur=14, total;dur=17
+   [S7-A-sponsored 00:04:10.702] listening 9129 rpc http://127.0.0.1:9128
+   [S7-A-sponsored 00:04:10.741] answered 402 ?q=s7-s  supported;dur=2, total;dur=32
+   [S7-A-sponsored 00:04:11.114] service ran for ?q=s7-s run 1
+   [S7-A-sponsored 00:04:23.078] maxDuration 12000 ms reached: 504 and process killed
+[orch   87.5s] agent0-sponsored pay s7-s -> 504    12376 ms 
+   [S7-B 00:04:23.139] answered 402 ?q=s7-s  total;dur=2
+   [S7-B 00:04:23.466] service ran for ?q=s7-s run 1
+   [S7-B 00:04:23.468] answered 200 ?q=s7-s redelivered service;dur=0, receipt;dur=1, total;dur=322
+[orch   87.9s] agent0-sponsored pay s7-s -> 200 redelivered 0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617  335 ms service;dur=0, receipt;dur=1, total;dur=322
+   [S7-B 00:04:23.475] answered 402 ?q=s7-s  total;dur=1
+   [S7-B 00:04:23.495] service ran for ?q=s7-s run 2
+   [S7-B 00:04:23.497] answered 200 ?q=s7-s redelivered service;dur=0, receipt;dur=1, total;dur=14
+[orch   87.9s] agent0-sponsored pay s7-s -> 200 redelivered 0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617  29 ms service;dur=0, receipt;dur=1, total;dur=14
+[orch   88.0s] ===== S7b =====
+[orch   88.0s] S7b restart while the tx is still pending; the agent retries on another instance before it mines
+   [S7b-A 00:04:24.107] listening 9131 rpc http://127.0.0.1:9130
+   [S7b-B 00:04:24.587] listening 9133 rpc http://127.0.0.1:9132
+   [S7b-A 00:04:24.636] answered 402 ?q=s7b  supported;dur=2, total;dur=33
+   [S7b-A 00:04:25.000] service ran for ?q=s7b run 1
+   [S7b-A 00:04:32.967] maxDuration 8000 ms reached: 504 and process killed
+[orch   97.4s] agent0-sponsored pay s7b -> 504    8371 ms 
+   [S7b-B 00:04:33.063] answered 402 ?q=s7b  supported;dur=2, total;dur=31
+   [S7b-B 00:04:33.107] service ran for ?q=s7b run 1
+   settlement send failed  The contract function "transferWithAuthorization" reverted with the following reason:
+   FiatTokenV2: authorization is used or canceled
+   settle failed invalid_exact_evm_nonce_already_used The contract function "transferWithAuthorization" reverted with the following reason:
+   FiatTokenV2: authorization is used or canceled
+   Contract Call:
+     address:   0x456569838f1d43009A91ebA4263147Afd7233483
+     function:  transferWithAuthorization(address from, address to, uint256 value, uint256 validAf 26 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch   97.6s] agent0-sponsored pay s7b -> 402    109 ms verify;dur=17, service;dur=0, settle;dur=26, total;dur=60
+   [S7b-B 00:04:33.135] answered 402 ?q=s7b  verify;dur=17, service;dur=0, settle;dur=26, total;dur=60
+   [S7b-B 00:04:33.290] answered 402 ?q=s7b  total;dur=2
+   [S7b-B 00:04:33.629] service ran for ?q=s7b run 2
+   [S7b-B 00:04:33.631] answered 200 ?q=s7b redelivered service;dur=0, receipt;dur=2, total;dur=333
+[orch   98.1s] agent0-sponsored pay s7b -> 200 redelivered 0xfac4cc22939352dd1906d287a3900a4a45a90296577e902d23c910a01bda23e8  348 ms service;dur=0, receipt;dur=2, total;dur=333
+[orch   98.1s] ===== S8 =====
+[orch   98.1s] S8 nonce gap: explorer lists a nonce that never mined (too high by one); does the gap heal?
+   [S8-A 00:04:34.127] listening 9135 rpc http://127.0.0.1:9134
+   [S8-A 00:04:34.170] answered 402 ?q=s8-warm  supported;dur=2, total;dur=31
+   [S8-A 00:04:34.542] service ran for ?q=s8-warm run 1
+   [S8-A 00:04:34.586] answered 200 ?q=s8-warm  verify;dur=17, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=76
+[orch   99.0s] agent0-sponsored pay s8-warm -> 200  0x0e666b8e8f3d8d21d7a10671e2038d578546a0ca31d502483dc75c3f2748315d  455 ms verify;dur=17, service;dur=0, settle;dur=39, receipt;dur=2, total;dur=76
+   [S8-C 00:04:35.072] listening 9137 rpc http://127.0.0.1:9136
+   [S8-C 00:04:35.110] answered 402 ?q=s8-c  supported;dur=2, total;dur=31
+   [S8-C 00:04:35.467] service ran for ?q=s8-c run 1
+   settle failed invalid_exact_evm_transaction_failed rpc timeout 8011 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch  107.9s] agent1-sponsored pay s8-c -> 402    8407 ms verify;dur=16, service;dur=0, settle;dur=8011, total;dur=8043
+   [S8-C 00:04:43.479] answered 402 ?q=s8-c  verify;dur=16, service;dur=0, settle;dur=8011, total;dur=8043
+[orch  129.6s] timed out waiting for C's send
+[orch  131.1s] after C {"pool":{"pending":[],"queued":[]},"facNonce":{"latest":20,"pending":20},"cResolved":true}
+   [S8-D 00:05:07.430] listening 9139 rpc http://127.0.0.1:9138
+   [S8-D 00:05:07.473] answered 402 ?q=s8-d  supported;dur=2, total;dur=32
+   [S8-D 00:05:07.804] service ran for ?q=s8-d run 1
+   [S8-D 00:05:07.857] answered 200 ?q=s8-d  verify;dur=320, service;dur=0, settle;dur=47, receipt;dur=2, total;dur=376
+[orch  132.3s] agent3-own pay s8-d -> 200  0x9c021f6290a064fba08979bfcdef624ceb2167be47ddaa12525e2f62a207fd8b  427 ms verify;dur=320, service;dur=0, settle;dur=47, receipt;dur=2, total;dur=376
+[orch  146.9s] after D {"pool":{"pending":[],"queued":[]},"facNonce":{"latest":21,"pending":21},"cResolved":true,"dResolved":true,"d":{"q":"s8-d","status":200,"ok":true,"replay":null,"tx":"0x9c021f6290a064fba08979bfcdef624ceb2167be47ddaa12525e2f62a207fd8b","receiptTx":"0x9c021f6290a064fba08979bfcdef624ceb2167be47ddaa12525e2f62a207fd8b","serverTiming":"verify;dur=320, service;dur=0, settle;dur=47, receipt;dur=2, total;dur=376","body":"{\"q\":\"s8-d\",\"instance\":\"S8-D\",\"run\":1}","nonce":"0x5dda11b75cc7b91cebbe155bfd38e7a44f646f0a25d5bb0e374aecf490d15a45","payer":"0x705bA4C1Bd090C40e20e9bFbc6Bf7e4F296F98B9","ms":427}}
+   [S8-A 00:05:22.444] answered 402 ?q=s8-a  total;dur=2
+   [S8-A 00:05:22.819] service ran for ?q=s8-a run 2
+   settlement send failed  Nonce provided for the transaction (20) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   settle failed invalid_exact_evm_transaction_failed Nonce provided for the transaction (20) is lower than the current nonce of the account.
+   Try increasing the nonce or find the latest nonce with `getTransactionCount`.
+   Request Arguments:
+     from:      0x1A3a1F1fDB38f3cb851CbbA6c4B5B884aB4ECa82
+     to:        0x456569838f1d43009A91ebA4263147Afd7233483
+      25 ms
+   paid route extract: payment not accepted (HTTP 402) 
+[orch  147.3s] agent0-sponsored pay s8-a -> 402    406 ms verify;dur=13, service;dur=0, settle;dur=25, total;dur=50
+   [S8-A 00:05:22.845] answered 402 ?q=s8-a  verify;dur=13, service;dur=0, settle;dur=25, total;dur=50
+[orch  164.1s] after A {"pool":{"pending":[],"queued":[]},"facNonce":{"latest":21,"pending":21},"cResolved":true,"dResolved":true,"aResolved":true,"a":{"q":"s8-a","status":402,"ok":false,"replay":null,"serverTiming":"verify;dur=13, service;dur=0, settle;dur=25, total;dur=50","body":"{}","ms":406},"c":{"q":"s8-c","status":402,"ok":false,"replay":null,"serverTiming":"verify;dur=16, service;dur=0, settle;dur=8011, total;dur=8043","body":"{}","ms":8407},"d":{"q":"s8-d","status":200,"ok":true,"replay":null,"tx":"0x9c021f6290a064fba08979bfcdef624ceb2167be47ddaa12525e2f62a207fd8b","receiptTx":"0x9c021f6290a064fba08979bfcdef624ceb2167be47ddaa12525e2f62a207fd8b","serverTiming":"verify;dur=320, service;dur=0, settle;dur=47, receipt;dur=2, total;dur=376","body":"{\"q\":\"s8-d\",\"instance\":\"S8-D\",\"run\":1}","nonce":"0x5dda11b75cc7b91cebbe155bfd38e7a44f646f0a25d5bb0e374aecf490d15a45","payer":"0x705bA4C1Bd090C40e20e9bFbc6Bf7e4F296F98B9","ms":427}}
+[orch  177.0s] ===== S9 =====
+[orch  177.0s] S9 duplicate charge: settlement stuck behind a nonce gap outlives the authorization by the agent's clock, then mines
+   node:internal/modules/run_main:123
+       triggerUncaughtException(
+       ^
+   Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@x402/evm' imported from /Users/mac/work/web3/qday/firstcall/apps/web/src/server/paid.ts
+       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+       at packageResolve (node:internal/modules/esm/resolve:768:81)
+       at moduleResolve (node:internal/modules/esm/resolve:855:18)
+       at defaultResolve (node:internal/modules/esm/resolve:985:11)
+       at nextResolve (node:internal/modules/esm/hooks:748:28)
+       at resolveBase (file:///Users/mac/work/web3/qday/firstcall/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796947617775:2:3744)
+       at resolveDirectory (file:///Users/mac/work/web3/qday/firstcall/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796947617775:2:4243)
+       at resolveTsPaths (file:///Users/mac/work/web3/qday/firstcall/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796947617775:2:4984)
+       at resolve (file:///Users/mac/work/web3/qday/firstcall/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796947617775:2:5361)
+       at nextResolve (node:internal/modules/esm/hooks:748:28) {
+     code: 'ERR_MODULE_NOT_FOUND'
+   }
+   Node.js v22.23.1

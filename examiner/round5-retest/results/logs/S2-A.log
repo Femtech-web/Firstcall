@@ -1,0 +1,9 @@
+[S2-A 00:03:30.049] listening 9107 rpc http://127.0.0.1:9106
+[S2-A 00:03:30.094] answered 402 ?q=S2-warm  supported;dur=2, total;dur=31
+[S2-A 00:03:30.464] service ran for ?q=S2-warm run 1
+[S2-A 00:03:30.509] answered 200 ?q=S2-warm  verify;dur=20, service;dur=0, settle;dur=40, receipt;dur=2, total;dur=91
+[S2-A 00:03:31.002] answered 402 ?q=S2-a  total;dur=1
+[S2-A 00:03:31.353] service ran for ?q=S2-a run 2
+[S2-A 00:03:40.334] answered 200 ?q=S2-a  verify;dur=14, service;dur=0, settle;dur=8976, receipt;dur=2, total;dur=9004
+[S2-A 00:03:40.361] answered 402 ?q=S2-a  total;dur=2
+[S2-A 00:03:40.369] answered 200 ?q=S2-a cache total;dur=1

@@ -2,6 +2,7 @@ import { createPublicClient, getAddress, http, parseAbi, type Address, type Hex 
 import { AEVUM_EXPLORER, AEVUM_RPC, TUSD8, aevum, tokenAbi, treasuryAbi } from "@firstcall/sdk";
 import { decodeSettlement } from "@firstcall/ledger";
 import { demoTreasury, merchants } from "./config";
+import { labelOfCampaign } from "./labels";
 
 // The console's ledger, read through the Aevum explorer's index for speed and pinned to one block (`atBlock`):
 // the explorer's latest indexed block. The authoritative rebuild from raw chain data is
@@ -151,7 +152,8 @@ async function compute(treasury: Address) {
     client.readContract({ address: TUSD8, abi: tokenAbi, functionName: "balanceOf", args: [treasury], ...at }),
     client.readContract({ address: treasury, abi: treasuryAbi, functionName: "pqKeyHash", ...at }),
   ]);
-  const names = new Map<string, string>();
+  const label = await labelOfCampaign(treasury).catch(() => null);
+  const names = new Map<string, string>(Object.entries(label?.merchants ?? {}).map(([a, n]) => [getAddress(a), n]));
   for (const k of Object.keys(merchants) as (keyof typeof merchants)[]) {
     const key = process.env[merchants[k].envKey];
     if (key) {
@@ -247,6 +249,7 @@ async function compute(treasury: Address) {
 
   return {
     treasury,
+    name: label?.name ?? null,
     computedAt: new Date().toISOString(),
     atBlock: Number(atBlock),
     state: { active: state[0], issuer: state[1], issuerEpoch: Number(state[2]), end: Number(state[3]), owner, home, verifier, paused, ended, pqKeyHash },

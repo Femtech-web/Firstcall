@@ -1,0 +1,82 @@
+{
+  "facNonceBefore": {
+    "latest": 3,
+    "pending": 3
+  },
+  "r1": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=22, service;dur=0, settle;dur=8011, total;dur=8055",
+    "body": "{}",
+    "ms": 8410
+  },
+  "afterFirst": {
+    "facNonce": {
+      "latest": 3,
+      "pending": 3
+    },
+    "pool": {
+      "pending": [],
+      "queued": []
+    },
+    "journal": [
+      {
+        "index": 0,
+        "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+        "nonce": "0xfcc0d2824d1f59725196deda052f8b646d4226c2121e25a87c21ee36afb7af27",
+        "validBefore": "1796947684",
+        "usedOnChain": false
+      }
+    ]
+  },
+  "r2": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=15, service;dur=0, settle;dur=8010, total;dur=8035",
+    "body": "{}",
+    "ms": 8054
+  },
+  "r3": {
+    "q": "s1",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8047",
+    "body": "{}",
+    "ms": 8063
+  },
+  "merchantDelta": "0",
+  "facTxs": [],
+  "journal": [
+    {
+      "index": 0,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0xfcc0d2824d1f59725196deda052f8b646d4226c2121e25a87c21ee36afb7af27",
+      "validBefore": "1796947684",
+      "usedOnChain": false
+    }
+  ],
+  "serviceRunsB": 3,
+  "explorerHits": 0,
+  "proxyB": [
+    {
+      "t": "   9.7",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  17.8",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    },
+    {
+      "t": "  25.9",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    }
+  ]
+}

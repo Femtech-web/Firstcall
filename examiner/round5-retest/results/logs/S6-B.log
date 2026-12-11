@@ -1,0 +1,4 @@
+[S6-B 00:03:55.627] listening 9123 rpc http://127.0.0.1:9122
+[S6-B 00:03:56.846] answered 402 ?q=s6-o  supported;dur=2, total;dur=34
+paid route extract: payment not accepted (HTTP 402) eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJpbnZhbGlkX2V4YWN0X2V2bV9ub25jZV9hbHJlYWR5X3VzZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwOi8vbWVyY2hhbnQudGVzdC9hcGkvbS9leHRyYWN0P3E9czYtbyIsImRlc2NyaXB0aW9uIjoiUGFnZSBFeHRyYWN0IiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIiwic2VydmljZU5hbWUiOiJQYWdlIEV4dHJhY3QifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ0MDA1IiwiYW1vdW50IjoiMjAwMDAiLCJhc3NldCI6IjB4NDU2NTY5ODM4ZjFkNDMwMDlBOTFlYkE0MjYzMTQ3QWZkNzIzMzQ4MyIsInBheVRvIjoiMHgwQWFEMzhEZTNFMjJkOTgxQjIxQzgzRkVGYzg3MEI1ODZiZjgwQjhBIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6InRVU0Q4IiwidmVyc2lvbiI6
+[S6-B 00:03:56.878] answered 402 ?q=s6-o  verify;dur=22, total;dur=27

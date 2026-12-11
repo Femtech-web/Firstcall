@@ -1,0 +1,13 @@
+[orch    0.0s] setting up fork campaign
+/Users/mac/work/web3/qday/firstcall/examiner/round5-retest/harness/lib.ts:29
+  if (j.error) throw new Error(`${method}: ${j.error.message}`);
+                     ^
+
+Error: anvil_setBalance: failed to get account for 0x0759848F99979E9F61C4db1E32cFBe87818247f4: error sending request for url (https://rpc-test.qday.info/); operation timed out
+    at rpc (/Users/mac/work/web3/qday/firstcall/examiner/round5-retest/harness/lib.ts:29:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async fund (/Users/mac/work/web3/qday/firstcall/examiner/round5-retest/harness/lib.ts:166:3)
+    at async setupFork (/Users/mac/work/web3/qday/firstcall/examiner/round5-retest/harness/lib.ts:183:74)
+    at async main (/Users/mac/work/web3/qday/firstcall/examiner/round5-retest/harness/scenarios.ts:459:13)
+
+Node.js v22.23.1

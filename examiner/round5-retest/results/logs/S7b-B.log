@@ -1,0 +1,16 @@
+[S7b-B 00:04:24.587] listening 9133 rpc http://127.0.0.1:9132
+[S7b-B 00:04:33.063] answered 402 ?q=s7b  supported;dur=2, total;dur=31
+[S7b-B 00:04:33.107] service ran for ?q=s7b run 1
+settlement send failed  The contract function "transferWithAuthorization" reverted with the following reason:
+FiatTokenV2: authorization is used or canceled
+settle failed invalid_exact_evm_nonce_already_used The contract function "transferWithAuthorization" reverted with the following reason:
+FiatTokenV2: authorization is used or canceled
+
+Contract Call:
+  address:   0x456569838f1d43009A91ebA4263147Afd7233483
+  function:  transferWithAuthorization(address from, address to, uint256 value, uint256 validAf 26 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S7b-B 00:04:33.135] answered 402 ?q=s7b  verify;dur=17, service;dur=0, settle;dur=26, total;dur=60
+[S7b-B 00:04:33.290] answered 402 ?q=s7b  total;dur=2
+[S7b-B 00:04:33.629] service ran for ?q=s7b run 2
+[S7b-B 00:04:33.631] answered 200 ?q=s7b redelivered service;dur=0, receipt;dur=2, total;dur=333

@@ -1,0 +1,7 @@
+[S0-A 00:03:01.998] listening 9101 rpc http://127.0.0.1:9100
+[S0-A 00:03:02.561] answered 402 ?q=s0-sponsored  supported;dur=2, total;dur=34
+[S0-A 00:03:02.928] service ran for ?q=s0-sponsored run 1
+[S0-A 00:03:02.977] answered 200 ?q=s0-sponsored  verify;dur=24, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=92
+[S0-A 00:03:02.985] answered 402 ?q=s0-own  total;dur=1
+[S0-A 00:03:03.316] service ran for ?q=s0-own run 2
+[S0-A 00:03:03.340] answered 200 ?q=s0-own  verify;dur=321, service;dur=0, settle;dur=22, receipt;dur=1, total;dur=347

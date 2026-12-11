@@ -1,0 +1,13 @@
+[S5-A 00:03:54.141] listening 9119 rpc http://127.0.0.1:9118
+[S5-A 00:03:54.192] answered 402 ?q=s5-0  supported;dur=2, total;dur=32
+[S5-A 00:03:54.196] answered 402 ?q=s5-1  total;dur=2
+[S5-A 00:03:54.198] answered 402 ?q=s5-2  total;dur=2
+[S5-A 00:03:54.200] answered 402 ?q=s5-3  total;dur=2
+[S5-A 00:03:54.531] service ran for ?q=s5-1 run 1
+[S5-A 00:03:54.538] service ran for ?q=s5-0 run 2
+[S5-A 00:03:54.540] service ran for ?q=s5-2 run 3
+[S5-A 00:03:54.555] service ran for ?q=s5-3 run 4
+[S5-A 00:03:54.573] answered 200 ?q=s5-1  verify;dur=15, service;dur=0, settle;dur=37, receipt;dur=1, total;dur=65
+[S5-A 00:03:54.600] answered 200 ?q=s5-0  verify;dur=14, service;dur=0, settle;dur=59, receipt;dur=1, total;dur=82
+[S5-A 00:03:54.623] answered 200 ?q=s5-2  verify;dur=332, service;dur=0, settle;dur=81, receipt;dur=1, total;dur=418
+[S5-A 00:03:54.646] answered 200 ?q=s5-3  verify;dur=339, service;dur=0, settle;dur=88, receipt;dur=1, total;dur=431

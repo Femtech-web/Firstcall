@@ -1,0 +1,144 @@
+{
+  "ra": {
+    "q": "S3-a",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+    "receiptTx": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+    "serverTiming": "verify;dur=18, service;dur=0, settle;dur=9413, receipt;dur=2, total;dur=9446",
+    "body": "{\"q\":\"S3-a\",\"instance\":\"S3-A\",\"run\":2}",
+    "nonce": "0x7c9a90440606a3c4f7a6da75813915f61673990213b9696920486113ca82f511",
+    "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+    "ms": 9783
+  },
+  "rb": {
+    "q": "S3-b",
+    "status": 402,
+    "ok": false,
+    "replay": null,
+    "serverTiming": "verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8046",
+    "body": "{}",
+    "ms": 8101
+  },
+  "poolAfterA": {
+    "pending": [
+      {
+        "nonce": 6,
+        "hash": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "poolAfterB": {
+    "pending": [
+      {
+        "nonce": 6,
+        "hash": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+        "gasPrice": "1 gwei"
+      }
+    ],
+    "queued": []
+  },
+  "facts": {
+    "aTxReceipt": {
+      "status": "success",
+      "block": 5367112
+    },
+    "bTxReceipt": null,
+    "merchantDelta": "20000",
+    "envelopeDelta": "20000",
+    "facTxs": [
+      {
+        "block": 5367112,
+        "nonce": 6,
+        "hash": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+        "gasPrice": "1 gwei",
+        "status": "success"
+      }
+    ],
+    "serviceRunsA": 2,
+    "serviceRunsB": 1
+  },
+  "a1Journal": [
+    {
+      "index": 4,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x1712b7561b817007ef7ae639ab8804cd97c3b98e2b6ae93710f4bd873f0f9678",
+      "validBefore": "1796947720",
+      "usedOnChain": true
+    },
+    {
+      "index": 5,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x7c9a90440606a3c4f7a6da75813915f61673990213b9696920486113ca82f511",
+      "validBefore": "1796947721",
+      "usedOnChain": true
+    }
+  ],
+  "a2Journal": [
+    {
+      "index": 0,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0xfcc0d2824d1f59725196deda052f8b646d4226c2121e25a87c21ee36afb7af27",
+      "validBefore": "1796947722",
+      "usedOnChain": false
+    }
+  ],
+  "retrySameInstance": {
+    "q": "S3-a",
+    "status": 200,
+    "ok": true,
+    "replay": "cache",
+    "tx": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+    "receiptTx": "0xd48b881d0063045a203539fc43518b9f113f6680b0e47f0d807290faccf15e1f",
+    "serverTiming": "total;dur=0",
+    "body": "{\"q\":\"S3-a\",\"instance\":\"S3-A\",\"run\":2}",
+    "nonce": "0x7c9a90440606a3c4f7a6da75813915f61673990213b9696920486113ca82f511",
+    "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+    "ms": 16
+  },
+  "usedAfterRetry": [
+    {
+      "index": 4,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x1712b7561b817007ef7ae639ab8804cd97c3b98e2b6ae93710f4bd873f0f9678",
+      "validBefore": "1796947720",
+      "usedOnChain": true
+    },
+    {
+      "index": 5,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x7c9a90440606a3c4f7a6da75813915f61673990213b9696920486113ca82f511",
+      "validBefore": "1796947721",
+      "usedOnChain": true
+    }
+  ],
+  "proxyA": [
+    {
+      "t": "  45.7",
+      "method": "eth_getTransactionCount"
+    },
+    {
+      "t": "  45.7",
+      "method": "eth_fillTransaction",
+      "note": "error Method not found"
+    },
+    {
+      "t": "  45.7",
+      "method": "eth_sendRawTransaction"
+    },
+    {
+      "t": "  46.6",
+      "method": "eth_sendRawTransaction"
+    }
+  ],
+  "proxyB": [
+    {
+      "t": "  46.9",
+      "method": "eth_getTransactionCount",
+      "note": "hang"
+    }
+  ]
+}

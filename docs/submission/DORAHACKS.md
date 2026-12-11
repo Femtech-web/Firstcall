@@ -9,8 +9,9 @@
 **Links**
 - Live app: https://firstcall-two.vercel.app
 - Try it as an agent: https://firstcall-two.vercel.app/try
+- Docs: https://firstcall-two.vercel.app/docs
 - Judges' own campaign (paste into the private notes for judges, not the public description): <the url in deployments/invites/judges.json, which is git-ignored>
-- Repository: https://github.com/Femtech-web/Firstcall
+- Repository: https://github.com/Femtech-web/firstcall
 - npm: https://www.npmjs.com/package/@firstcall/sdk and https://www.npmjs.com/package/@firstcall/cli
 - Demo video: <add link>
 - Check every claim in one command: `node scripts/check-live.mjs` (Node 20+, nothing to install, no key)
@@ -82,12 +83,14 @@ Almost all of this activity came from our own test agents and our two demonstrat
 - **The public demo budget was cut on-chain** to 1.2 tUSD8: the envelopes were closed and reopened smaller with a hybrid signature. The rest is held behind ECDSA + ML-DSA-65.
 - **`node scripts/check-live.mjs`: 13/13 claims hold, read live.** `make match-bytecode`: the deployed v3 contracts are byte-identical to the source.
 - **Tests:**
-  - 38 Foundry tests, 17 SDK tests and 3 web tests;
+  - 38 Foundry tests, 18 SDK tests and 3 web tests;
   - the ML-DSA-65 verifier agreed with `@noble/post-quantum` on all 57 vectors.
-- **Two independent examinations, both PASS (strong), with no critical or high findings:**
-  - Round 1 made about 40 bypass attempts on a fork of the live contracts, matched our accounting to the unit, and reproduced the project from a fresh copy.
-  - Round 2 attacked the services (SSRF, malformed input, replay, restarts, compromised keys, Sybil vouchers). It traced the live ML-DSA-65 verification on a Shanghai node: 0 MCOPY executions.
-  - Every finding is fixed and retested.
+- **Six independent examinations**, each by a separate AI agent that never wrote Firstcall code (examiner/README.md):
+  - Rounds 1 and 2, contracts and services: both PASS (strong), no critical or high findings. Round 1 made about 40 bypass attempts on a fork of the live contracts and matched our accounting to the unit; round 2 attacked the services (SSRF, malformed input, replay, restarts, compromised keys, Sybil vouchers) and traced the live ML-DSA-65 verification on a Shanghai node: 0 MCOPY executions.
+  - Rounds 3 and 4, a first-time user and an outside developer on production: no blockers; every difficulty they hit is fixed.
+  - Round 5 attacked the payment processor with fault injection and two servers on a fork of Aevum. Its worst case, a service delivered but never paid, is fixed, and re-running its own harness against the fix shows that payment refused before anything is sent while normal and concurrent payments still settle.
+  - Round 6, a nontechnical reader: pass; the homepage and README were rewritten from its answers.
+  - Every finding is listed with its status: fixed and retested, fixed and awaiting retest, or open.
 
 ## Limits we state up front
 
@@ -95,5 +98,6 @@ Almost all of this activity came from our own test agents and our two demonstrat
 - A colluding merchant can take at most its own envelope.
 - Quotas are per merchant.
 - Only the treasury is post-quantum protected.
+- A self-paid purchase can be lost if the server stops right after sending it: the merchant is paid on-chain but the agent does not get the service automatically. Sponsored purchases always recover.
 - There are no outside users or merchants yet.
 - It is not audited, and runs on testnet only.

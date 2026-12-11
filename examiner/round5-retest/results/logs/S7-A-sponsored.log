@@ -1,0 +1,4 @@
+[S7-A-sponsored 00:04:10.702] listening 9129 rpc http://127.0.0.1:9128
+[S7-A-sponsored 00:04:10.741] answered 402 ?q=s7-s  supported;dur=2, total;dur=32
+[S7-A-sponsored 00:04:11.114] service ran for ?q=s7-s run 1
+[S7-A-sponsored 00:04:23.078] maxDuration 12000 ms reached: 504 and process killed

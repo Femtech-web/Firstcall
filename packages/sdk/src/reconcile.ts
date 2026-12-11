@@ -60,6 +60,14 @@ export class MemoryJournal implements AttemptJournal {
   }
 }
 
+/**
+ * True once Aevum's own clock has passed validBefore, so the authorization can never execute. tUSD8 checks
+ * block.timestamp, which has been seen minutes behind wall-clock time; block timestamps never go back.
+ */
+export async function expiredOnChain(client: PublicClient, validBefore: string) {
+  return BigInt(validBefore) <= (await client.getBlock({ blockTag: "latest" })).timestamp;
+}
+
 export type Plan =
   | { kind: "collect"; attempt: Attempt } // an earlier attempt for this request settled: fetch the result with its payment id
   | { kind: "resend"; attempt: Attempt } // an earlier attempt may still settle: send the same payload again
@@ -68,8 +76,8 @@ export type Plan =
 
 /**
  * Decides how to pay for a request without ever paying twice (SPEC §5.1).
- * A request's earlier attempt is either settled (collect), still settleable (resend), or expired unused;
- * only then may a fresh authorization be signed, at the first index whose nonce is unused on-chain.
+ * A request's earlier attempt is either settled (collect), still settleable (resend), or expired unused by
+ * both the caller's clock and Aevum's; only then may a fresh authorization be signed, at the first index whose nonce is unused on-chain.
  */
 export async function planPayment(args: {
   client: PublicClient;
@@ -88,7 +96,9 @@ export async function planPayment(args: {
   for (const attempt of args.journal.forRequest(args.requestHash)) {
     if (attempt.envelope !== args.envelope) continue;
     if (await used(attempt.nonce)) return { kind: "collect", attempt };
-    if (BigInt(attempt.validBefore) > BigInt(args.nowSeconds)) return { kind: "resend", attempt };
+    if (BigInt(attempt.validBefore) > BigInt(args.nowSeconds) || !(await expiredOnChain(args.client, attempt.validBefore))) {
+      return { kind: "resend", attempt };
+    }
   }
   const reserved = new Set(
     args.journal

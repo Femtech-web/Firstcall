@@ -1,45 +1,52 @@
 "use client";
 
-import { createPublicClient, createWalletClient, custom, http, type Address, type EIP1193Provider, type WalletClient } from "viem";
+import { createPublicClient, http, type Address, type WalletClient } from "viem";
+import { getAccount, getWalletClient, switchChain, watchAccount } from "wagmi/actions";
 import { AEVUM_RPC, aevum } from "@firstcall/sdk";
+import { wagmiConfig } from "./wagmi";
 
 export const publicClient = createPublicClient({ chain: aevum, batch: { multicall: true }, transport: http(AEVUM_RPC, { retryCount: 1, timeout: 30_000 }) });
 
-declare global {
-  interface Window {
-    ethereum?: EIP1193Provider;
-  }
-}
-
 export class WalletError extends Error {}
 
-/** Connects the browser wallet and makes sure it is on Aevum testnet (adding the network if needed). */
+let openConnectModal: (() => void) | undefined;
+let onModalClosed: (() => void) | undefined;
+export const setConnectModal = (open: (() => void) | undefined) => {
+  openConnectModal = open;
+};
+export const connectModalClosed = () => onModalClosed?.();
+
+/** Asks for a wallet through RainbowKit's dialog (if none is connected), then makes sure it is on Aevum testnet. */
 export async function connectWallet(): Promise<{ client: WalletClient; account: Address }> {
-  const provider = typeof window !== "undefined" ? window.ethereum : undefined;
-  if (!provider) throw new WalletError("No browser wallet found. Install MetaMask or Rabby, then reload.");
-  const accounts = (await provider.request({ method: "eth_requestAccounts" })) as Address[];
-  if (!accounts?.length) throw new WalletError("The wallet did not share an account.");
-  const chainId = (await provider.request({ method: "eth_chainId" })) as string;
-  if (parseInt(chainId, 16) !== aevum.id) {
-    try {
-      await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xabe5" }] });
-    } catch (e) {
-      if ((e as { code?: number }).code !== 4902) throw new WalletError("Please switch your wallet to QDay Aevum testnet.");
-      await provider.request({
-        method: "wallet_addEthereumChain",
-        params: [
-          {
-            chainId: "0xabe5",
-            chainName: "QDay Aevum Testnet",
-            nativeCurrency: { name: "tQDAY", symbol: "tQDAY", decimals: 18 },
-            rpcUrls: [AEVUM_RPC],
-            blockExplorerUrls: ["https://explorer-test.qday.info"],
-          },
-        ],
+  if (!getAccount(wagmiConfig).isConnected) {
+    if (!openConnectModal) throw new WalletError("The wallet dialog is still loading. Try again in a moment.");
+    await new Promise<void>((resolve, reject) => {
+      const stop = watchAccount(wagmiConfig, {
+        onChange(a) {
+          if (a.isConnected) finish(true);
+        },
       });
+      const finish = (connected: boolean) => {
+        stop();
+        onModalClosed = undefined;
+        if (connected) resolve();
+        else reject(new WalletError("No wallet was connected."));
+      };
+      // The dialog closes right after a successful connection too, so check the account a moment later.
+      onModalClosed = () => setTimeout(() => finish(getAccount(wagmiConfig).isConnected), 400);
+      openConnectModal!();
+    });
+  }
+  if (getAccount(wagmiConfig).chainId !== aevum.id) {
+    try {
+      await switchChain(wagmiConfig, { chainId: aevum.id });
+    } catch (e) {
+      if (/user rejected|denied/i.test((e as Error)?.message ?? "")) throw e;
+      throw new WalletError("Please switch your wallet to QDay Aevum testnet.");
     }
   }
-  return { client: createWalletClient({ account: accounts[0], chain: aevum, transport: custom(provider) }), account: accounts[0] };
+  const client = await getWalletClient(wagmiConfig, { chainId: aevum.id });
+  return { client, account: client.account.address };
 }
 
 /** Turns wallet and RPC errors into one sentence a person can act on. */

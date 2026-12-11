@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useAccount } from "wagmi";
 import { formatUnits, getAddress, isAddress, parseEventLogs, parseUnits, zeroAddress, zeroHash, type Address, type WalletClient } from "viem";
 import { TUSD8, tokenAbi } from "@firstcall/sdk";
 import { DEMO_MERCHANTS, FACTORY, HOSTED_ISSUER, factoryWriteAbi } from "@/lib/campaign";
 import { connectWallet, explain, publicClient } from "@/lib/wallet";
 import { addrLink, txLink } from "@/lib/format";
+import { labelSuffix } from "@/lib/label";
 
 type Row = { name: string; address: string; enabled: boolean; allocation: string; cap: string; uses: string; custom?: boolean };
 type Step = { label: string; state: "todo" | "active" | "done" | "error"; tx?: string };
@@ -27,6 +29,7 @@ export default function SponsorPage() {
   const [rows, setRows] = useState<Row[]>(
     DEMO_MERCHANTS.map((m) => ({ name: m.name, address: m.address, enabled: true, allocation: m.key === "extract" ? "0.30" : "0.20", cap: formatUnits(m.price, 6), uses: "3" })),
   );
+  const [name, setName] = useState("");
   const [reserve, setReserve] = useState("0.10");
   const [days, setDays] = useState("7");
   const [home, setHome] = useState("");
@@ -51,6 +54,16 @@ export default function SponsorPage() {
       setError(explain(e));
     }
   }
+
+  // Follow the wallet chosen in the header: connecting there fills this page, disconnecting clears it.
+  const { address: connected } = useAccount();
+  useEffect(() => {
+    if (!connected) {
+      setWallet(null);
+      setBalances(null);
+    } else if (connected !== wallet?.account) void connect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connected]);
 
   const enabled = rows.filter((r) => r.enabled);
   const allocations = enabled.map((r) => toUnits(r.allocation));
@@ -104,6 +117,8 @@ export default function SponsorPage() {
       update(0, { state: "done" });
       update(1, { state: "active" });
       const end = BigInt(Math.floor(Date.now() / 1000) + Number(days) * 86400);
+      const merchantNames = Object.fromEntries(enabled.filter((r) => r.custom && r.name.trim()).map((r) => [getAddress(r.address), r.name.trim()]));
+      const label = name.trim() || Object.keys(merchantNames).length ? labelSuffix({ name: name.trim() || undefined, merchants: merchantNames }) : undefined;
       const h = await wallet.client.writeContract({
         account: wallet.account,
         chain: undefined,
@@ -124,6 +139,7 @@ export default function SponsorPage() {
           "0x",
           "0x",
         ],
+        dataSuffix: label,
       });
       update(1, { tx: h });
       const r = await publicClient.waitForTransactionReceipt({ hash: h });
@@ -175,6 +191,11 @@ export default function SponsorPage() {
             <button onClick={connect} className="rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-ink hover:brightness-110">Connect wallet</button>
           )}
         </div>
+        <label className="mt-4 block max-w-md">
+          <span className="label">Campaign name (optional)</span>
+          <input value={name} maxLength={60} placeholder="e.g. QDay agent launch week" onChange={(e) => setName(e.target.value)} className={field} />
+          <span className="mt-1 block text-xs text-faint">Shown on your campaign page and in the campaign list. It is saved with the launch transaction, so it is public.</span>
+        </label>
         {balances && (balances.tUSD8 === 0n || balances.tQDAY === 0n) && (
           <p className="mt-3 rounded-lg border border-line bg-panel-2 p-3 text-sm text-muted">
             You need test tUSD8 for the budget and a little tQDAY for gas. Get both free from the{" "}
@@ -192,14 +213,26 @@ export default function SponsorPage() {
               <div className="flex items-center justify-between gap-3">
                 <label className="flex items-center gap-2 text-sm font-medium">
                   <input type="checkbox" checked={r.enabled} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, enabled: e.target.checked } : x)))} />
-                  {r.custom ? <input placeholder="Merchant name" aria-label="New merchant's name" value={r.name} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} className="rounded border border-line bg-ink px-2 py-1" /> : r.name}
+                  {r.custom ? <input placeholder="Merchant name" maxLength={40} aria-label="New merchant's name" value={r.name} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} className="rounded border border-line bg-ink px-2 py-1" /> : r.name}
                 </label>
-                {!r.custom && <span className="text-xs text-faint">{DEMO_MERCHANTS[i]?.what}</span>}
+                {r.custom ? (
+                  <button
+                    type="button"
+                    onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
+                    aria-label={`Remove ${r.name || "this merchant"}`}
+                    title="Remove this merchant"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-faint hover:bg-panel-2 hover:text-text"
+                  >
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+                  </button>
+                ) : (
+                  <span className="hidden text-xs text-faint sm:block">{DEMO_MERCHANTS[i]?.what}</span>
+                )}
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <label className="col-span-2 sm:col-span-1">
                   <span className="label">Pays to<span className="sr-only"> for {r.name || "the new merchant"}</span></span>
-                  <input value={r.address} disabled={!r.custom} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, address: e.target.value.trim() } : x)))} className={`hash ${field} disabled:opacity-60`} />
+                  <input value={r.address} disabled={!r.custom} placeholder="0x… merchant's pay-to address" onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, address: e.target.value.trim() } : x)))} className={`hash ${field} disabled:opacity-60`} />
                 </label>
                 <label>
                   <span className="label">Budget (tUSD8)<span className="sr-only"> for {r.name || "the new merchant"}</span></span>
@@ -217,7 +250,7 @@ export default function SponsorPage() {
             </div>
           ))}
           <button
-            onClick={() => setRows([...rows, { name: "", address: "", enabled: true, allocation: "0.10", cap: "0.01", uses: "3", custom: true }])}
+            onClick={() => setRows((rs) => [...rs, { name: "", address: "", enabled: true, allocation: "0.10", cap: "0.01", uses: "3", custom: true }])}
             className="text-sm text-amber hover:underline"
           >
             + Add another merchant (any x402 service paid in tUSD8)
@@ -271,7 +304,7 @@ export default function SponsorPage() {
           <div className="col-span-2 sm:col-span-4"><div className="text-xs text-faint">Protection</div><div className="text-sm">{pqHash ? "Post-quantum ready: your wallet controls it until you switch the post-quantum key on with one command after launch." : "Standard: your wallet controls every action. Post-quantum protection can only be added now, at launch."}</div></div>
         </div>
         {problems.length > 0 && (rows.some((r) => r.custom) || wallet || problems.some((p) => !/refund address for unused money/.test(p))) && (
-          <ul className="mt-4 space-y-1 text-sm text-bad">{problems.map((p) => <li key={p}>· {p}</li>)}</ul>
+          <ul className="mt-4 space-y-1 text-sm text-bad">{problems.map((p, i) => <li key={`${i}-${p}`}>· {p}</li>)}</ul>
         )}
         {steps.length > 0 && (
           <ol className="mt-4 space-y-2 text-sm">

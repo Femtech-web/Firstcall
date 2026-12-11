@@ -8,7 +8,7 @@ import { DEMO_TREASURY } from "@/lib/campaign";
 import { connectWallet, explain } from "@/lib/wallet";
 import { short, usd8 } from "@/lib/format";
 
-type Campaign = { treasury: Address; owner: Address; budget: string; end: number; block: number; tx: string };
+type Campaign = { treasury: Address; owner: Address; budget: string; end: number; block: number; tx: string; name: string | null };
 
 export default function Campaigns() {
   const router = useRouter();
@@ -99,7 +99,7 @@ export default function Campaigns() {
               <tbody className="tabular-nums">
                 {items.map((c) => (
                   <tr key={c.treasury} className="border-t border-line">
-                    <td className="hash py-2"><Link href={`/campaign/${c.treasury}`} className="hover:text-amber">{short(c.treasury)}</Link>{c.treasury === DEMO_TREASURY && <span className="ml-2 font-sans text-xs text-amber">demo</span>}</td>
+                    <td className="py-2"><Link href={`/campaign/${c.treasury}`} className="hover:text-amber">{c.name ? <span>{c.name}</span> : null}<span className={`hash ${c.name ? "ml-2 text-faint" : ""}`}>{short(c.treasury)}</span></Link>{c.treasury === DEMO_TREASURY && <span className="ml-2 text-xs text-amber">demo</span>}</td>
                     <td className="hash text-faint">{short(c.owner)}</td>
                     <td>{usd8(c.budget)} tUSD8</td>
                     <td className={c.end < now ? "text-faint" : ""}>{c.end < now ? "ended " : ""}{new Date(c.end * 1000).toLocaleDateString()}</td>

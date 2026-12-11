@@ -1,0 +1,489 @@
+{
+  "site": "https://firstcall-two.vercel.app",
+  "label": "final",
+  "at": "2026-12-11T06:52:00.771Z",
+  "runs": 5,
+  "targets": [
+    {
+      "name": "page /",
+      "path": "/",
+      "first": {
+        "status": 200,
+        "ttfb": 955.6055419999999,
+        "total": 964.0095,
+        "ok": true,
+        "cache": "HIT",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 147.34237499999995,
+        "median": 150.26629200000002,
+        "max": 964.0095
+      },
+      "ttfb": {
+        "min": 138.00775,
+        "median": 143.2528749999999,
+        "max": 955.6055419999999
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "page /try",
+      "path": "/try",
+      "first": {
+        "status": 200,
+        "ttfb": 304.59745799999996,
+        "total": 315.9150000000002,
+        "ok": true,
+        "cache": "HIT",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 153.1672080000003,
+        "median": 156.13233300000002,
+        "max": 315.9150000000002
+      },
+      "ttfb": {
+        "min": 138.0206250000001,
+        "median": 155.8114999999998,
+        "max": 304.59745799999996
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "page /sponsor",
+      "path": "/sponsor",
+      "first": {
+        "status": 200,
+        "ttfb": 427.30804100000023,
+        "total": 430.97008300000016,
+        "ok": true,
+        "cache": "PRERENDER",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 146.64704200000006,
+        "median": 156.03174999999965,
+        "max": 430.97008300000016
+      },
+      "ttfb": {
+        "min": 142.58445900000015,
+        "median": 147.32891699999982,
+        "max": 427.30804100000023
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "PRERENDER",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "page /campaign",
+      "path": "/campaign",
+      "first": {
+        "status": 200,
+        "ttfb": 335.06020899999976,
+        "total": 344.57912499999975,
+        "ok": true,
+        "cache": "PRERENDER",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 150.9476249999998,
+        "median": 158.41558299999997,
+        "max": 344.57912499999975
+      },
+      "ttfb": {
+        "min": 139.2247500000003,
+        "median": 151.1083750000007,
+        "max": 335.06020899999976
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "PRERENDER",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "page /campaign/<demo>",
+      "path": "/campaign/0x8Aa77FB0C2C4E3EED67247b1d0c680d15C010DfB",
+      "first": {
+        "status": 200,
+        "ttfb": 1036.9158749999997,
+        "total": 1069.5713339999993,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 277.48329099999955,
+        "median": 295.52595799999926,
+        "max": 1069.5713339999993
+      },
+      "ttfb": {
+        "min": 263.64887499999986,
+        "median": 282.2056249999996,
+        "max": 1036.9158749999997
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "MISS",
+        "MISS",
+        "MISS",
+        "MISS",
+        "MISS"
+      ]
+    },
+    {
+      "name": "page /verify",
+      "path": "/verify",
+      "first": {
+        "status": 200,
+        "ttfb": 244.9038330000003,
+        "total": 254.09166600000026,
+        "ok": true,
+        "cache": "HIT",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 148.61416699999972,
+        "median": 160.3694999999998,
+        "max": 254.09166600000026
+      },
+      "ttfb": {
+        "min": 128.57183299999997,
+        "median": 150.94429200000013,
+        "max": 244.9038330000003
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "page /developers",
+      "path": "/developers",
+      "first": {
+        "status": 200,
+        "ttfb": 300.03658300000006,
+        "total": 313.7863329999991,
+        "ok": true,
+        "cache": "HIT",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 191.03608300000087,
+        "median": 312.30774999999994,
+        "max": 352.16670799999883
+      },
+      "ttfb": {
+        "min": 169.91699999999946,
+        "median": 234.44254199999887,
+        "max": 300.03658300000006
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "api ledger (demo)",
+      "path": "/api/ledger",
+      "first": {
+        "status": 200,
+        "ttfb": 8074.734292000001,
+        "total": 8127.8369170000005,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 162.80454100000134,
+        "median": 173.46158300000025,
+        "max": 8127.8369170000005
+      },
+      "ttfb": {
+        "min": 149.96329200000037,
+        "median": 156.27479099999982,
+        "max": 8074.734292000001
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "MISS",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "api ledger (judges)",
+      "path": "/api/ledger?treasury=0x8623039dEC21A2D970BAcF0326355d9A2cb99f50",
+      "first": {
+        "status": 200,
+        "ttfb": 2135.364999999998,
+        "total": 2190.4853330000005,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 149.43791599999895,
+        "median": 224.8468329999996,
+        "max": 2190.4853330000005
+      },
+      "ttfb": {
+        "min": 149.12416599999779,
+        "median": 169.8941670000022,
+        "max": 2135.364999999998
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "MISS",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "api purchases page",
+      "path": "/api/ledger/purchases?limit=20",
+      "first": {
+        "status": 200,
+        "ttfb": 529.3365000000013,
+        "total": 566.6687090000014,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 146.00937500000146,
+        "median": 170.0347920000022,
+        "max": 566.6687090000014
+      },
+      "ttfb": {
+        "min": 138.02320800000234,
+        "median": 149.8700830000016,
+        "max": 529.3365000000013
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "MISS",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "api campaigns",
+      "path": "/api/campaigns",
+      "first": {
+        "status": 200,
+        "ttfb": 1582.908374999999,
+        "total": 1599.551083000002,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 145.1931250000016,
+        "median": 161.75395800000115,
+        "max": 1599.551083000002
+      },
+      "ttfb": {
+        "min": 129.87254200000098,
+        "median": 148.1035410000004,
+        "max": 1582.908374999999
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "MISS",
+        "HIT",
+        "HIT",
+        "HIT",
+        "HIT"
+      ]
+    },
+    {
+      "name": "api facilitator supported",
+      "path": "/api/facilitator/supported",
+      "first": {
+        "status": 200,
+        "ttfb": 468.4369579999984,
+        "total": 504.1235000000015,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": null
+      },
+      "total": {
+        "min": 256.81237500000134,
+        "median": 259.27387499999895,
+        "max": 504.1235000000015
+      },
+      "ttfb": {
+        "min": 250.12745899999936,
+        "median": 251.75466700000106,
+        "max": 468.4369579999984
+      },
+      "failures": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cache": [
+        "MISS",
+        "MISS",
+        "MISS",
+        "MISS",
+        "MISS"
+      ]
+    },
+    {
+      "name": "merchant 402 (unpaid)",
+      "path": "/api/m/aevum?address=0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "first": {
+        "status": 402,
+        "ttfb": 377.0087500000009,
+        "total": 377.393167000002,
+        "ok": true,
+        "cache": "MISS",
+        "serverTiming": "supported;dur=2, total;dur=14"
+      },
+      "total": {
+        "min": 242.32516699999906,
+        "median": 251.39116699999795,
+        "max": 604.5839169999999
+      },
+      "ttfb": {
+        "min": 242.09741700000086,
+        "median": 251.21374999999898,
+        "max": 604.432499999999
+      },
+      "failures": 0,
+      "statuses": [
+        402,
+        402,
+        402,
+        402,
+        402
+      ],
+      "cache": [
+        "MISS",
+        "MISS",
+        "MISS",
+        "MISS",
+        "MISS"
+      ]
+    }
+  ]
+}

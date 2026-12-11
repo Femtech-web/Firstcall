@@ -1,0 +1,6 @@
+[S8-C 00:04:35.072] listening 9137 rpc http://127.0.0.1:9136
+[S8-C 00:04:35.110] answered 402 ?q=s8-c  supported;dur=2, total;dur=31
+[S8-C 00:04:35.467] service ran for ?q=s8-c run 1
+settle failed invalid_exact_evm_transaction_failed rpc timeout 8011 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S8-C 00:04:43.479] answered 402 ?q=s8-c  verify;dur=16, service;dur=0, settle;dur=8011, total;dur=8043

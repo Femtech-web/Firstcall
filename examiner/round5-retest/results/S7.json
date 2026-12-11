@@ -1,0 +1,164 @@
+{
+  "own": {
+    "first": {
+      "q": "s7-o",
+      "status": 504,
+      "ok": false,
+      "replay": null,
+      "serverTiming": null,
+      "body": "FUNCTION_INVOCATION_TIMEOUT",
+      "ms": 12045
+    },
+    "instanceExit": 3,
+    "journalAfterKill": [
+      {
+        "index": -1,
+        "payer": "0x46A02DF3b61513F5ff3B88206cA1c23FC582098a",
+        "nonce": "0x727410cd3bd63f5d8530b1569fb549f7b6baad27d8407e19b8ea1f470a596ea2",
+        "validBefore": "1796947737",
+        "usedOnChain": true
+      }
+    ],
+    "retry": {
+      "q": "s7-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=25, total;dur=31",
+      "body": "{\"error\":\"invalid_exact_evm_nonce_already_used\"}",
+      "ms": 82
+    },
+    "retry2": {
+      "q": "s7-o",
+      "status": 402,
+      "ok": false,
+      "replay": null,
+      "serverTiming": "verify;dur=14, total;dur=17",
+      "body": "{\"error\":\"invalid_exact_evm_nonce_already_used\"}",
+      "ms": 26
+    },
+    "plans": [
+      {
+        "type": "plan",
+        "plan": "collect"
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      }
+    ],
+    "proxyA": [
+      {
+        "t": "  62.7",
+        "method": "eth_getTransactionCount"
+      },
+      {
+        "t": "  62.7",
+        "method": "eth_fillTransaction",
+        "note": "error Method not found"
+      },
+      {
+        "t": "  62.7",
+        "method": "eth_sendRawTransaction",
+        "note": "forwarded; RPC now down for this instance"
+      }
+    ]
+  },
+  "sponsored": {
+    "first": {
+      "q": "s7-s",
+      "status": 504,
+      "ok": false,
+      "replay": null,
+      "serverTiming": null,
+      "body": "FUNCTION_INVOCATION_TIMEOUT",
+      "ms": 12376
+    },
+    "instanceExit": 3,
+    "journalAfterKill": [
+      {
+        "index": 10,
+        "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+        "nonce": "0xce315f60fcc963658dc93674a7295cb466975d1cad5043a1484d734422d13c13",
+        "validBefore": "1796947750",
+        "usedOnChain": true
+      }
+    ],
+    "retry": {
+      "q": "s7-s",
+      "status": 200,
+      "ok": true,
+      "replay": "redelivered",
+      "tx": "0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617",
+      "receiptTx": "0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617",
+      "serverTiming": "service;dur=0, receipt;dur=1, total;dur=322",
+      "body": "{\"q\":\"s7-s\",\"instance\":\"S7-B\",\"run\":1}",
+      "nonce": "0xce315f60fcc963658dc93674a7295cb466975d1cad5043a1484d734422d13c13",
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "ms": 335
+    },
+    "retry2": {
+      "q": "s7-s",
+      "status": 200,
+      "ok": true,
+      "replay": "redelivered",
+      "tx": "0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617",
+      "receiptTx": "0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617",
+      "serverTiming": "service;dur=0, receipt;dur=1, total;dur=14",
+      "body": "{\"q\":\"s7-s\",\"instance\":\"S7-B\",\"run\":2}",
+      "nonce": "0xce315f60fcc963658dc93674a7295cb466975d1cad5043a1484d734422d13c13",
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "ms": 29
+    },
+    "plans": [
+      {
+        "type": "plan",
+        "plan": "fresh",
+        "index": 10
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      },
+      {
+        "type": "plan",
+        "plan": "collect"
+      }
+    ],
+    "proxyA": [
+      {
+        "t": "  75.6",
+        "method": "eth_getTransactionCount"
+      },
+      {
+        "t": "  75.6",
+        "method": "eth_fillTransaction",
+        "note": "error Method not found"
+      },
+      {
+        "t": "  75.6",
+        "method": "eth_sendRawTransaction",
+        "note": "forwarded; RPC now down for this instance"
+      }
+    ]
+  },
+  "ownBalanceDelta": "-20000",
+  "merchantDelta": "40000",
+  "facTxs": [
+    {
+      "block": 5367122,
+      "nonce": 16,
+      "hash": "0xfeda8054ca36c1c625ab1ae0d916f4079a20bc08c595775916fdf17eeb68fb97",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367123,
+      "nonce": 17,
+      "hash": "0x6a82291132d29e14bbef940b87bb4c57ef1bc0c56f3d1c2017227cac40b95617",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRunsB": 2
+}

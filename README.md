@@ -220,18 +220,19 @@ The diagrams are drawn from [`docs/diagrams/diagrams.html`](docs/diagrams/diagra
 - **Sponsors** launch and run campaigns in the [web console](https://firstcall-two.vercel.app/sponsor). Actions that need the post-quantum key run on the sponsor's own machine with the published CLI, with no clone needed: `npx @firstcall/cli manage <campaign> protect | fund | unpause | …`. Anyone can run `npx @firstcall/cli verify <tx>`.
 - **A runnable example**, [`examples/sponsored-payment`](examples/sponsored-payment), installs the SDK from npm and makes one sponsored payment.
 
-The [developers page](https://firstcall-two.vercel.app/developers) has the merchant route, the agent quickstart, the CLI and the API.
+The [docs](https://firstcall-two.vercel.app/docs) cover sponsors, merchants, agents, the CLI, the security model, verification and every contract address; the [developers page](https://firstcall-two.vercel.app/developers) has the merchant route and the agent quickstart.
 
 ## Checked and attacked
 
 - **Contracts: 38 Foundry tests.** They cover every redemption rule, the authority lifecycle, exposure with 120 agents, fuzzing, a broken verifier that must never lock funds, and the examiner's fixes.
-- **SDK: 17 tests.** They cover retry plans after crashes and timeouts, receipt mismatches, request binding and the own-funds rules.
+- **SDK: 18 tests.** They cover retry plans after crashes and timeouts (including a signing decision that waits for Aevum's own clock), receipt mismatches, request binding and the own-funds rules.
 - **Web: 3 tests.** They cover the SSRF guard on the page-extract merchant.
 - **Two independent examiners**, separate agents that wrote their own tools ([examiner/](examiner/README.md)). Both rated it **PASS (strong)**, with no critical or high findings:
   - Round 1 made about 40 bypass attempts on a fork of the live contracts, including replays of the real ML-DSA-65 signatures, and rebuilt the accounting independently, matching to the unit.
   - Round 2 attacked the services: SSRF, malformed input, concurrent redemption, receipt replay, restarts, compromised keys and Sybil vouchers.
   - It also traced the live ML-DSA-65 verification on a Shanghai node: **0 MCOPY executions**.
-  - Every finding is fixed, and the retests are listed.
+- **Four more rounds** examined the product as people meet it: a first-time user, an outside developer, the payment processor under fault injection with two servers, and a nontechnical reader. Round 5's worst case (a service delivered but never paid) is fixed, and its own harness, re-run against the fix, shows it refused while normal payments still settle.
+- Every finding is listed with its status (fixed and retested, fixed and awaiting retest, or open) in [examiner/README.md](examiner/README.md).
 - **The deployed contracts are the reviewed code.** `make match-bytecode` compares the factory, envelope implementation, both v3 treasuries and the verifier adapter with this tree: byte-identical.
 - **Bugs that live testing exposed, each fixed:**
   - payment ids collided across merchants;
@@ -301,7 +302,8 @@ The demo campaign runs on factory v2 (source at commit `ab03221`), which lacks o
 2. **Quotas are per merchant.** tUSD8 counts nonces per payer and each merchant has its own envelope; the cross-merchant ceiling is the sum.
 3. **Reopening an envelope** (a hybrid action) gives agents a fresh quota at that merchant. We did this once on the demo campaign to cut its public budget.
 4. **The retry cache is per server instance.** Re-delivery after a cache loss is backed by chain evidence or the merchant's own signed receipt.
-5. **Aevum's public RPC sometimes stalls.** On 10 December two calls (`eth_getTransactionCount` and `eth_gasPrice`) timed out for 30–45 s while the rest answered in about a second. The payment processor now works around both. A settlement can still fail during such a stall; the agent then re-sends the same signed payment and never pays twice.
+5. **Aevum's public RPC sometimes stalls.** On 10 December two calls (`eth_getTransactionCount` and `eth_gasPrice`) timed out for 30–45 s while the rest answered in about a second. The payment processor now uses a fixed gas price, and if the nonce lookup doesn't answer within 8 s it refuses the payment before signing anything; the agent re-sends the same signed payment later and never pays twice.
+6. **A self-paid purchase can be lost after it is sent** (examiner round 5, F2, open). If the server stops right after sending an agent's own-funds payment, the payment settles on-chain but the agent gets an error, and a retry cannot fetch the result without the merchant's receipt. Sponsored purchases always recover.
 
 ## Roadmap
 

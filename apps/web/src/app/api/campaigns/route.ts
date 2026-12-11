@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAddress, isAddress } from "viem";
 import { AEVUM_EXPLORER } from "@firstcall/sdk";
 import deployments from "../../../../../../deployments/aevum.json";
+import { labelOfTx } from "@/server/labels";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,8 +45,9 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(Math.max(Number(q.get("limit")) || 20, 1), 100);
     const cursor = Number(q.get("cursor") ?? Infinity);
     const matching = cache.value.filter((c) => !owner || c.owner === getAddress(owner));
-    const items = matching.filter((c) => c.block < cursor).slice(0, limit);
-    const last = items[items.length - 1];
+    const page = matching.filter((c) => c.block < cursor).slice(0, limit);
+    const items = await Promise.all(page.map(async (c) => ({ ...c, name: (await labelOfTx(c.tx).catch(() => null))?.name ?? null })));
+    const last = page[page.length - 1];
     const more = last ? matching.indexOf(last) < matching.length - 1 : false;
     return NextResponse.json(
       { total: matching.length, items, nextCursor: more ? String(last.block) : null },

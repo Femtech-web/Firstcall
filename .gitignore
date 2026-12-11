@@ -41,3 +41,6 @@ film/
 *.mov
 *.webm
 *.mkv
+
+# macOS folder metadata
+.DS_Store

@@ -1,0 +1,64 @@
+{
+  "r1": {
+    "q": "s0-sponsored",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xa88f79703104c9f3036f2b422cc1020b9b629e6b805138cbe44f03098a84198f",
+    "receiptTx": "0xa88f79703104c9f3036f2b422cc1020b9b629e6b805138cbe44f03098a84198f",
+    "serverTiming": "verify;dur=24, service;dur=0, settle;dur=44, receipt;dur=2, total;dur=92",
+    "body": "{\"q\":\"s0-sponsored\",\"instance\":\"S0-A\",\"run\":1}",
+    "nonce": "0x00aa77007875cb6a234fa4159099a039c7bc37aa93958627ecfbede578c140ec",
+    "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+    "ms": 462
+  },
+  "r3": {
+    "q": "s0-own",
+    "status": 200,
+    "ok": true,
+    "replay": null,
+    "tx": "0xdd2b03ec6f48e543b43a06f06ea09b320fcd2e82f2be5a00a83a0079075d752e",
+    "receiptTx": "0xdd2b03ec6f48e543b43a06f06ea09b320fcd2e82f2be5a00a83a0079075d752e",
+    "serverTiming": "verify;dur=321, service;dur=0, settle;dur=22, receipt;dur=1, total;dur=347",
+    "body": "{\"q\":\"s0-own\",\"instance\":\"S0-A\",\"run\":2}",
+    "nonce": "0x4172fc7adacf8067812b9fbadc84c4a4e089a21550b0b53a297e1502972924ef",
+    "payer": "0x46A02DF3b61513F5ff3B88206cA1c23FC582098a",
+    "ms": 361
+  },
+  "merchantDelta": "40000",
+  "facTxs": [
+    {
+      "block": 5367106,
+      "nonce": 0,
+      "hash": "0xa88f79703104c9f3036f2b422cc1020b9b629e6b805138cbe44f03098a84198f",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    },
+    {
+      "block": 5367107,
+      "nonce": 1,
+      "hash": "0xdd2b03ec6f48e543b43a06f06ea09b320fcd2e82f2be5a00a83a0079075d752e",
+      "gasPrice": "1 gwei",
+      "status": "success"
+    }
+  ],
+  "serviceRuns": 2,
+  "journal1": [
+    {
+      "index": 0,
+      "payer": "0xF6D372daf6176b6C433C4e7F33Ae813620f74f56",
+      "nonce": "0x00aa77007875cb6a234fa4159099a039c7bc37aa93958627ecfbede578c140ec",
+      "validBefore": "1796947682",
+      "usedOnChain": true
+    }
+  ],
+  "journal3": [
+    {
+      "index": -1,
+      "payer": "0x46A02DF3b61513F5ff3B88206cA1c23FC582098a",
+      "nonce": "0x4172fc7adacf8067812b9fbadc84c4a4e089a21550b0b53a297e1502972924ef",
+      "validBefore": "1796947682",
+      "usedOnChain": true
+    }
+  ]
+}

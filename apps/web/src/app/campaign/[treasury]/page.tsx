@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useAccount } from "wagmi";
 import { getAddress, isAddress, parseUnits, zeroAddress, type Address, type Hex, type WalletClient } from "viem";
 import { TUSD8, tokenAbi } from "@firstcall/sdk";
-import { HOSTED_ISSUER, classicalAuth, codeHash, inviteDomain, inviteTypes, inviteUrl, treasuryWriteAbi } from "@/lib/campaign";
+import { DEMO_TREASURY, HOSTED_ISSUER, classicalAuth, codeHash, inviteDomain, inviteTypes, inviteUrl, treasuryWriteAbi } from "@/lib/campaign";
 import { connectWallet, explain, publicClient } from "@/lib/wallet";
 import { addrLink, short, txLink, usd8 } from "@/lib/format";
 
 type Envelope = { envelope: Address; merchant: Address; merchantName: string | null; maxPerCall: string; usesPerAgent: number; closed: boolean; funded: string; paid: string; balance: string };
 type Summary = {
   treasury: Address;
+  name: string | null;
   computedAt: string;
   atBlock: number;
   ageMs: number;
@@ -173,6 +175,11 @@ export default function CampaignConsole() {
   const [notCampaign, setNotCampaign] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wallet, setWallet] = useState<Wallet | null>(null);
+  // A wallet disconnected or switched in the header is no longer the one this page signs with.
+  const { address: connected } = useAccount();
+  useEffect(() => {
+    if (wallet && connected !== wallet.account) setWallet(null);
+  }, [connected, wallet]);
   const [notice, setNotice] = useState<{ kind: "ok" | "bad" | "info"; text: string; tx?: string } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [invite, setInvite] = useState<string | null>(null);
@@ -298,7 +305,7 @@ export default function CampaignConsole() {
         </div>
       )}
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Campaign</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{l?.name || (treasury.toLowerCase() === DEMO_TREASURY.toLowerCase() ? "Demo campaign" : "Campaign")}</h1>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusColor}`}>{status}</span>
         {l && <span className={`rounded-full px-2.5 py-0.5 text-xs ${protection.style}`}>{protection.label}</span>}
       </div>

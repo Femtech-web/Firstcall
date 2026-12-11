@@ -7,7 +7,7 @@ import { getAddress, type Address, type Hex, type LocalAccount, type PublicClien
 import { tokenAbi, treasuryAbi } from "./abi.ts";
 import { AEVUM_NETWORK, TUSD8 } from "./chain.ts";
 import { checkOwnFundsPurchase, type SpendAuthorization, type SpendRefusal } from "./ownFunds.ts";
-import { planPayment, type AttemptJournal } from "./reconcile.ts";
+import { expiredOnChain, planPayment, type AttemptJournal } from "./reconcile.ts";
 import { RECEIPT_HEADER, decodeReceiptHeader, encodeReceiptHeader, responseHash, verifyDeliveryReceipt, type DeliveryReceipt } from "./receipt.ts";
 import { buildSponsoredPayment, paymentIdFor, readEnvelope } from "./sponsored.ts";
 import { requestHash, type Voucher } from "./voucher.ts";
@@ -251,7 +251,7 @@ export function createFirstcallFetch(o: FirstcallFetchOptions) {
     for (const a of o.journal.forRequest(rh)) {
       if (getAddress(a.envelope) !== getAddress(o.agent.address)) continue;
       const used = await o.publicClient.readContract({ address: TUSD8, abi: tokenAbi, functionName: "authorizationState", args: [o.agent.address, a.nonce] });
-      if (used || BigInt(a.validBefore) > BigInt(t2)) {
+      if (used || BigInt(a.validBefore) > BigInt(t2) || !(await expiredOnChain(o.publicClient, a.validBefore))) {
         payload = a.payload as PaymentPayload;
         priorReceipt = a.receipt;
         emit({ type: "plan", plan: used ? "collect" : "resend" });

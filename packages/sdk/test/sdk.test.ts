@@ -29,9 +29,10 @@ const envB: Address = "0xac54fa24DC7f1d54c6F18997668CaD5f218d62C2";
 const token: Address = "0x456569838f1d43009A91ebA4263147Afd7233483";
 
 /** A chain where the given (payer, nonce) pairs are already used. */
-const fakeChain = (used: [Address, Hex][]) =>
+const fakeChain = (used: [Address, Hex][], blockTime = 10_000n) =>
   ({
     readContract: async ({ args }: { args: [Address, Hex] }) => used.some(([p, n]) => p === args[0] && n === args[1]),
+    getBlock: async () => ({ timestamp: blockTime }),
   }) as never;
 
 const attempt = (rh: Hex, index: number, validBefore: number): Attempt => ({
@@ -87,6 +88,13 @@ describe("planPayment (retry reconciliation)", () => {
     j.record(attempt(rh, 0, 2_000));
     const plan = await planPayment({ ...base, client: fakeChain([]), journal: j, nowSeconds: 3_000 });
     assert.deepEqual(plan, { kind: "fresh", index: 1 });
+  });
+
+  it("resends, never signs fresh, while Aevum's clock lags behind the expiry (regression: round 5 F4)", async () => {
+    const j = new MemoryJournal();
+    j.record(attempt(rh, 0, 2_000));
+    const plan = await planPayment({ ...base, client: fakeChain([], 1_900n), journal: j, nowSeconds: 3_000 });
+    assert.equal(plan.kind, "resend");
   });
 
   it("skips indices other requests already spent, and reports exhaustion", async () => {

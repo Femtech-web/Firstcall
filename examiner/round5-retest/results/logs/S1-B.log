@@ -1,0 +1,16 @@
+[S1-B 00:03:04.897] listening 9105 rpc http://127.0.0.1:9104
+[S1-B 00:03:04.946] answered 402 ?q=s1  supported;dur=2, total;dur=31
+[S1-B 00:03:05.302] service ran for ?q=s1 run 1
+settle failed invalid_exact_evm_transaction_failed rpc timeout 8010 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S1-B 00:03:13.316] answered 402 ?q=s1  verify;dur=22, service;dur=0, settle;dur=8011, total;dur=8055
+[S1-B 00:03:13.334] answered 402 ?q=s1  total;dur=3
+[S1-B 00:03:13.369] service ran for ?q=s1 run 2
+settle failed invalid_exact_evm_transaction_failed rpc timeout 8010 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S1-B 00:03:21.381] answered 402 ?q=s1  verify;dur=15, service;dur=0, settle;dur=8010, total;dur=8035
+[S1-B 00:03:21.385] answered 402 ?q=s1  total;dur=2
+[S1-B 00:03:21.428] service ran for ?q=s1 run 3
+settle failed invalid_exact_evm_transaction_failed rpc timeout 8011 ms
+paid route extract: payment not accepted (HTTP 402) 
+[S1-B 00:03:29.444] answered 402 ?q=s1  verify;dur=17, service;dur=0, settle;dur=8012, total;dur=8047
